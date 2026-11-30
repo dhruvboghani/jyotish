@@ -54,10 +54,11 @@ const isoDay = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
 const jdMs = jd => (jd - 2440587.5) * 86400000;
 const ymd = yrs => { const y = Math.floor(yrs), mf = (yrs - y) * 12, m = Math.floor(mf), d = Math.round((mf - m) * 30.4375); return t('sec.dasha.ymd', { y, m, d }); };
 const latStr = v => `${Math.abs(v).toFixed(4)}°${v >= 0 ? 'N' : 'S'}`, lonStr = v => `${Math.abs(v).toFixed(4)}°${v >= 0 ? 'E' : 'W'}`;
-const g = (name, cls = 'gimg') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><use href="#gr-${name}"/></svg>`;
+const SPRITE_HREF = '/assets/sprite.svg?v=' + (typeof ASSET_V !== 'undefined' ? ASSET_V : '') + '#';
+const g = (name, cls = 'gimg') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><use href="${SPRITE_HREF}gr-${name}"/></svg>`;
 const gimg = (name, cls = 'gimg') => g(name, cls);
-const rg = (s, cls = 'rg') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#rs-${s}"/></svg>`;
-const ic = (id, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${id}"/></svg>`;
+const rg = (s, cls = 'rg') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="${SPRITE_HREF}rs-${s}"/></svg>`;
+const ic = (id, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="${SPRITE_HREF}${id}"/></svg>`;
 const toneIcon = tn => tn === 'good' ? ic('i-check') : tn === 'bad' ? ic('i-alert') : ic('i-info');
 async function bindSavedKundali(selId, onFill, opts = {}) {
   const sel = $(selId); if (!sel) return;
@@ -1093,7 +1094,7 @@ function socialPanel(body) {
     btn.disabled = false;
   }
   const au = $('#soc-audio'), playBtn = $('#soc-play');
-  const setPlay = on => { playBtn.querySelector('span').textContent = t(on ? 'lis.stop' : 'socad.preview'); playBtn.querySelector('use').setAttribute('href', on ? '#i-stop' : '#i-speaker'); };
+  const setPlay = on => { playBtn.querySelector('span').textContent = t(on ? 'lis.stop' : 'socad.preview'); playBtn.querySelector('use').setAttribute('href', SPRITE_HREF + (on ? 'i-stop' : 'i-speaker')); };
   $('#soc-music').addEventListener('change', e => { st.music = e.target.value; store.set('gv-soc-music', st.music); au.pause(); setPlay(false); playBtn.disabled = st.music === 'none'; });
   playBtn.disabled = st.music === 'none';
   playBtn.addEventListener('click', () => { if (!au.paused) { au.pause(); setPlay(false); return; } au.src = '/music/' + st.music + '.mp3'; au.currentTime = 0; au.play().then(() => setPlay(true)).catch(() => { }); });
