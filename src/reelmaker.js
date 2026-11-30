@@ -79,11 +79,12 @@
       ms.connect(mg); mg.connect(ctx.destination); ms.start(0);
     }
     const rendered = await ctx.startRendering();
-    const chunks = [];
-    const aenc = new AudioEncoder({ output: (c, m) => chunks.push({ c, m }), error: () => { } });
+    const chunks = []; let aencErr = null;
+    const aenc = new AudioEncoder({ output: (c, m) => chunks.push({ c, m }), error: (e) => { aencErr = e; } });
     aenc.configure(cfg);
     const ch0 = rendered.getChannelData(0), ch1 = rendered.getChannelData(1);
     for (let off = 0; off < rendered.length; off += AF) {
+      if (aencErr) break;
       const len = Math.min(AF, rendered.length - off);
       const data = new Float32Array(len * 2);
       data.set(ch0.subarray(off, off + len), 0);
@@ -92,6 +93,8 @@
       aenc.encode(ad); ad.close();
     }
     await aenc.flush(); aenc.close();
+    if (aencErr) throw aencErr;
+    if (!chunks.length) throw new Error('no audio chunks');
     return { total, chunks };
   }
 
@@ -141,9 +144,9 @@
     let total = Math.max(floorTotal, Math.ceil((body + outDur) / 2) * 2); // even seconds, to match a music tail
 
     const M = window.Mp4Muxer;
-    let fail = null, frames = null, mixed = null;
+    let fail = null, frames = null, mixed = null, ttsError = '';
     const musicBase = music ? String(music).replace(/\.(mp3|aac)$/, '') : null;
-    if (tts) { try { onProgress(0.2, 'music'); mixed = await encodeMixedAudio(tts, musicBase, total); if (mixed && mixed.total > total) total = mixed.total; } catch (e) { mixed = null; } }
+    if (tts) { try { onProgress(0.2, 'music'); mixed = await encodeMixedAudio(tts, musicBase, total); if (mixed && mixed.total > total) total = mixed.total; } catch (e) { mixed = null; ttsError = String((e && (e.message || e.name)) || e || 'tts error'); } }
     if (!mixed && musicBase) { try { onProgress(0.2, 'music'); frames = await musicFrames(musicBase, total); } catch (e) { frames = null; } }
     const hasAudio = !!(mixed || frames);
     const muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: vc.mux, width: W, height: H, frameRate: FPS }, ...(hasAudio ? { audio: { codec: 'aac', numberOfChannels: 2, sampleRate: SR } } : {}), fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
@@ -183,7 +186,7 @@
     loaded.forEach(release); release(out);
     muxer.finalize();
     onProgress(1, 'done');
-    return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), audio: audioOk ? 'aac' : (music ? 'none' : 'off'), seconds: +total.toFixed(1) };
+    return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), audio: mixed ? 'tts' : (audioOk ? 'aac' : (music ? 'none' : 'off')), ttsError, seconds: +total.toFixed(1) };
   }
   window.GVReel = { ...(window.GVReel || {}), make, supported };
 })();

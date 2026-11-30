@@ -15,6 +15,9 @@
 - [Swapna Shastra (Dream Meanings)](https://grahavani.dhruvboghani.com/dreams/): Authentic interpretations of over 250 dreams based on classical Agni Purana and Swapna Chintamani.
 - [Vedic Baby Names by Nakshatra](https://grahavani.dhruvboghani.com/names/): Auspicious syllables (Namakshara) and baby names mapped to the 27 Nakshatras and 108 padas.
 - [Vrat & Hindu Festival Calendar](https://grahavani.dhruvboghani.com/calendar/): Fasting rules, puja timings, and tithi calculations for Ekadashi, Pradosh, Sankashti Chaturthi, Purnima, Amavasya, Navratri, Diwali, and Shivratri.
+- [Prashna Kundali (Horary Astrology)](https://grahavani.dhruvboghani.com/prashna/): Instant Vedic horary chart answers without birth time for career, marriage, finance, health, and travel.
+- [Palm Reading & Samudrika Shastra](https://grahavani.dhruvboghani.com/palm/): Interactive palmistry, [Face Reading](https://grahavani.dhruvboghani.com/face/), [Mole Reading](https://grahavani.dhruvboghani.com/moles/), [Forehead 7 Planetary Lines](https://grahavani.dhruvboghani.com/forehead/), [Thumb & Nadi](https://grahavani.dhruvboghani.com/thumb/), [Foot Reading](https://grahavani.dhruvboghani.com/foot/), [Eye Reading](https://grahavani.dhruvboghani.com/eyes/), and [Signature Vastu Scorer](https://grahavani.dhruvboghani.com/signature/).
+- [Janma Tithi & Shraddha Tithi Calculator](https://grahavani.dhruvboghani.com/tithi/): Convert Gregorian birth or death dates into exact Hindu lunar Tithi and Nakshatra dates.
 
 ## Astronomical & Calculation Principles
 

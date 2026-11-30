@@ -1647,7 +1647,7 @@ function socialPanel(body) {
         URL.revokeObjectURL(s2.baseUrl); URL.revokeObjectURL(s2.fullUrl);
         const url = URL.createObjectURL(res.blob), name = `grahavani-${cur[0]}-${st.date}.mp4`;
         box.dataset.url = url;
-        box.innerHTML = `<video src="${url}" controls playsinline loop></video>`;
+        box.innerHTML = `<video src="${url}" controls playsinline loop></video>${tts && res.audio !== 'tts' ? `<p class="muted small" style="margin-top:6px">⚠️ TTS audio unavailable (${esc(res.ttsError || 'fallback to music')})</p>` : ''}`;
         acts.insertAdjacentHTML('beforeend', `<a class="btn-line soc-dl" href="${url}" download="${name}">${ic('i-download')}${esc(t('socad.downloadMp4'))}</a>`);
       } catch (e) {
         const why = e && e.message === 'unsupported' ? '' : String((e && (e.message || e.name)) || e || '').slice(0, 160);
