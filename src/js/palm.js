@@ -473,7 +473,7 @@
     if (signsRow) {
       signsRow.innerHTML = analysis.auspiciousSigns.map(s => `
         <div class="sign-tag-badge">
-          <svg class="ui" viewBox="0 0 24 24"><use href="#i-star"/></svg>
+          <svg class="ui" viewBox="0 0 24 24"><use href="${SPRITE_HREF}i-star"/></svg>
           <div>
             <b>${s.name}</b>
             <p class="small muted">${s.desc}</p>

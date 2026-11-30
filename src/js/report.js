@@ -45,7 +45,7 @@ function drawWheel(data, keepLive) {
     const a = i * 30, b = a + 30, [x1, y1] = pt(a, R1), [x2, y2] = pt(b, R1), [x3, y3] = pt(b, R2), [x4, y4] = pt(a, R2);
     s += `<path class="${i === lagnaSign ? 'lg-seg' : ''}" d="M${f(x1)} ${f(y1)} A${R1} ${R1} 0 0 0 ${f(x2)} ${f(y2)} L${f(x3)} ${f(y3)} A${R2} ${R2} 0 0 1 ${f(x4)} ${f(y4)}Z" fill="${i === lagnaSign ? '#F7E1AE' : i % 2 ? '#FDF8EC' : '#FFFFFF'}" stroke="#D9B66B"/>`;
     const [gx, gy] = pt(a + 15, 235);
-    s += `<use href="#rs-${i}" x="${f(gx - 12)}" y="${f(gy - 12)}" width="24" height="24" style="color:${i === lagnaSign ? '#8C5E05' : '#2A2E7C'}"><title>${esc(rn(i))}</title></use>`;
+    s += `<use href="${SPRITE_HREF}rs-${i}" x="${f(gx - 12)}" y="${f(gy - 12)}" width="24" height="24" style="color:${i === lagnaSign ? '#8C5E05' : '#2A2E7C'}"><title>${esc(rn(i))}</title></use>`;
   }
   s += `<circle cx="${C}" cy="${C}" r="${R2}" fill="#FDFCF7" stroke="#D9B66B"/>`;
   for (let k = 0; k < 27; k++) { const [a1, b1] = pt(k * 360 / 27, R2), [a2, b2] = pt(k * 360 / 27, R3); s += `<line x1="${f(a1)}" y1="${f(b1)}" x2="${f(a2)}" y2="${f(b2)}" stroke="#D9B66B"/>`; }
@@ -59,7 +59,7 @@ function drawWheel(data, keepLive) {
     s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#EFE3C6"/>`;
     if (data) { const [hx, hy] = pt(i * 30 + 15, 182); s += `<text x="${f(hx)}" y="${f(hy + 4)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#B8A06A">${(i - lagnaSign + 12) % 12 + 1}</text>`; }
   }
-  s += `<circle class="core-pulse" cx="${C}" cy="${C}" r="62" fill="none" stroke="#D3971C"/><circle cx="${C}" cy="${C}" r="62" fill="#fff" stroke="#E8D3A3"/><use class="core-logo" href="#logo" x="${C - 34}" y="${C - 34}" width="68" height="68"/>`;
+  s += `<circle class="core-pulse" cx="${C}" cy="${C}" r="62" fill="none" stroke="#D3971C"/><circle cx="${C}" cy="${C}" r="62" fill="#fff" stroke="#E8D3A3"/><use class="core-logo" href="${SPRITE_HREF}logo" x="${C - 34}" y="${C - 34}" width="68" height="68"/>`;
   if (data) {
     const [l1x, l1y] = pt(asc, 62), [l2x, l2y] = pt(asc, R1 + 2), [lt, lty] = pt(asc, 202);
     s += `<line class="lg-line" x1="${f(l1x)}" y1="${f(l1y)}" x2="${f(l2x)}" y2="${f(l2y)}" stroke="#C2352D" stroke-width="2"/><text x="${f(lt + 6)}" y="${f(lty - 6)}" font-weight="700" font-size="12" fill="#C2352D">${esc(t(live ? 'hero.rising' : 'sec.charts.asc'))}</text>`;
@@ -68,7 +68,7 @@ function drawWheel(data, keepLive) {
       let lv = 0; while (levels[lv] !== undefined && Math.abs(((p.lon - levels[lv] + 540) % 360) - 180) < 13 && lv < 2) lv++;
       levels[lv] = p.lon;
       const [x, y] = pt(p.lon, radii[lv]), [ox, oy] = pt(p.lon, R3);
-      s += `<g class="pm" style="--d:${i * 90}ms;color:${COL[p.name]}"><line x1="${f(ox)}" y1="${f(oy)}" x2="${f(x)}" y2="${f(y)}" stroke="${COL[p.name]}" stroke-dasharray="2 3" opacity=".6"/><g class="pg" style="--b:${(i * .43).toFixed(2)}s;transform-origin:${f(x)}px ${f(y)}px"><circle class="glow" cx="${f(x)}" cy="${f(y)}" r="27" fill="url(#pglow)"/><circle cx="${f(x)}" cy="${f(y)}" r="17" fill="#fff" stroke="${COL[p.name]}" stroke-opacity=".35"/><use href="#gr-${p.name}" x="${f(x - 15)}" y="${f(y - 15)}" width="30" height="30"><title>${esc(gn(p.name))} · ${esc(rn(p.sign))} ${dm(p.deg)}${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? ' ℞' : ''}</title></use>${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? `<text x="${f(x + 13)}" y="${f(y - 10)}" font-size="10" font-weight="700" fill="${COL[p.name]}">℞</text>` : ''}</g></g>`;
+      s += `<g class="pm" style="--d:${i * 90}ms;color:${COL[p.name]}"><line x1="${f(ox)}" y1="${f(oy)}" x2="${f(x)}" y2="${f(y)}" stroke="${COL[p.name]}" stroke-dasharray="2 3" opacity=".6"/><g class="pg" style="--b:${(i * .43).toFixed(2)}s;transform-origin:${f(x)}px ${f(y)}px"><circle class="glow" cx="${f(x)}" cy="${f(y)}" r="27" fill="url(#pglow)"/><circle cx="${f(x)}" cy="${f(y)}" r="17" fill="#fff" stroke="${COL[p.name]}" stroke-opacity=".35"/><use href="${SPRITE_HREF}gr-${p.name}" x="${f(x - 15)}" y="${f(y - 15)}" width="30" height="30"><title>${esc(gn(p.name))} · ${esc(rn(p.sign))} ${dm(p.deg)}${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? ' ℞' : ''}</title></use>${p.retro && p.name !== 'Rahu' && p.name !== 'Ketu' ? `<text x="${f(x + 13)}" y="${f(y - 10)}" font-size="10" font-weight="700" fill="${COL[p.name]}">℞</text>` : ''}</g></g>`;
     });
   }
   let legend = `<p class="wheel-legend">${esc(t('hero.wheel'))}</p>`;
@@ -106,7 +106,7 @@ function drawSouth(d) {
     const [c, r] = SOUTH_POS[sg], x = c * 100, y = r * 100;
     s += `<rect class="${sg === d.asc ? 'lagna-fill' : 'cell'}" x="${x}" y="${y}" width="100" height="100"/>`;
     if (sg === d.asc) s += `<line class="ascline draw" pathLength="1" x1="${x}" y1="${y + 24}" x2="${x + 24}" y2="${y}"/>`;
-    s += `<use href="#rs-${sg}" x="${x + 74}" y="${y + 76}" width="18" height="18" style="color:#B8A06A"/>`;
+    s += `<use href="${SPRITE_HREF}rs-${sg}" x="${x + 74}" y="${y + 76}" width="18" height="18" style="color:#B8A06A"/>`;
     const items = (sg === d.asc ? [{ t: t('sec.charts.asc'), asc: true }] : []).concat(d.bySign[sg]);
     s += labels(items, x + 50, y + 46, items.length > 4 ? 2 : 1, sg * 50);
   }
@@ -142,7 +142,7 @@ function vargaHtml(c, vargas, key) {
 function drawBelt(c) {
   const W = 1100, X0 = 14, X1 = W - 14, x = l => X0 + l / 360 * (X1 - X0);
   let s = `<svg class="belt" viewBox="0 0 ${W} 210" role="img" aria-label="${esc(t('sec.belt.title'))}">`;
-  for (let i = 0; i < 12; i++) s += `<rect x="${x(i * 30)}" y="34" width="${x(30) - x(0)}" height="40" fill="${i === c.lagna.sign ? '#F7E1AE' : i % 2 ? '#FDF8EC' : '#FFFFFF'}" stroke="#E3D2A6"/><use href="#rs-${i}" x="${x(i * 30 + 15) - 34}" y="45" width="18" height="18" style="color:#2A2E7C"/><text x="${x(i * 30 + 15) - 12}" y="59" font-size="13" font-weight="600" fill="#16173B">${esc(rn(i))}</text>`;
+  for (let i = 0; i < 12; i++) s += `<rect x="${x(i * 30)}" y="34" width="${x(30) - x(0)}" height="40" fill="${i === c.lagna.sign ? '#F7E1AE' : i % 2 ? '#FDF8EC' : '#FFFFFF'}" stroke="#E3D2A6"/><use href="${SPRITE_HREF}rs-${i}" x="${x(i * 30 + 15) - 34}" y="45" width="18" height="18" style="color:#2A2E7C"/><text x="${x(i * 30 + 15) - 12}" y="59" font-size="13" font-weight="600" fill="#16173B">${esc(rn(i))}</text>`;
   for (let k = 0; k <= 27; k++) { const lx = x(k * 360 / 27); s += `<line x1="${lx}" y1="74" x2="${lx}" y2="96" stroke="#D9B66B"/>`; if (k < 27) s += `<text x="${x((k + .5) * 360 / 27)}" y="89" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7A7C9C">${k + 1}</text>`; }
   s += `<line x1="${X0}" y1="108" x2="${X1}" y2="108" stroke="#16173B" stroke-width="1.3"/>`;
   const la = x(c.lagna.lon);
@@ -151,7 +151,7 @@ function drawBelt(c) {
   [...c.planets].sort((a, b) => a.lon - b.lon).forEach(p => {
     const px = x(p.lon); let row = 0; while (rows[row] !== undefined && px - rows[row] < 78) row++; rows[row] = px;
     const cy = 138 + row * 34;
-    s += `<line x1="${px}" y1="108" x2="${px}" y2="${cy - 12}" stroke="${COL[p.name]}" stroke-dasharray="2 2"/><circle cx="${px}" cy="108" r="4" fill="${COL[p.name]}"/><use href="#gr-${p.name}" x="${px - 13}" y="${cy - 13}" width="26" height="26"/><text x="${px + 15}" y="${cy + 4}" font-size="11.5" fill="${COL[p.name]}" font-weight="600">${esc(ga(p.name))} ${dm(p.deg)}</text>`;
+    s += `<line x1="${px}" y1="108" x2="${px}" y2="${cy - 12}" stroke="${COL[p.name]}" stroke-dasharray="2 2"/><circle cx="${px}" cy="108" r="4" fill="${COL[p.name]}"/><use href="${SPRITE_HREF}gr-${p.name}" x="${px - 13}" y="${cy - 13}" width="26" height="26"/><text x="${px + 15}" y="${cy + 4}" font-size="11.5" fill="${COL[p.name]}" font-weight="600">${esc(ga(p.name))} ${dm(p.deg)}</text>`;
   });
   return s + '</svg>';
 }
@@ -161,7 +161,7 @@ function drawRibbon(c, now) {
   c.dashas.forEach(m => {
     const a = Math.max(m.start, t0), b = Math.min(m.end, t1); if (b <= a) return; const w = x(b) - x(a);
     s += `<rect x="${x(a)}" y="18" width="${w}" height="38" rx="6" fill="${COL[m.lord]}" fill-opacity=".16" stroke="${COL[m.lord]}" stroke-opacity=".5"/>`;
-    if (w > 44) s += `<use href="#gr-${m.lord}" x="${x(a) + 5}" y="25" width="24" height="24"/>`;
+    if (w > 44) s += `<use href="${SPRITE_HREF}gr-${m.lord}" x="${x(a) + 5}" y="25" width="24" height="24"/>`;
     if (w > 88) s += `<text x="${x(a) + 33}" y="42" font-size="13" font-weight="600" fill="${COL[m.lord]}">${esc(gn(m.lord))}</text>`;
   });
   for (let yr = 0; yr <= 100; yr += 10) { const tx = x(t0 + yr * YEAR); s += `<line x1="${tx}" y1="60" x2="${tx}" y2="66" stroke="#9A9CB8"/><text x="${tx}" y="80" text-anchor="middle" font-size="11" fill="#7A7C9C">${esc(yr === 0 ? t('sec.dasha.birth') : t('sec.dasha.age', { n: yr }))}</text>`; }
@@ -391,7 +391,7 @@ function renderFull(data, host = $('#results'), opts = {}) {
   const heat = v => { const q = Math.max(0, Math.min(1, v / 8)); return q >= .5 ? `rgba(17,128,78,${((q - .5) * 2 * .55 + .06).toFixed(2)})` : `rgba(194,53,45,${((.5 - q) * 2 * .45 + .05).toFixed(2)})`; };
   const savHeat = v => v >= 28 ? `rgba(17,128,78,${Math.min(.6, (v - 26) / 14).toFixed(2)})` : `rgba(194,53,45,${Math.min(.5, (30 - v) / 16).toFixed(2)})`;
   const avHead = Array.from({ length: 12 }, (_, i) => `<th class="${i === c.lagna.sign ? 'lg' : ''}">${rg(i, 'th-glyph')}${esc(rn(i))}</th>`).join('');
-  const bavRows = Object.keys(c.bav).map(p => `<tr><td><span style="display:inline-flex;align-items:center;gap:8px"><svg class="gimg" viewBox="0 0 64 64" style="width:24px;height:24px"><use href="#gr-${p}"/></svg><b>${esc(gn(p))}</b></span></td>${c.bav[p].map(v => `<td class="hm" style="background:${heat(v)}">${v}</td>`).join('')}<td class="hm"><b>${c.bav[p].reduce((a, b) => a + b)}</b></td></tr>`).join('');
+  const bavRows = Object.keys(c.bav).map(p => `<tr><td><span style="display:inline-flex;align-items:center;gap:8px"><svg class="gimg" viewBox="0 0 64 64" style="width:24px;height:24px"><use href="${SPRITE_HREF}gr-${p}"/></svg><b>${esc(gn(p))}</b></span></td>${c.bav[p].map(v => `<td class="hm" style="background:${heat(v)}">${v}</td>`).join('')}<td class="hm"><b>${c.bav[p].reduce((a, b) => a + b)}</b></td></tr>`).join('');
   const savRow = `<tr class="sav"><td>${esc(t('sec.ashtaka.sarva'))}</td>${c.sav.map(v => `<td class="hm" style="background:${savHeat(v)}">${v}</td>`).join('')}<td class="hm">337</td></tr>`;
 
   const goc = gochar.map((x, i) => `<div class="card goc reveal" style="--d:${(i % 4) * 50}ms">${g(x.name)}<div><b>${esc(t('sec.gochar.inSign', { g: { g: x.name }, r: { r: x.sign } }))}</b><span>${dm(x.deg)} · ${esc(t('sec.gochar.fromMoon', { h: x.fromMoon }))}${x.retro ? ' · ' + esc(t('sec.grahas.retro')) : ''}</span><span class="tag ${x.good ? 'good' : 'bad'}">${esc(t(x.good ? 'sec.gochar.fav' : 'sec.gochar.unfav'))}</span></div></div>`).join('');

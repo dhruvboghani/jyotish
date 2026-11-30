@@ -433,7 +433,7 @@
       const syncTag = document.getElementById('res-sync-tag');
       if (syncTag) {
         if (json && json.ok) {
-          syncTag.innerHTML = `<svg class="ui sm" viewBox="0 0 24 24"><use href="#i-check"/></svg> ${(window.I18N && window.I18N.face && window.I18N.face.savedCloud) || 'Saved to Profile'}`;
+          syncTag.innerHTML = `<svg class="ui sm" viewBox="0 0 24 24"><use href="${SPRITE_HREF}i-check"/></svg> ${(window.I18N && window.I18N.face && window.I18N.face.savedCloud) || 'Saved to Profile'}`;
           syncTag.className = 'tag good';
         } else {
           syncTag.style.display = 'none';
