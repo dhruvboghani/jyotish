@@ -131,13 +131,6 @@ function pagesFor(L) {
     P('privacy', 'privacy/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'privacy') }),
     P('terms', 'terms/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'terms') })
   ];
-  for (const p of PL) for (let h = 1; h <= 12; h++) { const x = learnPH(L, p, h); out.push({ id: 'learn-ph', slug: `learn/${p.toLowerCase()}-in-house-${h}/`, article: true, bundle: 'base', priority: '0.6', freq: 'yearly', ...x }); }
-  for (let s = 0; s < 12; s++) { const x = learnLagna(L, s); out.push({ id: 'learn-lagna', slug: `learn/${SIGN_SLUG[s]}-lagna/`, article: true, bundle: 'base', priority: '0.6', freq: 'yearly', ...x }); }
-  out.push(...SP.staticPages(L.meta.code)); // festivals, date lists, muhurat, yearly rashifal, sade sati, nakshatras, compatibility…
-  out.push(...require('./lib/seo-pages2.js').staticPages2(L.meta.code)); // puja vidhi, month calendar, transits, retrogrades, mahadasha, yogas, planet-in-sign, baby names
-  out.push(...require('./lib/seo-pages3.js').staticPages3(L.meta.code));
-  out.push(...require('./lib/seo-dreams.js').dreamPages(L.meta.code)); // Swapna Shastra: dream meanings
-  out.push(...require('./lib/seo-celebs.js').celebPages(L.meta.code)); // famous charts // numerology: Mulank, Bhagyank, compatibility, yearly, guides
   return out;
 }
 
@@ -199,13 +192,14 @@ ${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLa
     <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>
   </url>`).join('\n');
 const urlset = body => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
-fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(sitemap.filter(pg => !pg.seo).map(pg => urlXml(pg.slug, pg.freq, pg.priority)).join('\n')));
-fs.writeFileSync(path.join(OUT, 'sitemap-guides.xml'), urlset(sitemap.filter(pg => pg.seo).map(pg => urlXml(pg.slug, pg.freq, pg.priority)).join('\n')));
+const guidePages = require('./lib/guide-router.js').guideSlugs();
+fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(sitemap.map(pg => urlXml(pg.slug, pg.freq, pg.priority)).join('\n')));
+fs.writeFileSync(path.join(OUT, 'sitemap-guides.xml'), urlset(guidePages.map(pg => urlXml(pg.slug, pg.freq, pg.priority)).join('\n')));
 // sitemap-daily.xml (city panchang, Rahu Kaal, Choghadiya, daily rashifal) is served by /api/seo so its lastmod is always today
 const newest = arr => arr.reduce((m, pg) => LANGS.reduce((mm, l) => { const d = (lastmod[l + ':' + pg.slug] || [0, ''])[1]; return d > mm ? d : mm; }, m), '');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[['sitemap-pages.xml', newest(sitemap.filter(pg => !pg.seo))], ['sitemap-guides.xml', newest(sitemap.filter(pg => pg.seo))], ['sitemap-daily.xml', todayIso], ['sitemap-blog.xml', todayIso]].map(([f, d]) => `  <sitemap><loc>${SITE_URL}/${f}</loc><lastmod>${d || todayIso}</lastmod></sitemap>`).join('\n')}
+${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', todayIso], ['sitemap-daily.xml', todayIso], ['sitemap-blog.xml', todayIso]].map(([f, d]) => `  <sitemap><loc>${SITE_URL}/${f}</loc><lastmod>${d || todayIso}</lastmod></sitemap>`).join('\n')}
 </sitemapindex>
 `);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *

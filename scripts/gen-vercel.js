@@ -25,6 +25,9 @@ function rewrites() {
   out.push({ source: '/blog/:slug([a-z0-9-]+)/', destination: '/api/[fn]?fn=seo&t=post&lang=en&slug=:slug' });
   out.push({ source: '/:lang(hi|gu|ta|te|kn)/blog/:slug([a-z0-9-]+)/', destination: '/api/[fn]?fn=seo&t=post&lang=:lang&slug=:slug' });
   out.push({ source: '/sitemap-blog.xml', destination: '/api/[fn]?fn=seo&t=blogmap' });
+  // Programmatic SEO & Learn guides: served on demand and cached at the edge instead of pre-building 4,686 static files
+  out.push({ source: '/:lang(hi|gu|ta|te|kn)/:slug((?!api/|assets/).+/)', destination: '/api/[fn]?fn=seo&t=guide&lang=:lang&slug=:slug' });
+  out.push({ source: '/:slug((?!api/|assets/|hi/|gu/|ta/|te/|kn/).+/)', destination: '/api/[fn]?fn=seo&t=guide&lang=en&slug=:slug' });
   return out;
 }
 function merged() {
