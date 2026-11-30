@@ -1,4 +1,4 @@
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <radialGradient id="gSun" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#FFF7C2"/><stop offset=".45" stop-color="#FFC233"/><stop offset="1" stop-color="#EE6A10"/></radialGradient>
     <linearGradient id="gRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset="1" stop-color="#F07818"/></linearGradient>
