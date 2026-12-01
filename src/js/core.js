@@ -54,7 +54,7 @@ const isoDay = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
 const jdMs = jd => (jd - 2440587.5) * 86400000;
 const ymd = yrs => { const y = Math.floor(yrs), mf = (yrs - y) * 12, m = Math.floor(mf), d = Math.round((mf - m) * 30.4375); return t('sec.dasha.ymd', { y, m, d }); };
 const latStr = v => `${Math.abs(v).toFixed(4)}°${v >= 0 ? 'N' : 'S'}`, lonStr = v => `${Math.abs(v).toFixed(4)}°${v >= 0 ? 'E' : 'W'}`;
-const SPRITE_HREF = '/assets/sprite.svg?v=' + (typeof ASSET_V !== 'undefined' ? ASSET_V : '') + '#';
+const SPRITE_HREF = '#';
 const g = (name, cls = 'gimg') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><use href="${SPRITE_HREF}gr-${name}"/></svg>`;
 const gimg = (name, cls = 'gimg') => g(name, cls);
 const rg = (s, cls = 'rg') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="${SPRITE_HREF}rs-${s}"/></svg>`;
