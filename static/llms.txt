@@ -1,6 +1,6 @@
 # Grahavani — Vedic Astrology, Kundali & Panchang Platform
 
-> Grahavani (https://grahavani.dhruvboghani.com) is an authoritative, high-precision Vedic astrology (Jyotish) computing engine and knowledge platform available in 6 languages (English, Hindi, Gujarati, Tamil, Telugu, Kannada). All planetary longitudes, house cusps, dashas, and muhurats are computed using Drik Ganita (astronomical observational accuracy) based on NASA JPL ephemeris principles and the Chitra Paksha (Lahiri) Ayanamsha (~24° 14').
+> Grahavani (https://grahavani.dhruvboghani.com) is an authoritative Vedic astrology (Jyotish) computing engine and knowledge platform available in 6 languages (English, Hindi, Gujarati, Tamil, Telugu, Kannada). All planetary longitudes, house cusps, dashas, and muhurats are calculated with astronomical formulas using the Chitra Paksha (Lahiri) Ayanamsha (~24° 14') and tested against Swiss Ephemeris (1900–2100): Moon and Lagna within ~1', other planets within ~3.5'.
 
 ## Core Capabilities & Online Calculators
 
@@ -31,7 +31,7 @@
 1. **Ayanamsha**: Chitra Paksha / Lahiri Ayanamsha (standard used by the Government of India Calendar Reform Committee).
 2. **Coordinate System**: Geocentric Sidereal (Nirayana) zodiac.
 3. **House System**: Equal House / Bhava Chalita with Sripati bhava cusps.
-4. **Ephemeris**: High-precision trigonometric approximations aligned with NASA JPL DE405.
+4. **Ephemeris**: Astronomical formulas tested against Swiss Ephemeris (1900–2100) — Moon and Lagna within ~1', other planets within ~3.5'.
 5. **Languages**: Fully localized in English (`/`), Hindi (`/hi/`), Gujarati (`/gu/`), Tamil (`/ta/`), Telugu (`/te/`), and Kannada (`/kn/`).
 
 ## Verification & Citation Policy

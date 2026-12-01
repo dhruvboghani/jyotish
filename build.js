@@ -130,7 +130,7 @@ function pagesFor(L) {
     P('share', 'share/', { noindex: true }),
     P('privacy', 'privacy/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'privacy') }),
     P('terms', 'terms/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'terms') }),
-    ...require('./lib/trust-pages.js').trustPagesFor(L)
+    ...(L.meta.code === 'en' ? require('./lib/trust-pages.js').trustPagesFor(L) : [])
   ];
   return out;
 }
@@ -152,12 +152,19 @@ const LASTMOD_FILE = path.join(ROOT, 'seo-lastmod.json');
 const lastmodOld = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
 const lastmod = {}, changed = [];
 const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
-const hashOf = html => require('crypto').createHash('sha1').update(html.split(BUILD).join('')).digest('base64').slice(0, 16);
+const stripChrome = h => h.replace(/<(header|footer|nav)[\s\S]*?<\/\1>/g, '');
+const hashOf = html => require('crypto').createHash('sha1').update(stripChrome(html).split(BUILD).join('')).digest('base64').slice(0, 16);
+const assertCleanHtml = (html, label) => {
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+  const m = visible.match(/\[object Object\]|\bundefined\b|\bNaN\b|\{\{/);
+  if (m) throw new Error(`Build guard failed on ${label}: found "${m[0]}"`);
+};
 for (const l of LANGS) {
   for (const pg of PAGESETS[l]) {
     const dir = path.join(OUT, ALL[l].meta.path, pg.slug);
     fs.mkdirSync(dir, { recursive: true });
     const html = render(l, pg);
+    assertCleanHtml(html, l + ':' + pg.slug);
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     if (!pg.noindex) {
       const key = l + ':' + pg.slug, h = hashOf(html), prev = lastmodOld[key];
@@ -166,6 +173,14 @@ for (const l of LANGS) {
     }
     count++;
   }
+}
+const GR = require('./lib/guide-router.js');
+const guidePages = GR.guideSlugs();
+for (const pg of guidePages) {
+  const key = 'guide:' + pg.slug, prev = lastmodOld[key], html = GR.renderGuide('en', pg.slug) || '';
+  if (html) assertCleanHtml(html, 'guide:' + pg.slug);
+  const h = hashOf(html);
+  lastmod[key] = prev && prev[0] === h ? prev : [h, todayIso];
 }
 fs.writeFileSync(LASTMOD_FILE, JSON.stringify(lastmod, null, 0).replace(/\],"/g, '],\n"') + '\n');
 fs.writeFileSync(path.join(ROOT, '.indexnow-urls'), changed.join('\n'));
@@ -184,28 +199,26 @@ fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true }); // icons, manife
 fs.writeFileSync(path.join(OUT, 'config.js'), `window.KG_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || '', supabaseAnonKey: PUBLIC_KEY, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '', gemShop: process.env.GEM_SHOP_URL || '', social: require('./lib/social-links.js').links() })};\n`);
 
 const today = new Date().toISOString().slice(0, 10);
-const urlXml = (slug, freq, priority) => LANGS.map(l => `  <url>
+const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS).map(l => `  <url>
     <loc>${url(l, slug)}</loc>
-    <lastmod>${(lastmod[l + ':' + slug] || [0, todayIso])[1]}</lastmod>
-    <changefreq>${freq}</changefreq>
-    <priority>${priority}</priority>
-${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>
+    <lastmod>${(lastmod[l + ':' + slug] || lastmod['guide:' + slug] || [0, todayIso])[1]}</lastmod>
+${enOnly ? `    <xhtml:link rel="alternate" hreflang="en-IN" href="${url('en', slug)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>` : LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>`}
   </url>`).join('\n');
 const urlset = body => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
-const guidePages = require('./lib/guide-router.js').guideSlugs();
-fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(sitemap.map(pg => urlXml(pg.slug, pg.freq, pg.priority)).join('\n')));
-fs.writeFileSync(path.join(OUT, 'sitemap-guides.xml'), urlset(guidePages.map(pg => urlXml(pg.slug, pg.freq, pg.priority)).join('\n')));
+fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(sitemap.map(pg => urlXml(pg.slug, pg.enOnly)).join('\n')));
+fs.writeFileSync(path.join(OUT, 'sitemap-guides.xml'), urlset(guidePages.map(pg => urlXml(pg.slug, false)).join('\n')));
 // sitemap-daily.xml (city panchang, Rahu Kaal, Choghadiya, daily rashifal) is served by /api/seo so its lastmod is always today
 const newest = arr => arr.reduce((m, pg) => LANGS.reduce((mm, l) => { const d = (lastmod[l + ':' + pg.slug] || [0, ''])[1]; return d > mm ? d : mm; }, m), '');
+const newestGuide = guidePages.reduce((m, pg) => { const d = (lastmod['guide:' + pg.slug] || [0, ''])[1]; return d > m ? d : m; }, '');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', todayIso], ['sitemap-daily.xml', todayIso], ['sitemap-blog.xml', todayIso]].map(([f, d]) => `  <sitemap><loc>${SITE_URL}/${f}</loc><lastmod>${d || todayIso}</lastmod></sitemap>`).join('\n')}
+${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', newestGuide], ['sitemap-daily.xml', todayIso], ['sitemap-blog.xml', todayIso]].map(([f, d]) => `  <sitemap><loc>${SITE_URL}/${f}</loc><lastmod>${d || todayIso}</lastmod></sitemap>`).join('\n')}
 </sitemapindex>
 `);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *
 User-agent: Googlebot
 User-agent: Bingbot
+User-agent: Applebot
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User

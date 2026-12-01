@@ -1217,7 +1217,11 @@
     }
   ],
   "footer": {
-    "text": "Positions are computed from orbital mathematics with Lahiri ayanamsa. Readings follow classical rules and are a guide, not a certainty."
+    "text": "Positions are computed from orbital mathematics with Lahiri ayanamsa. Readings follow classical rules and are a guide, not a certainty.",
+    "methodology": "Methodology",
+    "about": "About",
+    "editorial": "Editorial Policy",
+    "contact": "Contact"
   },
   "admin": {
     "title": "Admin panel",
@@ -5716,6 +5720,270 @@
         {
           "q": "How do I know if my mobile number is lucky?",
           "a": "Add all the digits of the number and reduce the total to one digit. The number is lucky when that digit is friendly to both your Mulank and your Bhagyank. Type it into the mobile number check."
+        }
+      ],
+      "navamsha": [
+        {
+          "q": "What is a Navamsha (D9) chart?",
+          "a": "Navamsha (D9) divides each 30° zodiac sign into nine equal parts of 3° 20′. In Vedic astrology it is the most important divisional chart, used to assess marriage, partnership, spiritual strength, and whether planets in the birth chart (D1) truly deliver their promises."
+        },
+        {
+          "q": "Why is Navamsha checked for marriage?",
+          "a": "The D9 chart shows the inner strength of Venus, Jupiter, and the 7th house lord. Even if a planet looks strong in the Rashi (D1) chart, a weak or debilitated placement in Navamsha can indicate delays or adjustments in partnership."
+        },
+        {
+          "q": "What does Vargottama mean in Navamsha?",
+          "a": "A planet or Lagna is Vargottama when it occupies the same zodiac sign in both the birth chart (D1) and the Navamsha (D9) chart. Vargottama placements are considered exceptionally steady and supportive."
+        },
+        {
+          "q": "How accurate does birth time need to be for D9?",
+          "a": "Because each Navamsha spans 3° 20′, the Navamsha Lagna changes roughly every 13 minutes on average. An exact birth time within a few minutes is important for an accurate D9 Ascendant."
+        },
+        {
+          "q": "Does Navamsha replace the main Janma Kundali?",
+          "a": "No. D1 (Lagna chart) is always read first as the root chart, and Navamsha (D9) acts as the fruit or deeper confirmation of those placements, especially in the second half of life."
+        }
+      ],
+      "dasha": [
+        {
+          "q": "What is Vimshottari Mahadasha?",
+          "a": "Vimshottari Dasha is a 120-year planetary period system based on the Moon’s exact Nakshatra degree at birth. It divides life into major periods (Mahadasha) and sub-periods (Antardasha) ruled by the nine grahas."
+        },
+        {
+          "q": "How long is each planet’s Mahadasha?",
+          "a": "Ketu runs for 7 years, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, and Mercury 17 years — totalling 120 years in a fixed sequence."
+        },
+        {
+          "q": "How is the starting dasha calculated?",
+          "a": "The starting Mahadasha lord is the ruler of your birth Moon’s Nakshatra, and the remaining balance at birth depends on how much of that 13° 20′ Nakshatra the Moon had yet to traverse."
+        },
+        {
+          "q": "What is the difference between Mahadasha and Antardasha?",
+          "a": "Mahadasha sets the broad multi-year theme of life, while Antardasha (bhukti) acts as the sub-ruler that activates specific houses and yogas within that major period."
+        },
+        {
+          "q": "Can a challenging Mahadasha still bring good results?",
+          "a": "Yes. If the dasha lord is well-placed, owns a Kendra or Trikona house, or forms benefic yogas in your chart, its Antardashas can bring meaningful progress even during a demanding cycle."
+        }
+      ],
+      "ashtakavarga": [
+        {
+          "q": "What is Ashtakavarga in Vedic astrology?",
+          "a": "Ashtakavarga is a point-based strength system (bindus from 0 to 8 per sign) that measures how supportive each zodiac sign is for a planet based on its relative position from the Lagna and seven classical grahas."
+        },
+        {
+          "q": "What is Sarvashtakavarga (SAV)?",
+          "a": "Sarvashtakavarga sums the bindus of all seven planets across the 12 signs, always totalling 337 points. Signs with 28 or more bindus are generally strong and supportive."
+        },
+        {
+          "q": "How is Ashtakavarga used for transits (Gochar)?",
+          "a": "A transit through a sign is more fruitful when the transiting planet has 4 or more bindus in its Bhinnashtakavarga for that sign and the sign holds high Sarvashtakavarga points."
+        },
+        {
+          "q": "Which houses benefit from higher SAV bindus?",
+          "a": "Higher bindus in the 1st, 2nd, 4th, 5th, 9th, 10th, and 11th houses support health, wealth, career, and gains, while fewer bindus in the 6th, 8th, or 12th can reduce obstacles."
+        },
+        {
+          "q": "Why does Ashtakavarga exclude Rahu and Ketu?",
+          "a": "Classical Parashari Ashtakavarga uses the seven physical grahas (Sun through Saturn) plus the Lagna as the eight reference points, giving each planet a maximum of 8 bindus per sign."
+        }
+      ],
+      "gochar": [
+        {
+          "q": "What is Gochar (planetary transit)?",
+          "a": "Gochar refers to the current real-time movement of the nine grahas through the sidereal zodiac and how those transits interact with your natal Moon sign and Lagna."
+        },
+        {
+          "q": "What is Shani Sade Sati?",
+          "a": "Sade Sati is the 7.5-year period when Saturn transits the 12th, 1st, and 2nd signs from your natal Moon sign. Its impact depends heavily on Saturn’s natal strength and your running dasha."
+        },
+        {
+          "q": "Which transits are favourable from the Moon?",
+          "a": "Traditionally, Jupiter is favourable in houses 2, 5, 7, 9, and 11 from the Moon; Saturn in 3, 6, and 11; Sun and Mars in 3, 6, 10/11; and Moon in 1, 3, 6, 7, 10, and 11."
+        },
+        {
+          "q": "How do transits and Mahadasha work together?",
+          "a": "Dasha shows what is promised in a given period, while Gochar acts as the trigger that delivers events when slow planets like Jupiter and Saturn aspect or cross relevant houses."
+        },
+        {
+          "q": "How often do slow planet transits change?",
+          "a": "Jupiter changes signs roughly once a year, Rahu and Ketu every 18 months, and Saturn roughly every 2.5 years, making their transits major multi-year milestones."
+        }
+      ],
+      "hora": [
+        {
+          "q": "What is Planetary Hora?",
+          "a": "Hora divides the 24-hour day (from sunrise to the next sunrise) into 24 planetary hours ruled in Chaldean order: Saturn, Jupiter, Mars, Sun, Venus, Mercury, and Moon."
+        },
+        {
+          "q": "How is the first Hora of the day determined?",
+          "a": "The first Hora starting at local sunrise is always ruled by the planet of that weekday — Sun on Sunday, Moon on Monday, Mars on Tuesday, Mercury on Wednesday, Jupiter on Thursday, Venus on Friday, and Saturn on Saturday."
+        },
+        {
+          "q": "Which Horas are best for important work?",
+          "a": "Jupiter Hora supports learning, finances, and auspicious starts; Venus Hora suits art, relationships, and purchases; Mercury Hora favours study, writing, and trade; Sun Hora suits leadership."
+        },
+        {
+          "q": "Why does Hora length change by season and city?",
+          "a": "Daytime Horas equal one-twelfth of the span from local sunrise to sunset, and nighttime Horas equal one-twelfth of sunset to the next sunrise, so exact timings vary by city and season."
+        },
+        {
+          "q": "Are Saturn and Mars Horas always unfavourable?",
+          "a": "No. While gentler tasks suit benefic Horas, Mars Hora supports physical effort or courage, and Saturn Hora supports disciplined, routine, or long-term structural work."
+        }
+      ],
+      "varshphal": [
+        {
+          "q": "What is Varshphal (Tajika annual chart)?",
+          "a": "Varshphal is a solar-return chart cast for the exact minute each year when the transiting Sun returns to the precise sidereal degree, minute, and second it occupied at your birth."
+        },
+        {
+          "q": "What is the Muntha in Varshphal?",
+          "a": "Muntha is a progressed Lagna point that advances one sign per year from your natal Lagna. Its house placement in the annual chart highlights the main focus and opportunities of that year."
+        },
+        {
+          "q": "What is the Year Lord (Varshesha)?",
+          "a": "The Year Lord is selected from five candidates (Muntha lord, natal Lagna lord, Varsha Lagna lord, Tri-Rashi lord, and Din-Ratri lord) based on Panchavargiya Bala strength."
+        },
+        {
+          "q": "How is Mudda Dasha different from Vimshottari Dasha?",
+          "a": "Mudda Dasha compresses the 120-year Vimshottari cycle proportionally into a single 365.25-day solar year, giving month-by-month timing for that birthday-to-birthday year."
+        },
+        {
+          "q": "Does Varshphal replace the natal Kundali?",
+          "a": "No. Varshphal refines the forecast for a single year and should always be read alongside your natal chart and running Vimshottari Mahadasha."
+        }
+      ],
+      "mangal": [
+        {
+          "q": "What is Mangal Dosha (Manglik)?",
+          "a": "Mangal Dosha occurs when Mars sits in the 1st, 2nd, 4th, 7th, 8th, or 12th house of a birth chart. Grahavani checks it from the Lagna, Moon, and Venus and reports the exact rule."
+        },
+        {
+          "q": "How is Mangal Dosha cancelled?",
+          "a": "Classical texts list several cancellations, such as Mars in its own sign (Mesha/Vrishchika) or exaltation (Makara), strong benefic aspects from Jupiter, or both partners having Mangal Dosha."
+        },
+        {
+          "q": "Can two Mangliks marry?",
+          "a": "Yes. When both charts have Mangal Dosha of comparable strength, traditional matching considers the dosha balanced and cancelled."
+        },
+        {
+          "q": "Does Mangal Dosha from Lagna matter more than from Moon or Venus?",
+          "a": "Lagna is the primary reference, while Moon and Venus add supporting context. Many astrologers treat Lagna-based Mangal Dosha as the strongest."
+        },
+        {
+          "q": "Should marriage decisions rely only on Mangal Dosha?",
+          "a": "No. Ashtakoota Guna Milan, 7th house strength, Navamsha (D9), and running dashas should all be evaluated together before drawing conclusions."
+        }
+      ],
+      "lagna": [
+        {
+          "q": "How do I find my Lagna (Ascendant)?",
+          "a": "Your Lagna is the zodiac sign rising on the eastern horizon at your exact birth date, time, and birthplace. Enter those three details in the calculator to compute your Lagna sign and degree."
+        },
+        {
+          "q": "Why does exact birth time matter for Lagna?",
+          "a": "The eastern horizon moves through all 12 signs in 24 hours, so the Lagna changes roughly every two hours — and near a sign boundary, even a few minutes can shift your Ascendant."
+        },
+        {
+          "q": "What is the difference between Lagna and Moon sign?",
+          "a": "Lagna (Ascendant) shapes your outer personality, health, and the entire 12-house layout of your Kundali, whereas your Moon sign (Rashi) reflects your mind, emotions, and Nakshatra dasha start."
+        },
+        {
+          "q": "What is the Lagna Lord?",
+          "a": "The Lagna Lord is the planet that rules your rising sign (for example, Mars for Mesha or Sun for Simha). Its house placement and strength strongly influence overall vitality and life direction."
+        },
+        {
+          "q": "How does Lagna affect divisional charts like Navamsha?",
+          "a": "Your Lagna’s exact degree determines the Navamsha (D9) Ascendant and all 12 house cusps, making accurate birth time essential for deeper chart reading."
+        }
+      ],
+      "yogas": [
+        {
+          "q": "What are Yogas in a Janma Kundali?",
+          "a": "Yogas are specific planetary combinations formed by conjunctions, aspects, house lordships, or sign placements described in classical texts like Brihat Parashara Hora Shastra."
+        },
+        {
+          "q": "What is Gajakesari Yoga?",
+          "a": "Gajakesari Yoga forms when Jupiter occupies a Kendra (1st, 4th, 7th, or 10th house) from the Moon, traditionally linked with wisdom, reputation, and steady growth."
+        },
+        {
+          "q": "What are Rajayogas?",
+          "a": "Rajayogas arise when lords of Kendra houses (1, 4, 7, 10) and Trikona houses (1, 5, 9) connect by conjunction, mutual aspect, or sign exchange, supporting authority and achievement."
+        },
+        {
+          "q": "What are Pancha Mahapurusha Yogas?",
+          "a": "They are five classic yogas (Ruchaka, Bhadra, Hamsa, Malavya, Shasha) formed when Mars, Mercury, Jupiter, Venus, or Saturn sit in a Kendra in their own or exaltation sign."
+        },
+        {
+          "q": "Do all Yogas in a chart activate at once?",
+          "a": "No. A yoga manifests most clearly during the Mahadasha and Antardasha of the planets forming it, and its strength depends on dignity and house placement."
+        }
+      ],
+      "love": [
+        {
+          "q": "How is Love Compatibility calculated here?",
+          "a": "Grahavani computes both partners’ sidereal charts and runs the 36-point Ashtakoota Guna Milan along with Mangal Dosha and 7th-house checks."
+        },
+        {
+          "q": "How many Gunas are needed for a good match?",
+          "a": "Out of 36 Gunas, 18 or more is traditionally considered acceptable, 24+ is good, and 28+ is strong — provided Nadi and Bhakoot doshas are absent or cancelled."
+        },
+        {
+          "q": "What if birth time is unknown for one partner?",
+          "a": "Without birth time, Moon-sign-based Ashtakoota (if the Moon didn’t change signs that day) can still be estimated, though Lagna and Mangal Dosha checks require exact birth time."
+        },
+        {
+          "q": "What are Nadi and Bhakoot Dosha?",
+          "a": "Nadi (8 points) and Bhakoot (7 points) carry the highest weight in Guna Milan. Classical rules allow cancellations when Rashi lords are friendly or the same."
+        },
+        {
+          "q": "Is Guna Milan enough on its own?",
+          "a": "No. Compatibility also depends on Navamsha (D9), Venus/Jupiter strength, and whether both partners’ dashas align smoothly."
+        }
+      ],
+      "ratna": [
+        {
+          "q": "How are Rashi Ratna (gemstones) chosen in Vedic astrology?",
+          "a": "Classical Jyotish recommends gemstones based on functional benefic planets — especially the lords of the 1st, 5th, and 9th (Trikona) houses — rather than Moon sign alone."
+        },
+        {
+          "q": "Which planet corresponds to each gemstone?",
+          "a": "Ruby (Manik) for Sun, Pearl (Moti) for Moon, Red Coral (Moonga) for Mars, Emerald (Panna) for Mercury, Yellow Sapphire (Pukhraj) for Jupiter, Diamond/White Sapphire for Venus, and Blue Sapphire (Neelam) for Saturn."
+        },
+        {
+          "q": "Why should Blue Sapphire (Neelam) or Hessonite (Gomed) be tested carefully?",
+          "a": "Saturn, Rahu, and Ketu gemstones carry strong effects; traditional practice advises wearing them only if the planet is a clear functional benefic in your chart."
+        },
+        {
+          "q": "Should a weak or malefic planet’s gemstone be worn?",
+          "a": "Usually no. Strengthening a functional malefic (such as a 6th, 8th, or 12th lord) with a gemstone can amplify difficulties; mantra or charity is preferred instead."
+        },
+        {
+          "q": "Do I need a certified natural stone?",
+          "a": "Traditional Jyotish recommends untreated, natural gemstones of appropriate carat weight, worn after consulting a qualified astrologer on your full birth chart."
+        }
+      ],
+      "download": [
+        {
+          "q": "What platforms does the Grahavani app support?",
+          "a": "Grahavani is available as a mobile-friendly web app on every phone and browser, plus a native Android APK download for offline Kundali and Panchang calculations."
+        },
+        {
+          "q": "Does the Android app work offline?",
+          "a": "Yes. The Android app bundles Grahavani’s astronomical engine and city database locally, so you can compute Janma Kundali, Panchang, and Matching without internet access."
+        },
+        {
+          "q": "Are my saved Kundalis synced between web and app?",
+          "a": "Yes. When you sign in with your Grahavani account, saved birth charts and preferences sync securely across web and mobile."
+        },
+        {
+          "q": "Is the Grahavani app free?",
+          "a": "Yes. Core Kundali generation, 36-Guna Matching, daily Panchang, Rashifal, and Dasha timelines are free to use."
+        },
+        {
+          "q": "How do I install the Android APK safely?",
+          "a": "Download the APK directly from grahavani.dhruvboghani.com/download/, open the file on your Android device, and allow installation from your browser when prompted."
         }
       ]
     },
