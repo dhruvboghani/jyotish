@@ -129,7 +129,8 @@ function pagesFor(L) {
     P('learn', 'learn/', { priority: '0.8', freq: 'monthly', body: learnIndex(L) }),
     P('share', 'share/', { noindex: true }),
     P('privacy', 'privacy/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'privacy') }),
-    P('terms', 'terms/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'terms') })
+    P('terms', 'terms/', { priority: '0.3', freq: 'yearly', body: legalBody(L, 'terms') }),
+    ...require('./lib/trust-pages.js').trustPagesFor(L)
   ];
   return out;
 }
@@ -203,47 +204,17 @@ ${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', todayIso], ['s
 </sitemapindex>
 `);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+User-agent: Perplexity-User
 User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
@@ -251,7 +222,6 @@ Disallow: /share/
 Disallow: /admin/
 
 Sitemap: ${SITE_URL}/sitemap.xml
-Host: ${SITE_URL.replace(/^https?:\/\//, '')}
 `);
 
 const missing = [];

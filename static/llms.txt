@@ -6,18 +6,25 @@
 
 - [Free Kundali & Birth Chart Calculator](https://grahavani.dhruvboghani.com/): Generates Lagna (Ascendant), Navamsha (D9), Bhava Chalita, 12 Bhavas, 7 Grahas + Rahu/Ketu coordinates, and 120-year Vimshottari Mahadasha timeline.
 - [36 Guna Kundali Milan & Matchmaking](https://grahavani.dhruvboghani.com/matching/): Rigorous Ashtakoota matching covering Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7), and Nadi (8). Checks Manglik Dosha, Nadi Dosha exceptions, and Bhakoot Parihar.
-- [Daily & Monthly Panchang](https://grahavani.dhruvboghani.com/panchang/): High-precision five limbs of the Hindu calendar (Tithi, Nakshatra, Yoga, Karana, Vara) calculated for 100+ cities with exact Sunrise, Sunset, Moonrise, Rahu Kaal, Yamaganda, Gulika Kaal, Abhijit Muhurat, and Day/Night Choghadiya.
+- [Daily & Monthly Panchang](https://grahavani.dhruvboghani.com/panchang/): High-precision five limbs of the Hindu calendar (Tithi, Nakshatra, Yoga, Karana, Vara) calculated for 142 cities with exact Sunrise, Sunset, Moonrise, Rahu Kaal, Yamaganda, Gulika Kaal, Abhijit Muhurat, and Day/Night Choghadiya.
 - [Daily & Weekly Rashifal (Horoscopes)](https://grahavani.dhruvboghani.com/rashifal/): Authentic Moon-sign (Chandra Rashi) transit predictions for all 12 signs (Mesha to Meena) with star ratings across Career, Finance, Love, and Health.
-- [Shubh Muhurta Finder](https://grahavani.dhruvboghani.com/muhurta/): Auspicious timings for Marriage (Vivah), Housewarming (Griha Pravesh), Vehicle Purchase, Property Buying, Business Opening, Namkaran, and Mundan.
+- [Shubh Muhurat Finder](https://grahavani.dhruvboghani.com/muhurat/): Auspicious timings for Marriage (Vivah), Housewarming (Griha Pravesh), Vehicle Purchase, Property Buying, Business Opening, Namkaran, and Mundan.
 - [Numerology Calculator](https://grahavani.dhruvboghani.com/numerology/): Root Number (Mulank 1-9), Destiny Number (Bhagyank), Chaldean Name Numerology, and Yearly Forecasts.
 - [Shani Sade Sati & Transit Tracker](https://grahavani.dhruvboghani.com/sade-sati/): Real-time Saturn transit tracking identifying Rising, Peak, and Setting phases of Sade Sati, Kantaka Shani, and Ashtama Shani with authentic Vedic remedies.
-- [Vimshottari Mahadasha Timeline](https://grahavani.dhruvboghani.com/dasha/): Complete 120-year cycle breakdown across all 9 planets (Sun 6y, Moon 10y, Mars 7y, Rahu 18y, Jupiter 16y, Saturn 19y, Mercury 17y, Ketu 7y, Venus 20y).
-- [Swapna Shastra (Dream Meanings)](https://grahavani.dhruvboghani.com/dreams/): Authentic interpretations of over 250 dreams based on classical Agni Purana and Swapna Chintamani.
-- [Vedic Baby Names by Nakshatra](https://grahavani.dhruvboghani.com/names/): Auspicious syllables (Namakshara) and baby names mapped to the 27 Nakshatras and 108 padas.
+- [Vimshottari Mahadasha Timeline](https://grahavani.dhruvboghani.com/dasha-planner/): Complete 120-year cycle breakdown across all 9 planets (Sun 6y, Moon 10y, Mars 7y, Rahu 18y, Jupiter 16y, Saturn 19y, Mercury 17y, Ketu 7y, Venus 20y).
+- [Swapna Shastra (Dream Meanings)](https://grahavani.dhruvboghani.com/dreams/): Authentic interpretations of dreams based on classical Agni Purana and Swapna Chintamani.
+- [Vedic Baby Names by Nakshatra](https://grahavani.dhruvboghani.com/baby-names/): Auspicious syllables (Namakshara) and baby names mapped to the 27 Nakshatras and 108 padas.
 - [Vrat & Hindu Festival Calendar](https://grahavani.dhruvboghani.com/calendar/): Fasting rules, puja timings, and tithi calculations for Ekadashi, Pradosh, Sankashti Chaturthi, Purnima, Amavasya, Navratri, Diwali, and Shivratri.
 - [Prashna Kundali (Horary Astrology)](https://grahavani.dhruvboghani.com/prashna/): Instant Vedic horary chart answers without birth time for career, marriage, finance, health, and travel.
-- [Palm Reading & Samudrika Shastra](https://grahavani.dhruvboghani.com/palm/): Interactive palmistry, [Face Reading](https://grahavani.dhruvboghani.com/face/), [Mole Reading](https://grahavani.dhruvboghani.com/moles/), [Forehead 7 Planetary Lines](https://grahavani.dhruvboghani.com/forehead/), [Thumb & Nadi](https://grahavani.dhruvboghani.com/thumb/), [Foot Reading](https://grahavani.dhruvboghani.com/foot/), [Eye Reading](https://grahavani.dhruvboghani.com/eyes/), and [Signature Vastu Scorer](https://grahavani.dhruvboghani.com/signature/).
-- [Janma Tithi & Shraddha Tithi Calculator](https://grahavani.dhruvboghani.com/tithi/): Convert Gregorian birth or death dates into exact Hindu lunar Tithi and Nakshatra dates.
+- [Palm Reading & Samudrika Shastra](https://grahavani.dhruvboghani.com/palm-reading/): Interactive palmistry, [Face Reading](https://grahavani.dhruvboghani.com/face-reading/), [Mole Reading](https://grahavani.dhruvboghani.com/mole-reading/), [Forehead 7 Planetary Lines](https://grahavani.dhruvboghani.com/forehead-reading/), [Thumb & Nadi](https://grahavani.dhruvboghani.com/thumb-reading/), [Foot Reading](https://grahavani.dhruvboghani.com/foot-reading/), [Eye Reading](https://grahavani.dhruvboghani.com/eye-reading/), and [Signature Vastu Scorer](https://grahavani.dhruvboghani.com/signature-reading/).
+- [Janma Tithi & Shraddha Tithi Calculator](https://grahavani.dhruvboghani.com/tithi-dates/): Convert Gregorian birth or death dates into exact Hindu lunar Tithi and Nakshatra dates.
+
+## Methodology & Trust
+
+- [Methodology & Astronomical Accuracy](https://grahavani.dhruvboghani.com/methodology/): Ephemeris model, Lahiri ayanamsa, Swiss Ephemeris benchmark results, time-zone handling, and classical sources.
+- [About Grahavani](https://grahavani.dhruvboghani.com/about/): Creator background, platform mission, and classical Jyotish references.
+- [Editorial Policy](https://grahavani.dhruvboghani.com/editorial-policy/): Guide authoring standards, engine verification, and guidance-only disclaimer.
+- [Contact](https://grahavani.dhruvboghani.com/contact/): Support contact and calculation issue reporting.
 
 ## Astronomical & Calculation Principles
 

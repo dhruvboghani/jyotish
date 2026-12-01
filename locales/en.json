@@ -91,9 +91,9 @@
   },
   "hero": {
     "kicker": "Vedic Jyotish · computed, not guessed",
-    "h1a": "Your Janma Kundali,",
-    "h1b": "calculated from the sky itself.",
-    "sub": "Enter a birth date, time and place. Every graha, the Lagna, panchang, yogas and dasha periods are worked out by astronomical mathematics.",
+    "h1a": "Free Kundali Online:",
+    "h1b": "Janma Kundali with Dasha, Yogas & Panchang",
+    "sub": "Your Janma Kundali, calculated from the sky itself — enter a birth date, time and place for exact graha degrees, Lagna, yogas, panchang and dasha.",
     "trust1": "Moon within 1′ of Swiss Ephemeris",
     "trust2": "Lahiri ayanamsa",
     "trust3": "Free · 6 languages",
@@ -1558,7 +1558,8 @@
     "dreamcalc": {
       "h": "Dream Interpreter (Swapna Shastra)",
       "p": "Timing calculator and Vedic meanings for nocturnal omens and dreams."
-    }
+    },
+    "eyebrow": "Jyotish Suite"
   },
   "pages": {
     "matching": {

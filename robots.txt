@@ -1,45 +1,15 @@
 User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+User-agent: Perplexity-User
 User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
@@ -47,4 +17,3 @@ Disallow: /share/
 Disallow: /admin/
 
 Sitemap: https://grahavani.dhruvboghani.com/sitemap.xml
-Host: grahavani.dhruvboghani.com
