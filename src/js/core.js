@@ -2027,12 +2027,13 @@ function renderAuthSlot() {
   if (!session) { slot.innerHTML = `<button class="btn-line" type="button" data-auth="login">${esc(t('nav.login'))}</button>`; return; }
   const u = session.user, nm = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || u.email;
   slot.innerHTML = `<span class="user"><button type="button" id="userbtn" aria-haspopup="true" aria-expanded="false"><span class="av">${esc(String(nm).charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span></button>
-    <div class="menu" id="usermenu" hidden><div class="who">${esc(u.email || '')}</div><button type="button" data-menu="saved">${ic('i-users')}${esc(t('nav.myCharts'))}</button><a href="${HOME}family/" class="menu-link">${ic('i-users')}${esc(t('nav.family'))}</a><a href="${HOME}matching/" class="menu-link">${ic('i-heart')}${esc(t('nav.matching'))}</a><a href="${HOME}names/" class="menu-link">${ic('i-star')}${esc(t('nav.names'))}</a><a href="${HOME}muhurta/" class="menu-link">${ic('i-cal')}${esc(t('nav.muhurta'))}</a><a href="${HOME}sadhana/" class="menu-link">${ic('i-check')}${esc(t('nav.sadhana'))}</a><a href="${HOME}settings/" class="menu-link">${ic('i-shield')}${esc(t('nav.settings'))}</a>${isAdmin ? `<button type="button" data-menu="admin">${ic('i-shield')}${esc(t('admin.title'))}</button>` : ''}<button type="button" data-menu="logout">${ic('i-logout')}${esc(t('nav.logout'))}</button></div></span>`;
+    <div class="menu" id="usermenu" hidden><div class="who">${esc(u.email || '')}</div><button type="button" data-menu="saved">${ic('i-users')}${esc(t('nav.myCharts'))}</button><button type="button" data-menu="brand">${ic('i-star')}${esc(t('st.brandTitle'))}</button><a href="${HOME}family/" class="menu-link">${ic('i-users')}${esc(t('nav.family'))}</a><a href="${HOME}matching/" class="menu-link">${ic('i-heart')}${esc(t('nav.matching'))}</a><a href="${HOME}names/" class="menu-link">${ic('i-star')}${esc(t('nav.names'))}</a><a href="${HOME}muhurta/" class="menu-link">${ic('i-cal')}${esc(t('nav.muhurta'))}</a><a href="${HOME}sadhana/" class="menu-link">${ic('i-check')}${esc(t('nav.sadhana'))}</a><a href="${HOME}settings/" class="menu-link">${ic('i-shield')}${esc(t('nav.settings'))}</a>${isAdmin ? `<button type="button" data-menu="admin">${ic('i-shield')}${esc(t('admin.title'))}</button>` : ''}<button type="button" data-menu="logout">${ic('i-logout')}${esc(t('nav.logout'))}</button></div></span>`;
   const btn = $('#userbtn'), menu = $('#usermenu');
   btn.onclick = () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); };
   menu.onclick = async e => {
     const m = e.target.closest('[data-menu]'); if (!m) return; menu.hidden = true;
     if (m.dataset.menu === 'saved') savedModal();
+    if (m.dataset.menu === 'brand') brandModal();
     if (m.dataset.menu === 'admin') { track('admin_open'); location.href = HOME + 'admin/'; }
     if (m.dataset.menu === 'logout') { track('logout'); ACT.flush(); await sb.auth.signOut(); }
   };
@@ -2056,7 +2057,69 @@ async function saveSettings(patch) {
   if (!error) settingsCache = { ...(settingsCache || {}), ...patch };
   return error;
 }
-authHooks.push(() => { settingsCache = null; });
+authHooks.push((ev, s) => { settingsCache = null; maybePromptBrand(s); });
+
+async function brandModal() {
+  if (!session) { authModal('login', 'settings'); return; }
+  const s = await loadSettings(true) || {};
+  const b = s.brand || {};
+  let logo = b.logo || null;
+  openModal(`<h2>${esc(t('st.brandTitle'))}</h2><p class="muted">${esc(t('st.brandLede'))}</p>
+    <form id="bm-form" novalidate class="st-form" style="margin-top:14px">
+      <label class="chk"><input type="checkbox" id="bm-on"${b.enabled ? ' checked' : ''}><span>${esc(t('st.brandOn'))}</span></label>
+      <div class="row2">
+        <div class="field"><label for="bm-name">${esc(t('st.bName'))}</label><input id="bm-name" type="text" maxlength="80" value="${esc(b.name || '')}"></div>
+        <div class="field"><label for="bm-phone">${esc(t('st.phone'))}</label><input id="bm-phone" type="tel" maxlength="40" value="${esc(b.phone || '')}"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="bm-email">${esc(t('auth.email'))}</label><input id="bm-email" type="email" maxlength="80" value="${esc(b.email || '')}"></div>
+        <div class="field"><label for="bm-web">${esc(t('st.bWeb'))}</label><input id="bm-web" type="text" maxlength="80" value="${esc(b.website || '')}"></div>
+      </div>
+      <div class="field"><label for="bm-addr">${esc(t('st.bAddr'))}</label><input id="bm-addr" type="text" maxlength="160" value="${esc(b.address || '')}"></div>
+      <div class="field"><label for="bm-logo">${esc(t('st.bLogo'))}</label><input id="bm-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><div class="logo-prev" id="bm-prev">${logo ? `<img src="${esc(logo)}" alt="">` : ''}</div><button class="linkbtn" type="button" id="bm-clear">${esc(t('st.bClear'))}</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn-cta" type="submit">${esc(t('st.save'))}</button>
+        <button class="btn-line" type="button" id="bm-skip">${esc(t('app.later') || 'Later')}</button>
+      </div>
+    </form>`, true);
+  $('#bm-logo').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => {
+      const sc = Math.min(1, 320 / img.width, 160 / img.height), c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      logo = c.toDataURL('image/png'); if (logo.length > 220000) logo = c.toDataURL('image/jpeg', 0.85);
+      $('#bm-prev').innerHTML = `<img src="${logo}" alt="">`; URL.revokeObjectURL(u);
+    };
+    img.src = u;
+  };
+  $('#bm-clear').onclick = () => { logo = null; $('#bm-prev').innerHTML = ''; $('#bm-logo').value = ''; };
+  $('#bm-skip').onclick = () => { if (session) store.set('kg-brand-prompted-' + session.user.id, '1'); closeModal(); };
+  $('#bm-form').onsubmit = async e => {
+    e.preventDefault();
+    const brand = { enabled: $('#bm-on').checked, name: $('#bm-name').value.trim(), phone: $('#bm-phone').value.trim(), email: $('#bm-email').value.trim(), website: $('#bm-web').value.trim(), address: $('#bm-addr').value.trim(), logo };
+    const err = await saveSettings({ brand });
+    if (err) { toast(/relation|exist/.test(err.message) ? t('notes.setup') : err.message); return; }
+    if (session) store.set('kg-brand-prompted-' + session.user.id, '1');
+    toast(t('st.saved'));
+    closeModal();
+    window.dispatchEvent(new CustomEvent('gv:brand-updated'));
+  };
+}
+
+let brandPromptChecked = false;
+async function maybePromptBrand(s) {
+  if (brandPromptChecked || !s || !s.user || !sb) return;
+  if (/\/(settings|admin)\//.test(location.pathname)) return;
+  const key = 'kg-brand-prompted-' + s.user.id;
+  if (store.get(key) === '1') { brandPromptChecked = true; return; }
+  brandPromptChecked = true;
+  const st = await loadSettings();
+  if (!st || st.error) return;
+  store.set(key, '1');
+  if (!(st.brand && st.brand.enabled) && !(modal && modal.innerHTML)) brandModal();
+}
 
 // ---------- Read aloud (Rashifal) ----------
 // Browser speech synthesis on the web; the phone's text-to-speech engine in the app (Android WebView has none).

@@ -134,3 +134,4 @@ async function brandHead() {
   let foot = $('.print-foot'); if (!foot) { foot = document.createElement('div'); foot.className = 'print-foot'; $('#results').appendChild(foot); }
   foot.textContent = [b.name, b.phone, b.website].filter(Boolean).join(' · ');
 }
+window.addEventListener('gv:brand-updated', brandHead);

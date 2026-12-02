@@ -161,7 +161,7 @@ const assertCleanHtml = (html, label) => {
 };
 for (const l of LANGS) {
   for (const pg of PAGESETS[l]) {
-    const dir = path.join(OUT, ALL[l].meta.path, pg.slug);
+    const dir = path.join(OUT, pg.enOnly ? '' : ALL[l].meta.path, pg.slug);
     fs.mkdirSync(dir, { recursive: true });
     const html = render(l, pg);
     assertCleanHtml(html, l + ':' + pg.slug);
@@ -184,8 +184,9 @@ for (const pg of guidePages) {
 }
 fs.writeFileSync(LASTMOD_FILE, JSON.stringify(lastmod, null, 0).replace(/\],"/g, '],\n"') + '\n');
 fs.writeFileSync(path.join(ROOT, '.indexnow-urls'), changed.join('\n'));
-for (const pg of PAGESETS.en) if (!pg.noindex) sitemap.push(pg);
-fs.writeFileSync(path.join(OUT, '404.html'), require('./lib/routes/seo.js').notFound('en'));
+for (const pg of PAGESETS.hi) if (!pg.noindex) sitemap.push(pg);
+for (const pg of PAGESETS.en) if (!pg.noindex && pg.enOnly) sitemap.push(pg);
+fs.writeFileSync(path.join(OUT, '404.html'), require('./lib/routes/seo.js').notFound('hi'));
 for (const [name, parts] of Object.entries(BUNDLES)) {
   const src = parts.map(p => `// ---- ${p}.js ----\n` + read(`src/js/${p}.js`)).join('\n');
   fs.writeFileSync(path.join(OUT, 'assets', name + '.js'), `(function () {\n'use strict';\nconst ASSET_V = ${JSON.stringify(BUILD)};\n${src}\nboot();\n})();\n`);
@@ -200,9 +201,9 @@ fs.writeFileSync(path.join(OUT, 'config.js'), `window.KG_CONFIG=${JSON.stringify
 
 const today = new Date().toISOString().slice(0, 10);
 const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS).map(l => `  <url>
-    <loc>${url(l, slug)}</loc>
+    <loc>${enOnly ? `${SITE_URL}/${slug}` : url(l, slug)}</loc>
     <lastmod>${(lastmod[l + ':' + slug] || lastmod['guide:' + slug] || [0, todayIso])[1]}</lastmod>
-${enOnly ? `    <xhtml:link rel="alternate" hreflang="en-IN" href="${url('en', slug)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>` : LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', slug)}"/>`}
+${enOnly ? `    <xhtml:link rel="alternate" hreflang="en-IN" href="${SITE_URL}/${slug}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/${slug}"/>` : LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('hi', slug)}"/>`}
   </url>`).join('\n');
 const urlset = body => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(sitemap.map(pg => urlXml(pg.slug, pg.enOnly)).join('\n')));
