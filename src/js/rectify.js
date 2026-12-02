@@ -31,8 +31,8 @@
 
     const trs = rows.map(r => `<tr class="${r.active ? 'now' : ''}"><td>${r.from} – ${r.to}</td><td>${rg(r.lagna, 'rg sm')}${esc(rn(r.lagna))}</td><td>${rg(r.d9, 'rg sm')}${esc(rn(r.d9))}</td><td>${r.active ? `<span class="tag gold">Entered Time</span>` : ''}</td></tr>`).join('');
     $('#rc-res').innerHTML = `
-      <div class="card tbl-card" style="margin-top:18px">
-        <h2 class="h3" style="margin-bottom:10px">Lagna &amp; Navamsha (D9) Windows (±2 Hours)</h2>
+      <h2 class="sub-h">Lagna &amp; Navamsha (D9) Windows (±2 Hours)</h2>
+      <div class="card tbl-card">
         <table><thead><tr><th>Time Window</th><th>Lagna (D1)</th><th>Navamsha (D9)</th><th></th></tr></thead><tbody>${trs}</tbody></table>
       </div>`;
   }

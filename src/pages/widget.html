@@ -38,15 +38,15 @@
         </select>
       </div>
     </div>
-    <div class="field">
+    <div class="field full">
       <label for="wg-code">{{widgetTool.embedLabel}}</label>
-      <textarea id="wg-code" rows="4" readonly></textarea>
+      <textarea id="wg-code" rows="4" readonly style="width:100%;font-family:var(--f-mono);font-size:13px;padding:12px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg)"></textarea>
     </div>
     <button class="btn-cta" type="button" id="wg-copy">{{widgetTool.copyBtn}}</button>
   </div>
 
-  <div class="card" style="margin-top:18px">
-    <h2 class="h3">{{widgetTool.previewLabel}}</h2>
-    <iframe id="wg-prev" title="Grahavani Daily Panchang Widget" style="width:100%;height:420px;border:1px solid var(--line);border-radius:12px;margin-top:10px"></iframe>
+  <h2 class="sub-h">{{widgetTool.previewLabel}}</h2>
+  <div class="card pad">
+    <iframe id="wg-prev" title="Grahavani Daily Panchang Widget" style="width:100%;height:420px;border:1px solid var(--line);border-radius:12px"></iframe>
   </div>
 </main>

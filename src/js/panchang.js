@@ -20,7 +20,7 @@ function renderPersonal() {
   const chandra = (tMoon - bMoon + 12) % 12 + 1;
   const taraGood = [2, 4, 6, 8, 9].includes(tara), taraBad = [3, 5, 7].includes(tara);
   const chanGood = [1, 3, 6, 7, 10, 11].includes(chandra);
-  box.innerHTML = `<div class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
+  box.innerHTML = `<div class="card pad" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
     <div><span class="eyebrow">Personal Panchang · ${esc(b.name || t('res.defaultName'))}</span><div><strong>${esc(nk(bNak))}</strong> · ${esc(rn(bMoon))}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       <span class="tag ${taraGood ? 'good' : taraBad ? 'bad' : 'gold'}">Tara Bala: ${TARA_NAMES[tara - 1]} (${tara}/9)</span>

@@ -42,7 +42,7 @@
           <div class="fact"><span class="ic">${rg(ninthSign, 'rg')}</span><div><dt>9th House (Dharma)</dt><dd>${esc(rn(ninthSign))} · ${esc(gn(ninthLord))}</dd></div></div>
         </div>
       </section>
-      <section class="card prose" style="margin-top:18px">
+      <section class="card pad prose" style="margin-top:20px">
         <h2 class="h3">Traditional Pitra Upay (Remedies)</h2>
         <ul>${rem.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
       </section>`;

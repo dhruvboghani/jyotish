@@ -38,7 +38,7 @@
           <div class="fact"><span class="ic">${ic('i-pin')}</span><div><dt>Deity / Element</dt><dd>${esc(d.deity)} · ${esc(d.elem)}</dd></div></div>
         </div>
       </section>
-      <section class="card prose" style="margin-top:18px">
+      <section class="card pad prose" style="margin-top:20px">
         <h2 class="h3">Vastu Guidance &amp; Simple Remedy</h2>
         <p>${esc(r.rem)}</p>
       </section>`;

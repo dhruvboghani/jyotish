@@ -22,7 +22,8 @@
     const row = (lbl, va, vb) => `<tr><th>${esc(lbl)}</th><td>${va}</td><td>${vb}</td></tr>`;
 
     $('#cm-res').innerHTML = `
-      <div class="card tbl-card" style="margin-top:18px">
+      <h2 class="sub-h">${esc(t('pages.compareTool.title'))}</h2>
+      <div class="card tbl-card">
         <table>
           <thead><tr><th>Attribute</th><th>${esc(a.name || 'Chart A')}</th><th>${esc(b.name || 'Chart B')}</th></tr></thead>
           <tbody>

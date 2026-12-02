@@ -72,11 +72,9 @@
           <div class="fact"><span class="ic">${g('Saturn', 'gimg')}</span><div><dt>${esc(gn('Saturn'))} (${esc(t('sec.dasha.now'))})</dt><dd>${esc(rn(nowSat))} (${hNow}th)</dd></div></div>
         </div>
       </section>
-      <section class="card" style="margin-top:18px">
-        <h2 class="h3">${esc(t('sadesatiTool.timelineH'))}</h2>
-        <div class="tbl-card" style="margin-top:10px"><table><thead><tr><th>Phase</th><th>${esc(gn('Saturn'))}</th><th>Period</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-      </section>
-      <section class="card prose" style="margin-top:18px">
+      <h2 class="sub-h">${esc(t('sadesatiTool.timelineH'))}</h2>
+      <div class="card tbl-card"><table><thead><tr><th>Phase</th><th>${esc(gn('Saturn'))}</th><th>Period</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <section class="card pad prose" style="margin-top:20px">
         <h2 class="h3">${esc(t('sadesatiTool.remediesH'))}</h2>
         <ul>${SAT_UPAY.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
       </section>`;

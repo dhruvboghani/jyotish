@@ -50,8 +50,8 @@
     }
 
     const cards = yogas.length
-      ? yogas.map(y => `<div class="card">${g(y.planet, 'gimg sm')} <strong>${esc(y.name)}</strong> <span class="tag ${y.tone}">${y.tone === 'good' ? 'Present' : 'Special'}</span><p class="muted" style="margin-top:8px">${esc(y.desc)}</p></div>`).join('')
-      : `<div class="card"><p class="muted">No major classical Rajayoga or Pancha Mahapurusha combination formed in D1; check planetary strengths and running Dasha for supportive periods.</p></div>`;
+      ? yogas.map(y => `<article class="card graha" style="--gc:${COL[y.planet] || 'var(--gold)'}"><div class="top">${g(y.planet, 'gimg')}<h3 style="margin:0">${esc(y.name)}<small>${esc(gn(y.planet))}</small></h3><span class="tag verdict ${y.tone}">${y.tone === 'good' ? 'Present' : 'Special'}</span></div><p class="read">${esc(y.desc)}</p></article>`).join('')
+      : `<div class="card pad"><p class="muted">No major classical Rajayoga or Pancha Mahapurusha combination formed in D1; check planetary strengths and running Dasha for supportive periods.</p></div>`;
 
     $('#ry-res').innerHTML = `
       <section class="card profile" style="margin-top:20px">
@@ -61,7 +61,7 @@
           <p class="muted">${rg(c.lagna.sign, 'rg sm')} ${esc(rn(c.lagna.sign))} Lagna · ${yogas.length} Rajayoga(s) found</p>
         </div>
       </section>
-      <div class="graha-grid" style="margin-top:18px">${cards}</div>`;
+      <div class="graha-grid" style="margin-top:20px">${cards}</div>`;
   }
 
   $('#ry-form').addEventListener('submit', e => { e.preventDefault(); run(); });

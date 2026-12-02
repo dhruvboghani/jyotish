@@ -627,6 +627,8 @@ body.nav-open { overflow: hidden; }
 .toolbar { padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; margin-bottom: 22px; position: relative; z-index: 5; }
 .toolbar .field { flex: 1 1 220px; }
 .toolbar .pick-saved, .toolbar .row2, .toolbar .full { flex: 1 1 100%; }
+.card.pad { padding: 22px 24px; }
+@media (max-width: 640px) { .card.pad { padding: 16px; } }
 .toolbar .seg { align-self: flex-end; }
 .cityfield .suggest { top: 74px; }
 .cityfield .linkbtn { justify-self: start; font-size: 13px; }

@@ -46,7 +46,7 @@
           <div class="fact"><span class="ic">${g(ishtaPlanet, 'gimg')}</span><div><dt>12th from Karakamsha</dt><dd>${esc(rn(house12))} · ${esc(gn(ishtaPlanet))}</dd></div></div>
         </div>
       </section>
-      <section class="card prose" style="margin-top:18px">
+      <section class="card pad prose" style="margin-top:20px">
         <h2 class="h3">Jaimini Chara Karakas &amp; Palana Devata</h2>
         <p><strong>Palana Devata (Sustainer):</strong> ${g(palanaPlanet, 'gimg sm')}${esc(gn(palanaPlanet))} (${esc((DEITY[palanaPlanet] || {}).name || '')}) — supports material stability and daily sustenance.</p>
         <p class="muted small">Note: Ishta Devata is traditionally seen from the 12th house from Karakamsha (the Navamsha sign of your highest-degree planet, Atmakaraka).</p>
