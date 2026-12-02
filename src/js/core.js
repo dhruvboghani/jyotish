@@ -1193,6 +1193,10 @@ function socialPanel(body) {
   });
   // ---- 52-Topic Reel Catalog & Weekly Schedule (Today, Tomorrow, Sun–Sat) ----
   const REEL_TOPICS = [
+    ['rashi-gochar', 'Rashi Events', 'Planetary Rashi Transit (Gochar — Benefits & Caution)',
+      'ग्रह राशि परिवर्तन ({DATE})। ग्रहों के राशि बदलने से सभी 12 राशियों के करियर, धन और स्वास्थ्य पर सीधा असर पड़ता है।\nशुभ भावों में गोचर करने वाली राशियों को तरक्की और धन लाभ मिलता है, जबकि 4, 8, 12 या साढ़ेसाती वाली राशियों को धैर्य रखना चाहिए।\nग्रह शांति के सरल उपाय और अपनी राशि का पूरा गोचर फल ग्रहवाणी पर देखें।',
+      [['शुभ राशियाँ (लाभ)', 'करियर, पदोन्नति और रुके धन के प्रबल योग'], ['सतर्क राशियाँ (सावधानी)', 'बड़ा निवेश, उधार और अनावश्यक विवाद टालें'], ['सरल वैदिक उपाय', 'इष्टदेव मंत्र जप व संबंधित ग्रह की वस्तु दान करें']],
+      [['साढ़ेसाती / ढैया नियम', 'शनि 12, 1, 2 (साढ़ेसाती) व 4, 8 (ढैया) में परिश्रम बढ़ाते हैं'], ['गुरु गोचर नियम', 'गुरु 2, 5, 7, 9, 11 भाव में विशेष शुभ फल देते हैं'], ['पूरा गोचर फल', 'अपनी जन्म राशि से सटीक गोचर प्रभाव ग्रहवाणी पर देखें']]],
     ['daily-rashifal', 'Daily & Weekly', 'Daily Rashifal (12 Signs)',
       'आज {DATE} ({WD}) का दैनिक राशिफल। करियर, धन, प्रेम और स्वास्थ्य में आज कई राशियों को नए अवसर मिलेंगे।\nआज {CH} राशि के लिए चंद्राष्टम है, इसलिए बड़े निवेश, उधार और तीखी बहस से बचना शुभ रहेगा।\nप्रातः सूर्य को अर्घ्य दें, शुभ रंग धारण करें और ग्रहवाणी पर अपनी पूरी 12 राशियों की रिपोर्ट देखें।',
       [['शुभ राशि संकेत', 'करियर और रुके कार्यों में आज नई गति मिलेगी'], ['सतर्क राशि', 'चंद्राष्टम ({CH}) आज जोखिम व विवाद टालें'], ['लकी टिप', 'प्रातः सूर्य को अर्घ्य दें व शुभ रंग धारण करें']],
@@ -1479,7 +1483,8 @@ function socialPanel(body) {
       'rashi-ratna': '#rashiratna #gemstones #jyotishratna #vedicastrology #grahavani',
       'mantra-japa': '#mantrajapa #108beads #sanatandharma #bhakti #grahavani',
       'tithi-dates': '#janmatithi #shraddhatithi #hindupanchang #vedicastrology #grahavani',
-      'puja-vrat': '#pujavidhi #vratkatha #sanatandharma #hindufestivals #grahavani'
+      'puja-vrat': '#pujavidhi #vratkatha #sanatandharma #hindufestivals #grahavani',
+      'rashi-gochar': '#grahagochar #rashiparivartan #shanigochar #rashifal #grahavani'
     };
     const tagsMap = {
       'Daily & Weekly': '#aajkarashifal #dainikpanchang #shubhmuhurat #vedicastrology #grahavani',
@@ -1489,13 +1494,18 @@ function socialPanel(body) {
       'Samudrika & Divination': '#samudrikashastra #palmistry #vastutips #vedicastrology #grahavani',
       'Spiritual & Utility': '#sanatandharma #vrattyohar #bhakti #vedicastrology #grahavani'
     };
+    const ev = st.noticeEvent && st.noticeEvent.topic === cur[0] && st.noticeEvent.date === st.date ? st.noticeEvent : null;
     const tags = TOPIC_TAGS[cur[0]] || tagsMap[cur[1]] || '#vedicastrology #jyotish #horoscope #rashifal #grahavani';
-    const pts = [...(cur[4] || []), ...(cur[5] || [])].map(([k, v]) => `• ${fillTopicVars(k, ctx)}: ${fillTopicVars(v, ctx)}`);
-    const kwPts = [...(cur[4] || []), ...(cur[5] || [])].map(([k]) => fillTopicVars(k, ctx)).join(', ');
+    const rawPts = ev && ev.points && ev.points.length ? ev.points : (cur[4] || []);
+    const pts = [...rawPts, ...(cur[5] || [])].map(([k, v]) => `• ${fillTopicVars(k, ctx)}: ${fillTopicVars(v, ctx)}`);
+    const kwPts = [...rawPts, ...(cur[5] || [])].map(([k]) => fillTopicVars(k, ctx)).join(', ');
+    const evTitle = ev && ev.name ? ev.name : cur[2];
+    const evBody = ev && ev.script ? ev.script : fillTopicVars(cur[3], ctx);
+    const evSeo = ev && ev.seo ? ev.seo + ', ' : '';
     topCap.value = [
-      `✨ ${cur[2]} (${st.date})`,
+      `✨ ${evTitle} (${st.date})`,
       '',
-      fillTopicVars(cur[3], ctx),
+      evBody,
       '',
       ...pts,
       '',
@@ -1503,7 +1513,7 @@ function socialPanel(body) {
       `👇 कमेंट में अपनी राशि या जन्म तिथि लिखें और अपनों के साथ शेयर करें 🙏`,
       `🔗 Free Vedic Kundali & Tools: ${host} (Link in Bio)`,
       '',
-      `${cur[2]}, ${cur[0].replace(/-/g, ' ')}, ${cur[1]}, ${kwPts}, ${st.date}, grahavani, vedic astrology, jyotish in hindi, free kundali online, hindu panchang, shubh muhurat, vedic remedies`,
+      `${evSeo}${evTitle}, ${cur[0].replace(/-/g, ' ')}, ${cur[1]}, ${kwPts}, ${st.date}, grahavani, vedic astrology, jyotish in hindi, free kundali online, hindu panchang, shubh muhurat, vedic remedies`,
       '',
       tags
     ].join('\n');
@@ -1610,8 +1620,9 @@ function socialPanel(body) {
         const music = st.music && st.music !== 'none' ? '/music/' + st.music : null;
         const ttsText = (topScript && topScript.value.trim()) || fillTopicVars(cur[3], topicContext());
         const tts = apiUrl('/api/social/?tts=' + encodeURIComponent(ttsText) + '&lang=hi');
+        const ev = st.noticeEvent && st.noticeEvent.topic === cur[0] && st.noticeEvent.date === st.date ? st.noticeEvent : null;
         const [s1, s2] = await Promise.all([
-          topicCardBlobs(cur, cur[4], cur[1].toUpperCase()),
+          topicCardBlobs(cur, (ev && ev.points && ev.points.length) ? ev.points : cur[4], (ev && ev.name) ? ev.name : cur[1].toUpperCase()),
           topicCardBlobs(cur, cur[5], 'विस्तृत नियम व उपाय')
         ]);
         const TOPIC_CARDS = {
@@ -1818,15 +1829,20 @@ function socialPanel(body) {
       const list = r.list || [];
       if (!list.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
       const d1 = plus(1), d2 = plus(2);
-      const tagFor = d => d === today ? 'Today' : d === d1 ? 'Tomorrow' : d === d2 ? 'In 2 Days' : d;
+      const tagFor = e => e.kind === 'transit' ? `🪐 Gochar · ${e.date}` : `${e.date === today ? 'Today' : e.date === d1 ? 'Tomorrow' : e.date === d2 ? 'In 2 Days' : e.date} · ${e.date}`;
       box.style.display = '';
-      box.innerHTML = `<h4>🔔 Upcoming Event Notice (Next 2 Days — Make Reel!)</h4><p class="muted small">Special festival, vrat, or astronomical event detected in the next 48 hours. Click to load and generate its reel:</p><div class="soc-notice-list">${list.map(e => `<div class="soc-notice-item"><div><span class="soc-notice-tag">${esc(tagFor(e.date))} · ${esc(e.date)}</span> <strong>${esc(e.name)}</strong></div><button type="button" class="btn-line" data-ntopic="${esc(e.topic)}" data-ndate="${esc(e.date)}">Make Reel →</button></div>`).join('')}</div>`;
-      box.querySelectorAll('[data-ntopic]').forEach(btn => btn.addEventListener('click', () => {
-        const tid = btn.dataset.ntopic, nd = btn.dataset.ndate;
+      box.innerHTML = `<h4>🔔 Upcoming Event &amp; Rashi Gochar Notice (Make Reel!)</h4><p class="muted small">Festivals, vrats (next 48h), and planetary Rashi transits (benefits &amp; caution) detected. Click to load and generate its reel:</p><div class="soc-notice-list">${list.map((e, idx) => `<div class="soc-notice-item"><div><span class="soc-notice-tag">${esc(tagFor(e))}</span> <strong>${esc(e.name)}</strong></div><button type="button" class="btn-line" data-nidx="${idx}">Make Reel →</button></div>`).join('')}</div>`;
+      box.querySelectorAll('[data-nidx]').forEach(btn => btn.addEventListener('click', () => {
+        const ev = list[+btn.dataset.nidx]; if (!ev) return;
+        st.noticeEvent = ev;
+        const tid = ev.topic, nd = ev.date;
         if (nd) { st.date = nd; const dEl = $('#soc-date'); if (dEl) dEl.value = nd; syncQuick(); resetReels(); draw(); drawSchedule(); drawComboCap(); }
         if (topCat) topCat.value = 'all';
         syncTopics();
         if (topId && REEL_TOPICS.some(x => x[0] === tid)) { topId.value = tid; topId.dispatchEvent(new Event('change')); }
+        const cur = REEL_TOPICS.find(x => x[0] === tid);
+        if (ev.script && topScript) topScript.value = ev.script;
+        if (cur) drawTopicCap(cur);
         const sec = $('#soc-topics'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
     } catch (e) { box.style.display = 'none'; }
