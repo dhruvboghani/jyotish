@@ -165,7 +165,14 @@
     "resent": "A new confirmation link was sent to {email}. Open the latest email and click the link once.",
     "confirmed": "Email confirmed. You are logged in.",
     "exists": "This email already has an account. Log in with its password.",
-    "signupOff": "Instant sign-up is not switched on yet. Please try again in a few minutes."
+    "signupOff": "Instant sign-up is not switched on yet. Please try again in a few minutes.",
+    "benefitsTitle": "Why create a free account?",
+    "benefits": [
+      "Custom Branding on PDFs: add your logo, name, phone, website & address to exported Kundali PDFs.",
+      "Save Unlimited Kundalis & Family Profiles: sync across all your devices.",
+      "Unlock All Pro Reports: D2–D60 Vargas, Shadbala, KP System, Nadi Timeline & Varshaphal.",
+      "Personalised Daily Rashifal, Transits & Remedies tailored to your chart."
+    ]
   },
   "gate": {
     "preview": "Free preview",

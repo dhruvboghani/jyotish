@@ -354,7 +354,8 @@ function authModal(mode, featureKey) {
   if (!sb) { openModal(`<h2>${esc(t('auth.loginTitle'))}</h2><p class="muted">${esc(t('auth.unavailable'))}</p>`); return; }
   const signup = mode === 'signup';
   const why = featureKey ? `<div class="premium-why">${ic('i-star')}<span><b>${esc(t('members.title'))}</b>${esc(t('members.why', { f: t('members.f.' + featureKey) }))}</span></div>` : '';
-  openModal(`<h2>${esc(t(signup ? 'auth.signupTitle' : 'auth.loginTitle'))}</h2><p class="muted">${esc(t('gate.free'))}</p>${why}
+  const benefits = signup && Array.isArray(L.auth && L.auth.benefits) ? `<div class="auth-benefits"><b>${esc(t('auth.benefitsTitle'))}</b><ul>${L.auth.benefits.map(b => `<li>${ic('i-check')}<span>${esc(b)}</span></li>`).join('')}</ul></div>` : '';
+  openModal(`<h2>${esc(t(signup ? 'auth.signupTitle' : 'auth.loginTitle'))}</h2><p class="muted">${esc(t('gate.free'))}</p>${why}${benefits}
     ${APP || !GOOGLE_LOGIN ? '' : `<button type="button" class="btn-line google" id="g-btn">${GOOGLE}${esc(t('auth.google'))}</button>
     <p class="or">${esc(t('auth.or'))}</p>`}
     <form id="authform" novalidate>
@@ -2195,6 +2196,10 @@ async function boot() {
   const linkErr = readAuthError();
   if (linkErr && sb) linkErrorModal(linkErr);
   readyHooks.forEach(f => { try { f(session); } catch (e) { console.error(e); } });
+  if (!session && sb && !linkErr && !store.get('kg-signup-prompted') && !/\/(share|admin)\//.test(location.pathname) && !(modal && modal.innerHTML)) {
+    store.set('kg-signup-prompted', '1');
+    setTimeout(() => { if (!session && !(modal && modal.innerHTML)) authModal('signup'); }, 1200);
+  }
   track('page_view', { title: document.title.split('|')[0].trim().slice(0, 90) });
   if (APP && APP.attach) APP.attach({ t, L, LANG, LOCALE, HOME, store, toast, sb, api, openChart, closeModal, authHooks, getSession: () => session, modalOpen: () => !!(modal && modal.innerHTML) });
 }
