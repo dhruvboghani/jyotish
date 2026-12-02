@@ -1,0 +1,39 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{vastuTool.eye}}</p>
+    <h1>{{pages.vastuTool.title}}</h1>
+    <p class="lede">{{pages.vastuTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="vs-form" novalidate>
+    <div class="row2">
+      <div class="field">
+        <label for="vs-room">{{vastuTool.roomLabel}}</label>
+        <select id="vs-room">
+          <option value="entrance">Main Entrance (मुख्य द्वार)</option>
+          <option value="kitchen">Kitchen (रसोईघर)</option>
+          <option value="puja">Puja / Prayer Room (पूजा घर)</option>
+          <option value="bedroom">Master Bedroom (मुख्य शयनकक्ष)</option>
+          <option value="study">Study / Office (अध्ययन / कार्यस्थल)</option>
+          <option value="locker">Cash / Safe (तिजोरी)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vs-dir">{{vastuTool.dirLabel}}</label>
+        <select id="vs-dir">
+          <option value="N">North (उत्तर · Budh / Kubera)</option>
+          <option value="NE">North-East (ईशान · Guru / Shiva)</option>
+          <option value="E">East (पूर्व · Surya / Indra)</option>
+          <option value="SE">South-East (आग्नेय · Shukra / Agni)</option>
+          <option value="S">South (दक्षिण · Mangal / Yama)</option>
+          <option value="SW">South-West (नैऋत्य · Rahu / Pitru)</option>
+          <option value="W">West (पश्चिम · Shani / Varuna)</option>
+          <option value="NW">North-West (वायव्य · Chandra / Vayu)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-cta" type="submit">{{vastuTool.checkBtn}}</button>
+  </form>
+
+  <div id="vs-res"></div>
+</main>

@@ -87,7 +87,11 @@
     "foot": "ಪಾದ ಸಾಮುದ್ರಿಕ",
     "eye": "ನೇತ್ರ ಸಾಮುದ್ರಿಕ",
     "dreamcalc": "ಸ್ವಪ್ನ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
-    "face": "ಮುಖ ಸಾಮುದ್ರಿಕ"
+    "face": "ಮುಖ ಸಾಮುದ್ರಿಕ",
+    "sadesatiTool": "Sade Sati Calc",
+    "ishtaTool": "Ishta Devata",
+    "vastuTool": "Vastu Checker",
+    "widgetTool": "Panchang Widget"
   },
   "hero": {
     "kicker": "ವೈದಿಕ ಜ್ಯೋತಿಷ · ಊಹೆಯಲ್ಲ, ಗಣಿತ",
@@ -1380,6 +1384,26 @@
       "name": "ಮುಖ ಸಾಮುದ್ರಿಕ",
       "title": "ಸಾಮುದ್ರಿಕ ಶಾಸ್ತ್ರ – ವೈದಿಕ ಮುಖ ಪರೀಕ್ಷೆ ಮತ್ತು ಕುಂಡಲಿ | ಗ್ರಹವಾಣಿ",
       "description": "ಪ್ರಾಚೀನ ವೈದಿಕ ಸಾಮುದ್ರಿಕ ಶಾಸ್ತ್ರದ ಮೂಲಕ ಸೆಲ್ಫಿ ಫೋಟೋದಿಂದ ನಿಮ್ಮ ಪ್ರಮುಖ ಗ್ರಹ, ತತ್ವ ಸಮತೋಲನ, ಜೀವನ ಭವಿಷ್ಯ ಮತ್ತು ಶುಭ ಪರಿಹಾರಗಳನ್ನು ತಿಳಿಯಿರಿ."
+    },
+    "sadesatiTool": {
+      "name": "Sade Sati Calculator",
+      "title": "Shani Sade Sati & Dhaiya Calculator",
+      "description": "Check if Shani Sade Sati or Dhaiya is active in your Kundali, with full past and future dates and remedies."
+    },
+    "ishtaTool": {
+      "name": "Ishta Devata Finder",
+      "title": "Ishta Devata & Atmakaraka Finder",
+      "description": "Find your Jaimini Atmakaraka, Karakamsha, and Ishta Devata from your birth chart with mantra guidance."
+    },
+    "vastuTool": {
+      "name": "Vastu Checker",
+      "title": "Vastu Shastra Direction & Room Checker",
+      "description": "Check Vastu alignment for your main entrance, kitchen, puja room, bedroom, study, or safe with simple remedies."
+    },
+    "widgetTool": {
+      "name": "Panchang Widget",
+      "title": "Embeddable Daily Panchang Widget",
+      "description": "Embed a live Daily Panchang and Rahu Kaal widget on your website or blog in 6 languages."
     }
   },
   "pp": {
@@ -7237,5 +7261,25 @@
     "aboutP2": "ಹಣೆ (ಭಾಗ್ಯ ಮತ್ತು ಬುದ್ಧಿ), ಕಣ್ಣುಗಳು (ತೇಜಸ್ಸು ಮತ್ತು ಅಂತರ್ದೃಷ್ಟಿ), ಮೂಗು (ಸಮೃದ್ಧಿ) ಮತ್ತು ದವಡೆ (ಧೈರ್ಯ) ಪರಿಶೀಲಿಸುವ ಮೂಲಕ ನಿಖರವಾದ ಜನ್ಮ ಸಮಯವಿಲ್ಲದೆಯೂ ನಿಮ್ಮ ಪ್ರಮುಖ ಗ್ರಹ ಸ್ವರೂಪವನ್ನು ತಿಳಿಯಬಹುದು.",
     "readyTitle": "ಸ್ಕ್ಯಾನ್‌ಗೆ ಸಿದ್ಧವಾಗಿದೆ",
     "readySub": "ಪ್ರಾರಂಭಿಸಲು \"ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ\" ಅಥವಾ \"ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
+  "sadesatiTool": {
+    "eye": "Shani Gochar",
+    "timelineH": "Life Sade Sati & Dhaiya Timeline",
+    "remediesH": "Traditional Shani Upay"
+  },
+  "ishtaTool": {
+    "eye": "Jaimini Jyotish"
+  },
+  "vastuTool": {
+    "eye": "Vastu Shastra",
+    "roomLabel": "Room / Area",
+    "dirLabel": "Direction",
+    "checkBtn": "Check Vastu"
+  },
+  "widgetTool": {
+    "eye": "Embed Widget",
+    "embedLabel": "Embed HTML Code",
+    "copyBtn": "Copy Embed Code",
+    "previewLabel": "Live Widget Preview"
   }
 }

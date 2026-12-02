@@ -1,0 +1,29 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{sadesatiTool.eye}}</p>
+    <h1>{{pages.sadesatiTool.title}}</h1>
+    <p class="lede">{{pages.sadesatiTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="ss-form" novalidate>
+    <select class="pick-saved" id="ss-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="field">
+      <label for="ss-name">{{form.name}}</label>
+      <input type="text" id="ss-name" placeholder="{{form.namePh}}">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="ss-date">{{form.date}}</label>
+        <input type="date" id="ss-date" required>
+      </div>
+      <div class="field">
+        <label for="ss-time">{{form.time}}</label>
+        <input type="time" id="ss-time" step="60" value="12:00" required>
+      </div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="ss-res"></div>
+</main>

@@ -8,7 +8,27 @@ $('#p-prev').onclick = () => shift(-1); $('#p-next').onclick = () => shift(1);
 $('#p-today').onclick = () => { const tdy = todayIn(cp.offset(2026, 1, 1)); pDate.value = isoDay(tdy.y, tdy.m, tdy.d); load(); };
 pDate.addEventListener('change', load);
 
-let seq = 0;
+let seq = 0, lastP = null, personalBirth = null;
+const TARA_NAMES = ['Janma', 'Sampat', 'Vipat', 'Kshema', 'Pratyari', 'Sadhaka', 'Naidhana', 'Mitra', 'Ati-Mitra'];
+function renderPersonal() {
+  const box = $('#p-personal'); if (!box) return;
+  if (!lastP || lastP.polar || !personalBirth || !window.Jyotish) { box.innerHTML = ''; return; }
+  const b = personalBirth, c = window.Jyotish.compute({ year: b.year, month: b.month, day: b.day, hour: b.hour, minute: b.minute, lat: b.lat, lon: b.lon, tzMinutes: b.tzMinutes || 330 });
+  const bNak = c.P.Moon.nak, bMoon = c.P.Moon.sign;
+  const tNak = lastP.nakshatra[0].index, tMoon = lastP.moonSign;
+  const tara = ((tNak - bNak + 27) % 27) % 9 + 1;
+  const chandra = (tMoon - bMoon + 12) % 12 + 1;
+  const taraGood = [2, 4, 6, 8, 9].includes(tara), taraBad = [3, 5, 7].includes(tara);
+  const chanGood = [1, 3, 6, 7, 10, 11].includes(chandra);
+  box.innerHTML = `<div class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
+    <div><span class="eyebrow">Personal Panchang · ${esc(b.name || t('res.defaultName'))}</span><div><strong>${esc(nk(bNak))}</strong> · ${esc(rn(bMoon))}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="tag ${taraGood ? 'good' : taraBad ? 'bad' : 'gold'}">Tara Bala: ${TARA_NAMES[tara - 1]} (${tara}/9)</span>
+      <span class="tag ${chanGood ? 'good' : chandra === 8 ? 'bad' : 'gold'}">Chandra Bala: ${chandra}/12${chandra === 8 ? ' (Chandrashtama)' : ''}</span>
+    </div>
+  </div>`;
+}
+bindSavedKundali('#p-saved', b => { personalBirth = b; renderPersonal(); });
 async function load() {
   if (!pDate.value) return;
   const [y, m, d] = pDate.value.split('-').map(Number), city = cp.city, tz = cp.offset(y, m, d), my = ++seq;
@@ -63,6 +83,7 @@ function render(p, tz, city) {
     ${p.hora ? `<h3 class="sub-h" id="hora">${esc(t('hz.tableH'))}</h3><p class="lede">${esc(t('hz.lede'))}</p>${horaTableHtml(p, tz)}` : ''}
     ${p.regional ? `<h3 class="sub-h">${esc(t('reg.title'))}</h3><div class="reg-grid">${regionalLines(p).map(r => `<div class="card reg reveal"><span class="eyebrow">${esc(r.label)}</span><b>${esc(r.text)}</b></div>`).join('')}</div>` : ''}`;
   observeReveals();
+  lastP = p; renderPersonal();
   $('#p-share').onclick = () => sharePanchangCard(p, tz, city);
 }
 load();

@@ -2,6 +2,11 @@
   <div class="page-hero"><p class="eyebrow">{{mt.eye}} <span class="tag gold">{{members.badge}}</span></p><h1>{{mt.title}}</h1><p class="lede">{{mt.lede}}</p></div>
   <div class="premium-why" id="m-lock"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span><b>{{members.title}}</b>{{mt.lockNote}}</span></div>
   <form id="mform" novalidate autocomplete="off">
+    <div class="seg no-print" id="m-mode" role="tablist" style="margin-bottom:14px">
+      <button type="button" role="tab" data-mmode="marriage" aria-pressed="true">Marriage (36 Guna)</button>
+      <button type="button" role="tab" data-mmode="business" aria-pressed="false">Business Partner</button>
+      <button type="button" role="tab" data-mmode="family" aria-pressed="false">Family / Parent–Child</button>
+    </div>
     <div class="mforms"><!--PERSON:b--><!--PERSON:g--></div>
     <p class="err" id="m-err" role="alert"></p>
     <button class="btn-cta go" type="submit" id="m-go">{{mt.submit}}</button>

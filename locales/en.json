@@ -87,7 +87,11 @@
     "thumb": "Thumb & Nadi",
     "foot": "Foot Reading",
     "eye": "Eye Reading",
-    "dreamcalc": "Dream Calculator"
+    "dreamcalc": "Dream Calculator",
+    "sadesatiTool": "Sade Sati Calc",
+    "ishtaTool": "Ishta Devata",
+    "vastuTool": "Vastu Checker",
+    "widgetTool": "Panchang Widget"
   },
   "hero": {
     "kicker": "Vedic Jyotish · computed, not guessed",
@@ -1812,6 +1816,26 @@
       "name": "Dream Calculator",
       "title": "Swapna Shastra – Vedic Dream Timing Calculator & Interpretation | Grahavani",
       "description": "Calculate when your dream manifests according to the Prahar (time of night) and find authentic Vedic meanings from Brihat Samhita & Agni Purana."
+    },
+    "sadesatiTool": {
+      "name": "Sade Sati Calculator",
+      "title": "Shani Sade Sati & Dhaiya Calculator",
+      "description": "Check if Shani Sade Sati or Dhaiya is active in your Kundali, with full past and future dates and remedies."
+    },
+    "ishtaTool": {
+      "name": "Ishta Devata Finder",
+      "title": "Ishta Devata & Atmakaraka Finder",
+      "description": "Find your Jaimini Atmakaraka, Karakamsha, and Ishta Devata from your birth chart with mantra guidance."
+    },
+    "vastuTool": {
+      "name": "Vastu Checker",
+      "title": "Vastu Shastra Direction & Room Checker",
+      "description": "Check Vastu alignment for your main entrance, kitchen, puja room, bedroom, study, or safe with simple remedies."
+    },
+    "widgetTool": {
+      "name": "Panchang Widget",
+      "title": "Embeddable Daily Panchang Widget",
+      "description": "Embed a live Daily Panchang and Rahu Kaal widget on your website or blog in 6 languages."
     }
   },
   "face": {
@@ -8044,5 +8068,25 @@
   },
   "varshphal": {
     "yearLabel": "Prediction Year"
+  },
+  "sadesatiTool": {
+    "eye": "Shani Gochar",
+    "timelineH": "Life Sade Sati & Dhaiya Timeline",
+    "remediesH": "Traditional Shani Upay"
+  },
+  "ishtaTool": {
+    "eye": "Jaimini Jyotish"
+  },
+  "vastuTool": {
+    "eye": "Vastu Shastra",
+    "roomLabel": "Room / Area",
+    "dirLabel": "Direction",
+    "checkBtn": "Check Vastu"
+  },
+  "widgetTool": {
+    "eye": "Embed Widget",
+    "embedLabel": "Embed HTML Code",
+    "copyBtn": "Copy Embed Code",
+    "previewLabel": "Live Widget Preview"
   }
 }

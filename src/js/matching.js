@@ -78,9 +78,26 @@ function reportHtml(rep, r) {
   return `<div class="card cp-sum reveal"><div class="area-head"><div class="area-score ${rep.band}"><b>${rep.score}</b><span>/100</span></div><div><h3>${esc(t('cp.title'))}</h3><p><span class="tag ${rep.band === 'strong' ? 'good' : rep.band === 'care' ? 'bad' : 'warn'}">${esc(t('la.band.' + rep.band))}</span> ${esc(t('cp.band.' + rep.band))}</p></div></div><h4>${esc(t('cp.cross'))}</h4>${fl(rep.cross)}</div>
     <div class="cp-grid">${side('boy', rep.boy, r.boy)}${side('girl', rep.girl, r.girl)}</div>`;
 }
-let lastBasic = false;
+let lastBasic = false, matchMode = 'marriage', lastMatchRes = null;
+$$('#m-mode button').forEach(b => b.addEventListener('click', () => {
+  matchMode = b.dataset.mmode || 'marriage';
+  $$('#m-mode button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  if (lastMatchRes) renderMatch(lastMatchRes);
+}));
+function synastryBanner(r) {
+  if (matchMode === 'marriage') return '';
+  const mDist = (r.girl.moonSign - r.boy.moonSign + 12) % 12 + 1;
+  const maitri = (r.kootas.find(k => k.id === 'maitri') || {}).score || 0;
+  const isBiz = matchMode === 'business';
+  const title = isBiz ? 'Business Partner Synastry' : 'Family / Parent–Child Synastry';
+  const goodM = [1, 3, 4, 5, 7, 9, 10, 11].includes(mDist);
+  const note = isBiz
+    ? (maitri >= 4 ? 'Strong Graha Maitri supports shared strategy and decision-making.' : 'Different thinking styles — define clear roles and written agreements.')
+    : (goodM ? 'Supportive Moon-sign harmony encourages mutual understanding and warmth.' : 'Different emotional rhythms — patience and clear communication help.');
+  return `<div class="card reveal" style="margin-bottom:14px"><span class="eyebrow">${esc(title)}</span><h3>${esc(r.boy.name || t('res.defaultName'))} &amp; ${esc(r.girl.name || t('res.defaultName'))}</h3><p class="muted">${esc(note)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><span class="tag ${maitri >= 4 ? 'good' : 'gold'}">Graha Maitri: ${maitri}/5</span><span class="tag ${goodM ? 'good' : 'warn'}">Moon Harmony: ${mDist}/12</span></div></div>`;
+}
 function renderMatch(r) {
-  lastBasic = !!r.basic;
+  lastBasic = !!r.basic; lastMatchRes = r;
   const pct = r.total / r.max, circ = 2 * Math.PI * 52;
   const tone = r.verdict === 'excellent' || r.verdict === 'good' ? 'good' : r.verdict === 'average' ? 'warn' : 'bad';
   const person = (p, who) => `<div class="mperson"><span class="eyebrow">${esc(t('mt.' + who))}</span><b>${esc(p.name || t('res.defaultName'))}</b><span>${esc(t('res.rashiShort', { r: { r: p.moonSign } }))} · ${esc(nk(p.nak))} ${p.pada}</span><span>${esc(t('res.lagnaShort', { r: { r: p.lagna } }))}</span></div>`;
@@ -93,6 +110,7 @@ function renderMatch(r) {
   }).join('');
   const mg = r.manglik, md = d => d ? [d.lagna && t('mt.fromLagna', { h: d.houseL }), d.moon && t('mt.fromMoon', { h: d.houseM }), d.venus && t('mt.fromVenus', { h: d.houseV })].filter(Boolean).join(', ') : '';
   $('#mres').innerHTML = `
+    ${synastryBanner(r)}
     <div class="card mscore reveal"><div class="gauge"><svg viewBox="0 0 120 120" role="img" aria-label="${r.total}/36"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg ${tone}" id="mfg" cx="60" cy="60" r="52" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/></svg><div class="gnum"><b>${r.total}</b><span>/ 36</span></div></div>
       <div><span class="eyebrow">${esc(t('mt.result'))}</span><h2 class="${tone}">${esc(t('mt.v.' + r.verdict))}</h2><p>${esc(t('mt.vt.' + r.verdict))}</p><div class="mpair">${person(r.boy, 'boy')}<span class="heart">${ic('i-heart')}</span>${person(r.girl, 'girl')}</div></div></div>
     <div class="card manglik reveal ${mg.status === 'one' ? 'warn' : 'good'}"><h3>${esc(t('mt.manglik'))}</h3><p><b>${esc(t('mt.boy'))}:</b> ${esc(mg.boy ? t('mt.isManglik') + ' (' + md(mg.boyDetail) + ')' : t('mt.notManglik'))}</p><p><b>${esc(t('mt.girl'))}:</b> ${esc(mg.girl ? t('mt.isManglik') + ' (' + md(mg.girlDetail) + ')' : t('mt.notManglik'))}</p><p class="muted">${esc(t('mt.m.' + mg.status))}</p></div>
