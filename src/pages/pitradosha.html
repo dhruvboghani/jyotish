@@ -1,0 +1,29 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{pitraTool.eye}}</p>
+    <h1>{{pages.pitraTool.title}}</h1>
+    <p class="lede">{{pages.pitraTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="pd-form" novalidate>
+    <select class="pick-saved" id="pd-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="field">
+      <label for="pd-name">{{form.name}}</label>
+      <input type="text" id="pd-name" placeholder="{{form.namePh}}">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="pd-date">{{form.date}}</label>
+        <input type="date" id="pd-date" required>
+      </div>
+      <div class="field">
+        <label for="pd-time">{{form.time}}</label>
+        <input type="time" id="pd-time" step="60" value="12:00" required>
+      </div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="pd-res"></div>
+</main>

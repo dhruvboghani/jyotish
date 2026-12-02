@@ -72,8 +72,10 @@ async function scBrand(x, W, y) {
 // Call to action at the bottom: gold pill + the site address
 function scFooter(x, W, H, story) {
   const F = scFont(), pillH = story ? 92 : 78, y = H - (story ? 200 : 150);
+  const br = typeof settingsCache !== 'undefined' && settingsCache && settingsCache.brand && settingsCache.brand.enabled ? settingsCache.brand : null;
+  const label = br && br.name ? [br.name, br.phone || br.website].filter(Boolean).join(' · ') : t('sc.cta');
   x.font = `700 ${story ? 36 : 31}px ${F}`;
-  const label = t('sc.cta'), pw = Math.min(W - 160, x.measureText(label).width + 90);
+  const pw = Math.min(W - 160, x.measureText(label).width + 90);
   const gr = x.createLinearGradient(0, y, 0, y + pillH); gr.addColorStop(0, '#F3C459'); gr.addColorStop(1, '#D3971C');
   scRound(x, (W - pw) / 2, y, pw, pillH, pillH / 2); x.fillStyle = gr; x.fill();
   x.fillStyle = SC.ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(scFit(x, label, pw - 50), W / 2, y + pillH / 2 + 2);

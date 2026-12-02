@@ -1,6 +1,6 @@
 /* Interactive Ishta Devata & Jaimini Karaka Finder */
 (() => {
-  const cs = new CitySelect('#is-form');
+  const cs = cityPicker(() => {});
   const dEl = $('#is-date');
   if (dEl && !dEl.value) { const n = new Date(); dEl.value = `${n.getFullYear() - 25}-06-15`; }
 
@@ -21,7 +21,7 @@
     const dv = $('#is-date').value, tv = $('#is-time').value || '12:00';
     if (!dv) return;
     const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
-    const c = J.compute({ year, month, day, hour, minute, lat: cs.city.lat, lon: cs.city.lon, tzMinutes: cs.offset(year, month, day) });
+    const c = J.compute({ year, month, day, hour, minute, lat: (cs.city || DEFAULT_PLACE).lat, lon: (cs.city || DEFAULT_PLACE).lon, tzMinutes: cs.offset(year, month, day) });
     const seven = c.planets.filter(p => !['Rahu', 'Ketu'].includes(p.name)).sort((a, b) => b.deg - a.deg);
     const ak = seven[0], amk = seven[1];
     const karakamsha = ak.navamsa;
@@ -58,7 +58,7 @@
     $('#is-name').value = b.name || '';
     $('#is-date').value = isoDay(b.year, b.month, b.day);
     $('#is-time').value = `${pad(b.hour)}:${pad(b.minute)}`;
-    cs.set({ name: b.placeName || '', region: b.region || '', lat: b.lat, lon: b.lon, tz: b.zone || 'Asia/Kolkata' });
+    if (b.placeLabel || b.placeName) cs.set({ name: b.placeLabel || b.placeName, region: b.region || '', lat: b.lat, lon: b.lon, tz: b.zone || 'Asia/Kolkata' });
     run();
   });
   readyHooks.push(() => { if ($('#is-date').value) run(); });

@@ -1,6 +1,6 @@
 /* Interactive Shani Sade Sati & Dhaiya Calculator */
 (() => {
-  const cs = new CitySelect('#ss-form');
+  const cs = cityPicker(() => {});
   const dEl = $('#ss-date');
   if (dEl && !dEl.value) { const n = new Date(); dEl.value = `${n.getFullYear() - 25}-06-15`; }
 
@@ -42,7 +42,7 @@
     const dv = $('#ss-date').value, tv = $('#ss-time').value || '12:00';
     if (!dv) return;
     const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
-    const c = J.compute({ year, month, day, hour, minute, lat: cs.city.lat, lon: cs.city.lon, tzMinutes: cs.offset(year, month, day) });
+    const c = J.compute({ year, month, day, hour, minute, lat: (cs.city || DEFAULT_PLACE).lat, lon: (cs.city || DEFAULT_PLACE).lon, tzMinutes: cs.offset(year, month, day) });
     const moonSign = c.P.Moon.sign;
     const nowMs = Date.now(), nowSat = Math.floor(J.transit(nowMs / 86400000 + 2440587.5).lon.Saturn / 30);
     const hNow = (nowSat - moonSign + 12) % 12 + 1;
@@ -87,7 +87,7 @@
     $('#ss-name').value = b.name || '';
     $('#ss-date').value = isoDay(b.year, b.month, b.day);
     $('#ss-time').value = `${pad(b.hour)}:${pad(b.minute)}`;
-    cs.set({ name: b.placeName || '', region: b.region || '', lat: b.lat, lon: b.lon, tz: b.zone || 'Asia/Kolkata' });
+    if (b.placeLabel || b.placeName) cs.set({ name: b.placeLabel || b.placeName, region: b.region || '', lat: b.lat, lon: b.lon, tz: b.zone || 'Asia/Kolkata' });
     run();
   });
   readyHooks.push(() => { if ($('#ss-date').value) run(); });

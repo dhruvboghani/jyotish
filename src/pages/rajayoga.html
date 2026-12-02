@@ -1,0 +1,29 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{rajayogaTool.eye}}</p>
+    <h1>{{pages.rajayogaTool.title}}</h1>
+    <p class="lede">{{pages.rajayogaTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="ry-form" novalidate>
+    <select class="pick-saved" id="ry-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="field">
+      <label for="ry-name">{{form.name}}</label>
+      <input type="text" id="ry-name" placeholder="{{form.namePh}}">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="ry-date">{{form.date}}</label>
+        <input type="date" id="ry-date" required>
+      </div>
+      <div class="field">
+        <label for="ry-time">{{form.time}}</label>
+        <input type="time" id="ry-time" step="60" value="12:00" required>
+      </div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="ry-res"></div>
+</main>

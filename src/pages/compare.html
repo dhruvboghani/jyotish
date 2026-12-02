@@ -1,0 +1,18 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{compareTool.eye}}</p>
+    <h1>{{pages.compareTool.title}}</h1>
+    <p class="lede">{{pages.compareTool.description}}</p>
+  </div>
+
+  <form id="cm-form" class="card toolbar" novalidate>
+    <div class="row2">
+      <div class="field"><label for="cm-a">{{compareTool.personA}}</label><select id="cm-a"></select></div>
+      <div class="field"><label for="cm-b">{{compareTool.personB}}</label><select id="cm-b"></select></div>
+    </div>
+    <p class="muted small" id="cm-note" hidden>{{members.lockText}}</p>
+    <button class="btn-cta" type="submit">{{compareTool.btn}}</button>
+  </form>
+
+  <div id="cm-res"></div>
+</main>

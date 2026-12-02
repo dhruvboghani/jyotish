@@ -91,7 +91,11 @@
     "sadesatiTool": "Sade Sati Calc",
     "ishtaTool": "Ishta Devata",
     "vastuTool": "Vastu Checker",
-    "widgetTool": "Panchang Widget"
+    "widgetTool": "Panchang Widget",
+    "pitraTool": "Pitra Dosha",
+    "rajayogaTool": "Rajayoga Finder",
+    "compareTool": "Compare Charts",
+    "rectifyTool": "Birth Rectify"
   },
   "hero": {
     "kicker": "વૈદિક જ્યોતિષ · અનુમાન નહીં, ગણતરી",
@@ -1404,6 +1408,26 @@
       "name": "Panchang Widget",
       "title": "Embeddable Daily Panchang Widget",
       "description": "Embed a live Daily Panchang and Rahu Kaal widget on your website or blog in 6 languages."
+    },
+    "pitraTool": {
+      "name": "Pitra Dosha Checker",
+      "title": "Pitra Dosha Calculator & Remedies",
+      "description": "Check Pitra Dosha from Sun, Moon, and 9th house placements in your Janma Kundali with traditional remedies."
+    },
+    "rajayogaTool": {
+      "name": "Rajayoga Finder",
+      "title": "Rajayoga & Pancha Mahapurusha Finder",
+      "description": "Find Rajayogas, Pancha Mahapurusha Yogas, Gajakesari, and Budhaditya Yogas in your birth chart."
+    },
+    "compareTool": {
+      "name": "Compare Charts",
+      "title": "Side-by-Side Kundali Comparison",
+      "description": "Compare two saved Kundalis side by side: Lagna, Moon sign, Nakshatra, Dasha, and planetary placements."
+    },
+    "rectifyTool": {
+      "name": "Birth Rectification",
+      "title": "Birth Time Rectification Helper",
+      "description": "Inspect Lagna and Navamsha (D9) time windows across ±2 hours to verify or rectify your birth time."
     }
   },
   "pp": {
@@ -7375,5 +7399,20 @@
     "embedLabel": "Embed HTML Code",
     "copyBtn": "Copy Embed Code",
     "previewLabel": "Live Widget Preview"
+  },
+  "pitraTool": {
+    "eye": "Dosha Check"
+  },
+  "rajayogaTool": {
+    "eye": "Yoga Finder"
+  },
+  "compareTool": {
+    "eye": "Multi-Chart",
+    "personA": "First Kundali",
+    "personB": "Second Kundali",
+    "btn": "Compare Charts"
+  },
+  "rectifyTool": {
+    "eye": "Accuracy Check"
   }
 }
