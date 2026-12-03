@@ -50,7 +50,13 @@
     }
     return out;
   }
-  async function getBuf(url) { let last; for (let k = 0; k < 3; k++) { try { const r = await fetch(url); if (r.ok) return await r.arrayBuffer(); last = new Error('music ' + r.status); } catch (e) { last = e; } await sleep(500 * (k + 1)); } throw last; }
+  async function getBuf(url) {
+    const u = typeof url === 'string' ? url : url.url;
+    const opts = typeof url === 'string' ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(url.body) };
+    let last;
+    for (let k = 0; k < 3; k++) { try { const r = await fetch(u, opts); if (r.ok) return await r.arrayBuffer(); last = new Error('music ' + r.status); } catch (e) { last = e; } await sleep(500 * (k + 1)); }
+    throw last;
+  }
   async function musicFrames(base, T) {
     const tt = Math.min(TMAX, Math.max(TMIN, T)), m = Math.floor(Math.floor((tt - FADE - 0.2) * SR) / AF) - LEAD;
     const [body, tail] = await Promise.all([getBuf(base + '.aac'), getBuf(base + '/t' + String(tt).padStart(3, '0') + '.aac')]);
@@ -59,15 +65,23 @@
     return bf.slice(0, m + LEAD).concat(tf.slice(LEAD));
   }
   async function encodeMixedAudio(ttsUrl, musicBase, minTotal) {
-    if (typeof AudioEncoder !== 'function' || typeof AudioData !== 'function' || typeof OfflineAudioContext !== 'function') return null;
-    const cfg = { codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, bitrate: 128000 };
-    try { if (!(await AudioEncoder.isConfigSupported(cfg)).supported) return null; } catch (e) { return null; }
-    const tmpCtx = new OfflineAudioContext(2, SR, SR);
+    if (typeof AudioEncoder !== 'function' || typeof AudioData !== 'function' || typeof OfflineAudioContext !== 'function') throw new Error('AudioEncoder not supported in this browser');
+    const candidates = [
+      { mux: 'aac', cfg: { codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, bitrate: 128000 } },
+      { mux: 'opus', cfg: { codec: 'opus', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 } }
+    ];
+    let picked = null;
+    for (const c of candidates) {
+      try { if ((await AudioEncoder.isConfigSupported(c.cfg)).supported) { picked = c; break; } } catch (e) { }
+    }
+    if (!picked) throw new Error('AAC/Opus AudioEncoder not supported');
+    const encSR = picked.cfg.sampleRate;
+    const tmpCtx = new OfflineAudioContext(2, encSR, encSR);
     const ttsBuf = await tmpCtx.decodeAudioData(await getBuf(ttsUrl));
     const total = Math.max(minTotal, Math.ceil((ttsBuf.duration + 1.4) / 2) * 2);
     let musBuf = null;
     if (musicBase) { try { musBuf = await tmpCtx.decodeAudioData(await getBuf(musicBase + '.mp3')); } catch (e) { musBuf = null; } }
-    const nSamp = Math.ceil(total * SR), ctx = new OfflineAudioContext(2, nSamp, SR);
+    const nSamp = Math.ceil(total * encSR), ctx = new OfflineAudioContext(2, nSamp, encSR);
     const ts = ctx.createBufferSource(); ts.buffer = ttsBuf;
     const tg = ctx.createGain(); tg.gain.value = 1.2;
     ts.connect(tg); tg.connect(ctx.destination); ts.start(0.35);
@@ -81,7 +95,7 @@
     const rendered = await ctx.startRendering();
     const chunks = []; let aencErr = null;
     const aenc = new AudioEncoder({ output: (c, m) => chunks.push({ c, m }), error: (e) => { aencErr = e; } });
-    aenc.configure(cfg);
+    aenc.configure(picked.cfg);
     const ch0 = rendered.getChannelData(0), ch1 = rendered.getChannelData(1);
     for (let off = 0; off < rendered.length; off += AF) {
       if (aencErr) break;
@@ -89,13 +103,13 @@
       const data = new Float32Array(len * 2);
       data.set(ch0.subarray(off, off + len), 0);
       data.set(ch1.subarray(off, off + len), len);
-      const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: len, numberOfChannels: 2, timestamp: Math.round(off * 1e6 / SR), data });
+      const ad = new AudioData({ format: 'f32-planar', sampleRate: encSR, numberOfFrames: len, numberOfChannels: 2, timestamp: Math.round(off * 1e6 / encSR), data });
       aenc.encode(ad); ad.close();
     }
     await aenc.flush(); aenc.close();
     if (aencErr) throw aencErr;
     if (!chunks.length) throw new Error('no audio chunks');
-    return { total, chunks };
+    return { total, chunks, codec: picked.mux, sampleRate: encSR };
   }
 
   // When each band starts to appear, and how long the card stays on screen
@@ -149,7 +163,7 @@
     if (tts) { try { onProgress(0.2, 'music'); mixed = await encodeMixedAudio(tts, musicBase, total); if (mixed && mixed.total > total) total = mixed.total; } catch (e) { mixed = null; ttsError = String((e && (e.message || e.name)) || e || 'tts error'); } }
     if (!mixed && musicBase) { try { onProgress(0.2, 'music'); frames = await musicFrames(musicBase, total); } catch (e) { frames = null; } }
     const hasAudio = !!(mixed || frames);
-    const muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: vc.mux, width: W, height: H, frameRate: FPS }, ...(hasAudio ? { audio: { codec: 'aac', numberOfChannels: 2, sampleRate: SR } } : {}), fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+    const muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: vc.mux, width: W, height: H, frameRate: FPS }, ...(hasAudio ? { audio: { codec: mixed ? mixed.codec : 'aac', numberOfChannels: 2, sampleRate: mixed ? mixed.sampleRate : SR } } : {}), fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
     if (mixed) mixed.chunks.forEach(({ c, m }) => muxer.addAudioChunk(c, m));
     else if (frames) { const d = AF * 1e6 / SR, last = Math.floor(total * SR / AF); frames.slice(0, last).forEach((f, k) => muxer.addAudioChunkRaw(new Uint8Array(f), 'key', Math.round(k * d), Math.round(d))); }
     const audioOk = hasAudio;

@@ -1618,8 +1618,9 @@ function socialPanel(body) {
         const ycard = (k, l) => { const u = apiUrl(`/api/social/?img=${k}&fmt=story&lang=${l}&date=${st.date}&sign=${st.yt.sign}&bSign=${st.yt.bSign}&gSign=${st.yt.gSign}&planet=${st.yt.planet}&purpose=${st.yt.purpose}&topic=${st.yt.topic}&vrat=${st.yt.vrat}&dream=${st.yt.dream}&city=${cityQ()}&theme=modern`); return { full: u, base: u + '&part=base' }; };
         const muh3 = !!(st.xcaps.day.en && st.xcaps.day.en.hasFest);
         const music = st.music && st.music !== 'none' ? '/music/' + st.music : null;
-        const ttsText = (topScript && topScript.value.trim()) || fillTopicVars(cur[3], topicContext());
-        const tts = apiUrl('/api/social/?tts=' + encodeURIComponent(ttsText) + '&lang=hi');
+        const rawTts = (topScript && topScript.value.trim()) || fillTopicVars(cur[3], topicContext());
+        const ttsText = extractHindiSpeechText(rawTts) || rawTts;
+        const tts = { url: apiUrl('/api/social/?tts=1'), body: { tts: ttsText, lang: 'hi' } };
         const ev = st.noticeEvent && st.noticeEvent.topic === cur[0] && st.noticeEvent.date === st.date ? st.noticeEvent : null;
         const [s1, s2] = await Promise.all([
           topicCardBlobs(cur, (ev && ev.points && ev.points.length) ? ev.points : cur[4], (ev && ev.name) ? ev.name : cur[1].toUpperCase()),
@@ -1727,7 +1728,11 @@ function socialPanel(body) {
   drawSchedule();
   $$('#soc-fmt button').forEach(b => b.addEventListener('click', () => { st.fmt = b.dataset.fmt; $$('#soc-fmt button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
   let activeSpeakBtn = null;
+  let ttsAudio = null, ttsCtx = null, ttsSrc = null, ttsSeq = 0;
   function stopSpeaking() {
+    ttsSeq++;
+    if (ttsSrc) { try { ttsSrc.onended = null; ttsSrc.stop(); ttsSrc.disconnect(); } catch (e) { } ttsSrc = null; }
+    if (ttsAudio) { try { ttsAudio.pause(); ttsAudio.src = ''; } catch (e) { } ttsAudio = null; }
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     if (activeSpeakBtn) {
       activeSpeakBtn.classList.remove('active');
@@ -1768,11 +1773,7 @@ function socialPanel(body) {
   }
 
   function speakHindiFemale(text, btn) {
-    if (!('speechSynthesis' in window)) {
-      toast('Speech synthesis not supported');
-      return;
-    }
-    if (activeSpeakBtn === btn && window.speechSynthesis.speaking) {
+    if (activeSpeakBtn === btn && (ttsSrc || (ttsAudio && !ttsAudio.paused) || (window.speechSynthesis && window.speechSynthesis.speaking))) {
       stopSpeaking();
       return;
     }
@@ -1784,24 +1785,61 @@ function socialPanel(body) {
       return;
     }
 
-    const ut = new SpeechSynthesisUtterance(clean);
-    ut.lang = 'hi-IN';
-    ut.rate = 0.92;
-    ut.pitch = 1.15;
-
-    const voice = getHindiFemaleVoice();
-    if (voice) ut.voice = voice;
-
     btn.classList.add('active');
     const sp = btn.querySelector('span');
     if (sp) sp.textContent = t('socad.speakStop');
     const use = btn.querySelector('use');
     if (use) use.setAttribute('href', '#i-stop');
     activeSpeakBtn = btn;
+    const seq = ttsSeq;
 
-    ut.onend = () => { if (activeSpeakBtn === btn) stopSpeaking(); };
-    ut.onerror = () => { if (activeSpeakBtn === btn) stopSpeaking(); };
-    window.speechSynthesis.speak(ut);
+    const fallbackSpeech = () => {
+      if (seq !== ttsSeq) return;
+      if (!('speechSynthesis' in window)) { if (activeSpeakBtn === btn) stopSpeaking(); toast('Speech synthesis not supported'); return; }
+      const ut = new SpeechSynthesisUtterance(clean);
+      ut.lang = 'hi-IN'; ut.rate = 0.92; ut.pitch = 1.15;
+      const voice = getHindiFemaleVoice();
+      if (voice) ut.voice = voice;
+      ut.onend = () => { if (activeSpeakBtn === btn) stopSpeaking(); };
+      ut.onerror = () => { if (activeSpeakBtn === btn) stopSpeaking(); };
+      window.speechSynthesis.speak(ut);
+    };
+
+    const fallbackAudioTag = () => {
+      if (seq !== ttsSeq) return;
+      const audio = new Audio(apiUrl('/api/social/?tts=' + encodeURIComponent(clean.slice(0, 300)) + '&lang=hi'));
+      ttsAudio = audio;
+      audio.onended = () => { if (activeSpeakBtn === btn) stopSpeaking(); };
+      audio.onerror = () => { if (ttsAudio === audio) { ttsAudio = null; fallbackSpeech(); } };
+      audio.play().catch(() => { if (ttsAudio === audio) { ttsAudio = null; fallbackSpeech(); } });
+    };
+
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { fallbackAudioTag(); return; }
+    try {
+      if (!ttsCtx || ttsCtx.state === 'closed') ttsCtx = new AC();
+      if (ttsCtx.state === 'suspended') ttsCtx.resume().catch(() => { });
+      fetch(apiUrl('/api/social/?tts=1'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tts: clean, lang: 'hi' })
+      })
+        .then(r => { if (!r.ok) throw new Error('tts ' + r.status); return r.arrayBuffer(); })
+        .then(buf => ttsCtx.decodeAudioData(buf))
+        .then(decoded => {
+          if (seq !== ttsSeq) return;
+          if (ttsCtx.state === 'suspended') ttsCtx.resume().catch(() => { });
+          const src = ttsCtx.createBufferSource();
+          src.buffer = decoded;
+          src.connect(ttsCtx.destination);
+          ttsSrc = src;
+          src.onended = () => { if (ttsSrc === src) ttsSrc = null; if (activeSpeakBtn === btn) stopSpeaking(); };
+          src.start(0);
+        })
+        .catch(() => fallbackAudioTag());
+    } catch (e) {
+      fallbackAudioTag();
+    }
   }
 
   body.addEventListener('click', async e => {
