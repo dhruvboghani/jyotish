@@ -224,20 +224,37 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
 ${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', newestGuide], ['sitemap-daily.xml', todayIso], ['sitemap-blog.xml', todayIso]].map(([f, d]) => `  <sitemap><loc>${SITE_URL}/${f}</loc><lastmod>${d || todayIso}</lastmod></sitemap>`).join('\n')}
 </sitemapindex>
 `);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *
-User-agent: Googlebot
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /share/
+Disallow: /admin/
+
 User-agent: Bingbot
 User-agent: Applebot
-User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-User-agent: PerplexityBot
 User-agent: Perplexity-User
-User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
+Crawl-delay: 5
+Allow: /
+Disallow: /api/
+Disallow: /share/
+Disallow: /admin/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: *
+Crawl-delay: 5
 Allow: /
 Disallow: /api/
 Disallow: /share/

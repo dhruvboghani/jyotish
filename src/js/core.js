@@ -268,9 +268,9 @@ const ACT = (() => {
     if (queue.length) send(beacon);
   };
   const track = (event, detail) => {
-    if (navigator.webdriver) return; // automated browsers
+    if (navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) return; // automated browsers & crawlers
     queue.push({ event, detail: detail || undefined, page: page(), lang: LANG, platform: APP ? 'app' : 'web', device, visitor, session: tab, referrer: ref });
-    if (queue.length >= 20) send(false); else if (!timer) timer = setTimeout(() => send(false), 4000);
+    if (queue.length >= 20) send(false); else if (!timer) timer = setTimeout(() => send(false), 10000);
   };
   addEventListener('pagehide', () => send(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(true); });
@@ -1620,7 +1620,7 @@ function socialPanel(body) {
         const music = st.music && st.music !== 'none' ? '/music/' + st.music : null;
         const rawTts = (topScript && topScript.value.trim()) || fillTopicVars(cur[3], topicContext());
         const ttsText = extractHindiSpeechText(rawTts) || rawTts;
-        const tts = { url: apiUrl('/api/social/?tts=1'), body: { tts: ttsText, lang: 'hi' } };
+        const tts = { url: apiUrl('/api/social/'), body: { tts: ttsText, lang: 'hi' } };
         const ev = st.noticeEvent && st.noticeEvent.topic === cur[0] && st.noticeEvent.date === st.date ? st.noticeEvent : null;
         const [s1, s2] = await Promise.all([
           topicCardBlobs(cur, (ev && ev.points && ev.points.length) ? ev.points : cur[4], (ev && ev.name) ? ev.name : cur[1].toUpperCase()),
@@ -1819,7 +1819,7 @@ function socialPanel(body) {
     try {
       if (!ttsCtx || ttsCtx.state === 'closed') ttsCtx = new AC();
       if (ttsCtx.state === 'suspended') ttsCtx.resume().catch(() => { });
-      fetch(apiUrl('/api/social/?tts=1'), {
+      fetch(apiUrl('/api/social/'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tts: clean, lang: 'hi' })
