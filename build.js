@@ -200,7 +200,11 @@ for (const [name, parts] of Object.entries(BUNDLES)) {
   fs.writeFileSync(path.join(OUT, 'assets', name + '.js'), `(function () {\n'use strict';\nconst ASSET_V = ${JSON.stringify(BUILD)};\n${src}\nboot();\n})();\n`);
 }
 for (const l of LANGS) { const f = S.i18nFile(l); fs.writeFileSync(path.join(OUT, 'assets', f.name), f.content); }
-for (const f of ['places.js', 'styles.css', 'reelmaker.js', 'sprite.svg']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
+const minCss = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,])\s*/g, '$1').replace(/;}/g, '}').trim();
+const minSvg = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim();
+for (const f of ['places.js', 'reelmaker.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
+fs.writeFileSync(path.join(OUT, 'assets', 'styles.css'), minCss(read('src/styles.css')));
+fs.writeFileSync(path.join(OUT, 'assets', 'sprite.svg'), minSvg(read('src/sprite.svg')));
 fs.copyFileSync(path.join(ROOT, 'node_modules', 'mp4-muxer', 'build', 'mp4-muxer.js'), path.join(OUT, 'assets', 'mp4-muxer.js')); // admin daily reels (MP4 in the browser)
 fs.copyFileSync(path.join(ROOT, 'lib', 'engine.js'), path.join(OUT, 'assets', 'engine.js')); // same maths in the browser for the live sky wheel
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true }); // icons, manifest, sw.js, music/ for reels
