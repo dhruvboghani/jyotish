@@ -292,14 +292,14 @@
       "harfbuzzjs"
     ],
     "outputFileTracingIncludes": {
-      "/[[...slug]]": [
+      "/[[...slug]]/page": [
         "./locales/**",
         "./src/layout.html",
         "./src/sprite.svg",
         "./src/pages/**",
         "./.build-id"
       ],
-      "/api/[fn]": [
+      "/api/[fn]/route": [
         "./locales/**",
         "./src/layout.html",
         "./src/sprite.svg",

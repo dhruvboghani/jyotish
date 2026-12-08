@@ -5,6 +5,23 @@ const path = require('path');
 if (!process.env.GV_BUILD) process.env.GV_BUILD = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 10) || Date.now().toString(36);
 fs.writeFileSync(path.join(__dirname, '..', '.build-id'), process.env.GV_BUILD);
 
+// Bundle runtime templates and locales into lib/bundled-files.js so Next.js serverless routes never fail with ENOENT on Vercel
+{
+  const rootDir = path.join(__dirname, '..');
+  const bundled = {
+    '.build-id': process.env.GV_BUILD,
+    'src/layout.html': fs.readFileSync(path.join(rootDir, 'src', 'layout.html'), 'utf8'),
+    'src/sprite.svg': fs.readFileSync(path.join(rootDir, 'src', 'sprite.svg'), 'utf8')
+  };
+  for (const f of fs.readdirSync(path.join(rootDir, 'src', 'pages'))) {
+    if (f.endsWith('.html')) bundled['src/pages/' + f] = fs.readFileSync(path.join(rootDir, 'src', 'pages', f), 'utf8');
+  }
+  for (const f of fs.readdirSync(path.join(rootDir, 'locales'))) {
+    if (f.endsWith('.json')) bundled['locales/' + f] = fs.readFileSync(path.join(rootDir, 'locales', f), 'utf8');
+  }
+  fs.writeFileSync(path.join(rootDir, 'lib', 'bundled-files.js'), 'module.exports = ' + JSON.stringify(bundled) + ';\n');
+}
+
 const S = require('../lib/site.js');
 const { ROOT, SITE_URL, LANGS, BUILD, ALL, BUNDLES, read, url } = S;
 const OUT = path.join(ROOT, 'public');

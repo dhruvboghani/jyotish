@@ -1,5 +1,7 @@
 node_modules/
 public/
+.next/
+lib/bundled-files.js
 .vercel/
 .env
 .env.local

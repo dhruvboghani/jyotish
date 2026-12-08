@@ -6,8 +6,8 @@ const nextConfig = {
   typescript: { ignoreBuildErrors: true },
   serverExternalPackages: ['@resvg/resvg-js', 'harfbuzzjs'],
   outputFileTracingIncludes: {
-    '/[[...slug]]': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id'],
-    '/api/[fn]': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
+    '/[[...slug]]/page': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id'],
+    '/api/[fn]/route': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
   },
   async redirects() {
     return [
