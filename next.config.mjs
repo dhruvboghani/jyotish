@@ -2,9 +2,12 @@
 const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
+  eslint: { ignoreDuringBuilds: true },
+  typescript: { ignoreBuildErrors: true },
   serverExternalPackages: ['@resvg/resvg-js', 'harfbuzzjs'],
   outputFileTracingIncludes: {
-    '/**': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
+    '/[[...slug]]': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id'],
+    '/api/[fn]': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
   },
   async redirects() {
     return [

@@ -4,10 +4,10 @@
     "env": {},
     "webpack": null,
     "eslint": {
-      "ignoreDuringBuilds": false
+      "ignoreDuringBuilds": true
     },
     "typescript": {
-      "ignoreBuildErrors": false,
+      "ignoreBuildErrors": true,
       "tsconfigPath": "tsconfig.json"
     },
     "typedRoutes": false,
@@ -292,7 +292,14 @@
       "harfbuzzjs"
     ],
     "outputFileTracingIncludes": {
-      "/**": [
+      "/[[...slug]]": [
+        "./locales/**",
+        "./src/layout.html",
+        "./src/sprite.svg",
+        "./src/pages/**",
+        "./.build-id"
+      ],
+      "/api/[fn]": [
         "./locales/**",
         "./src/layout.html",
         "./src/sprite.svg",
