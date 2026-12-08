@@ -4,8 +4,10 @@
   "private": true,
   "description": "Vedic Kundali calculator with Supabase login, multi-language SEO pages and a serverless calculation API.",
   "scripts": {
-    "build": "node build.js && node scripts/indexnow.js",
-    "dev": "vercel dev"
+    "build:assets": "node scripts/build-assets.js",
+    "dev": "node scripts/build-assets.js && next dev",
+    "build": "node scripts/build-assets.js && next build && node scripts/indexnow.js",
+    "start": "next start"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
@@ -13,6 +15,9 @@
     "harfbuzzjs": "^1.6.4",
     "jpeg-js": "^0.4.4",
     "mp4-muxer": "^5.2.2",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "web-push": "^3.6.7"
   },
   "engines": {

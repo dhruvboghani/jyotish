@@ -25,7 +25,8 @@ function rewrites() {
   out.push({ source: '/blog/:slug([a-z0-9-]+)/', destination: '/api/[fn]?fn=seo&t=post&lang=hi&slug=:slug' });
   out.push({ source: `/:lang(${langs})/blog/:slug([a-z0-9-]+)/`, destination: '/api/[fn]?fn=seo&t=post&lang=:lang&slug=:slug' });
   out.push({ source: '/sitemap-blog.xml', destination: '/api/[fn]?fn=seo&t=blogmap' });
-  // Programmatic SEO & Learn guides: served on demand and cached at the edge
+  // Dynamic language pages & programmatic SEO / Learn guides: served on demand and cached at the edge
+  out.push({ source: `/:lang(${langs})/`, destination: '/api/[fn]?fn=seo&t=page&lang=:lang&slug=' });
   out.push({ source: `/:lang(${langs})/:slug((?!api/|assets/).+/)`, destination: '/api/[fn]?fn=seo&t=guide&lang=:lang&slug=:slug' });
   out.push({ source: '/:slug((?!api/|assets/|en/|gu/|ta/|te/|kn/).+/)', destination: '/api/[fn]?fn=seo&t=guide&lang=hi&slug=:slug' });
   return out;

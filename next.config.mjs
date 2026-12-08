@@ -1,0 +1,44 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  trailingSlash: true,
+  images: { unoptimized: true },
+  serverExternalPackages: ['@resvg/resvg-js', 'harfbuzzjs'],
+  outputFileTracingIncludes: {
+    '/**': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
+  },
+  async redirects() {
+    return [
+      {
+        source: '/app.apk',
+        destination: 'https://github.com/dhruvboghani/jyotish/releases/download/android-latest/grahavani.apk',
+        permanent: false
+      },
+      {
+        source: '/:path((?!api/).*)',
+        has: [{ type: 'host', value: 'grahavani-mu.vercel.app' }],
+        destination: 'https://grahavani.dhruvboghani.com/:path',
+        permanent: true
+      },
+      { source: '/hi/', destination: '/', permanent: true },
+      { source: '/hi/:path*/', destination: '/:path*/', permanent: true }
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/assets/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+      },
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' }
+        ]
+      }
+    ];
+  }
+};
+
+export default nextConfig;
