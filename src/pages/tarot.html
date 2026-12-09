@@ -1,0 +1,19 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{pages.tarotTool.name}}</p>
+    <h1>{{pages.tarotTool.title}}</h1>
+    <p class="lede">{{pages.tarotTool.description}}</p>
+  </div>
+
+  <div class="card toolbar">
+    <div class="seg" role="group" id="tr-mode" style="margin-bottom:12px">
+      <button type="button" data-mode="daily" aria-pressed="true">Daily Card (1 Card)</button>
+      <button type="button" data-mode="yesno" aria-pressed="false">Yes / No Tarot</button>
+      <button type="button" data-mode="three" aria-pressed="false">3-Card Spread (Past · Present · Future)</button>
+    </div>
+    <div class="field"><label for="tr-q">Your Question (optional)</label><input type="text" id="tr-q" placeholder="Focus on your question before drawing cards..."></div>
+    <button class="btn-cta" type="button" id="tr-draw">Shuffle &amp; Draw Cards</button>
+  </div>
+
+  <div id="tr-res"></div>
+</main>

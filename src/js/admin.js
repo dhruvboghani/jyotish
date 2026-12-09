@@ -123,7 +123,7 @@ function wishCaption(x) {
 function socialPanel(body) {
   const td = todayIn(330), today = isoDay(td.y, td.m, td.d);
   const st = { date: today, city: store.get('gv-soc-city') || 'New Delhi', fmt: 'story', caps: {}, xcaps: { week: {}, fest: {}, day: {} }, wish: null, wishes: [], wcaps: {}, nu: { n: 1, b: 1, y: new Date().getMonth() >= 9 ? new Date().getFullYear() + 1 : new Date().getFullYear(), ym: (() => { const d = new Date(); d.setDate(1); if (new Date().getDate() >= 20) d.setMonth(d.getMonth() + 1); return d.getFullYear() + '-' + (d.getMonth() + 1); })() }, yt: { theme: 'sign', dur: 60, sign: 0, planet: 'Saturn', bSign: 0, gSign: 4, purpose: 'marriage', topic: 'career', vrat: 'ekadashi', dream: 'snake', lang: 'all', cap: null } };
-  const REELS = ['day', 'rashifal', 'panchang', 'week', 'fest'];
+  const REELS = ['day', 'rashifal', 'rashisign', 'panchang', 'week', 'fest'];
   const plus = n => { const x = new Date(Date.UTC(td.y, td.m - 1, td.d + n)); return isoDay(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()); };
   const nextMon = (() => { const wd = new Date(Date.UTC(td.y, td.m - 1, td.d)).getUTCDay(); return plus(((8 - wd) % 7) || 7); })();
   const QUICK = [['today', today], ['tomorrow', plus(1)], ['dayAfter', plus(2)], ['nextWeek', nextMon]];
@@ -381,7 +381,8 @@ function socialPanel(body) {
     };
     REELS.forEach(k => {
       const ta = $(`[data-rcap="${k}"]`);
-      if (ta) ta.value = upgradeCapLike52(reelCaption(k, st.caps, st.xcaps[k], copt), t('socad.reel.' + k) || k, `${k}, ${t('socad.reel.' + k) || k}, daily panchang`, kTags[k] || '#vedicastrology #jyotish #aajkarashifal #shubhmuhurat #grahavani');
+      const rk = k === 'rashisign' ? 'rashifal' : k;
+      if (ta) ta.value = upgradeCapLike52(reelCaption(rk, st.caps, st.xcaps[rk], copt), t('socad.reel.' + k) || k, `${rk}, ${t('socad.reel.' + k) || k}, daily panchang`, kTags[rk] || '#vedicastrology #jyotish #aajkarashifal #shubhmuhurat #grahavani');
     });
   };
   const drawWish = async () => {
@@ -487,8 +488,9 @@ function socialPanel(body) {
       if (kind === 'wish' && !st.wish) throw new Error(t('socad.wishNone'));
       const cLang = ($('#soc-combo-lang') && $('#soc-combo-lang').value) || 'hi';
       const comboCards = [card('day', cLang), card('day2', cLang), ...(muh3 ? [card('day3', cLang)] : []), card('rashifal', cLang), card('rashifal2', cLang), card('panchang', cLang), card('panchang2', cLang)];
+      const rashisignCards = Array.from({ length: 12 }, (_, s) => { const u = apiUrl(`/api/social/?img=rashisign&fmt=story&lang=hi&date=${st.date}&sign=${s}&theme=modern`); return { full: u, base: u + '&part=base' }; });
       const res = await window.GVReel.make({
-        cards: kind === 'combo' ? comboCards : kind === 'yt' ? ytCards : kind === 'numonth' ? SOC_LANGS.flatMap(([l]) => [ncard('numonth', l), ncard('numonth2', l)]).concat(ncard('nucta', 'hi')) : kind === 'nuall' ? SOC_LANGS.map(([l]) => ncard('nuall', l)).concat(ncard('nucta', 'hi')) : kind === 'mulank' ? SOC_LANGS.flatMap(([l]) => [ncard('mulank', l), ncard('mulank2', l)]) : kind === 'bhagyank' ? SOC_LANGS.flatMap(([l]) => [ncard('bhagyank', l), ncard('bhagyank2', l)]) : kind === 'wish' ? SOC_LANGS.map(([l]) => wcard(l)) : SOC_LANGS.flatMap(([l]) => [card(kind, l), card(kind + '2', l), ...(muh3 ? [card('day3', l)] : [])]), per: kind === 'combo' ? (muh3 ? 3 : 2) : kind === 'yt' ? ytPer : kind === 'wish' || kind === 'nuall' ? 1 : muh3 ? 3 : 2, hold: kind === 'combo' ? 4.5 : kind === 'yt' ? ytHold : kind === 'wish' ? 4.5 : kind === 'nuall' ? 4.5 : undefined, outro: card('outro', (kind === 'combo' ? cLang : kind === 'yt' ? ytLangs[0] : 'en') || 'en'), music, minSec: kind === 'yt' ? Math.max(42, targetSec) : 42,
+        cards: kind === 'combo' ? comboCards : kind === 'rashisign' ? rashisignCards : kind === 'yt' ? ytCards : kind === 'numonth' ? SOC_LANGS.flatMap(([l]) => [ncard('numonth', l), ncard('numonth2', l)]).concat(ncard('nucta', 'hi')) : kind === 'nuall' ? SOC_LANGS.map(([l]) => ncard('nuall', l)).concat(ncard('nucta', 'hi')) : kind === 'mulank' ? SOC_LANGS.flatMap(([l]) => [ncard('mulank', l), ncard('mulank2', l)]) : kind === 'bhagyank' ? SOC_LANGS.flatMap(([l]) => [ncard('bhagyank', l), ncard('bhagyank2', l)]) : kind === 'wish' ? SOC_LANGS.map(([l]) => wcard(l)) : SOC_LANGS.flatMap(([l]) => [card(kind, l), card(kind + '2', l), ...(muh3 ? [card('day3', l)] : [])]), per: kind === 'combo' ? (muh3 ? 3 : 2) : kind === 'yt' ? ytPer : kind === 'rashisign' || kind === 'wish' || kind === 'nuall' ? 1 : muh3 ? 3 : 2, hold: kind === 'combo' ? 4.5 : kind === 'yt' ? ytHold : kind === 'rashisign' ? 3.2 : kind === 'wish' ? 4.5 : kind === 'nuall' ? 4.5 : undefined, outro: card('outro', (kind === 'combo' ? cLang : kind === 'yt' ? ytLangs[0] : 'en') || 'en'), music, minSec: kind === 'yt' ? Math.max(42, targetSec) : 42,
         onProgress: (p, stage) => { const bar = box.querySelector('.soc-prog i'), tx = box.querySelector('[data-ptext]'); if (bar) bar.style.width = Math.round(p * 100) + '%'; if (tx) tx.textContent = stage === 'load' ? t('socad.loading') : stage === 'music' ? t('socad.addingMusic') : t('socad.making', { p: Math.round(p * 100) }); }
       });
       const blob = res.blob;

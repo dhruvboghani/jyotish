@@ -23,15 +23,16 @@ export default async function DynamicPage({ params }) {
   return (
     <>
       {f.fontHref ? <link rel="stylesheet" href={f.fontHref} /> : null}
-      {f.rootCss ? <style dangerouslySetInnerHTML={{ __html: f.rootCss }} /> : null}
-      {f.jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: f.jsonLd }} /> : null}
+      {f.rootCss ? <style suppressHydrationWarning dangerouslySetInnerHTML={{ __html: f.rootCss }} /> : null}
+      {f.jsonLd ? <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: f.jsonLd }} /> : null}
       {f.i18nSrc ? <script defer src={f.i18nSrc} /> : null}
       <script
+        suppressHydrationWarning
         dangerouslySetInnerHTML={{
           __html: `document.documentElement.lang=${JSON.stringify(f.langHtml)};document.body.className=${JSON.stringify(f.bodyClass)};`
         }}
       />
-      <div dangerouslySetInnerHTML={{ __html: f.contentHtml }} />
+      <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: f.contentHtml }} />
       {f.scriptUrls.map((src) => (
         <script key={src} defer src={src} />
       ))}

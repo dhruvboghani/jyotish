@@ -95,7 +95,17 @@
     "pitraTool": "Pitra Dosha",
     "rajayogaTool": "Rajayoga Finder",
     "compareTool": "Compare Charts",
-    "rectifyTool": "Birth Rectify"
+    "rectifyTool": "Birth Rectify",
+    "kpTool": "KP System",
+    "lalkitabTool": "Lal Kitab",
+    "shodashvargaTool": "Shodashvarga",
+    "dashasystemsTool": "Yogini & Char Dasha",
+    "tarotTool": "Tarot Reading",
+    "ramshalakaTool": "Ramshalaka",
+    "hanumanTool": "Hanuman Prashna",
+    "flamesTool": "Love & FLAMES",
+    "calculatorsTool": "Quick Calculators",
+    "shopTool": "Remedies Shop"
   },
   "hero": {
     "kicker": "Vedic Jyotish · computed, not guessed",
@@ -1860,6 +1870,56 @@
       "name": "Birth Rectification",
       "title": "Birth Time Rectification Helper",
       "description": "Inspect Lagna and Navamsha (D9) time windows across ±2 hours to verify or rectify your birth time."
+    },
+    "kpTool": {
+      "name": "KP System & Horary",
+      "title": "KP Astrology & Cuspal Sub-Lords Calculator",
+      "description": "Calculate KP Ayanamsa, 12 Cuspal Sub-Lords, Ruling Planets, and 1–249 KP Horary chart online free."
+    },
+    "lalkitabTool": {
+      "name": "Lal Kitab Kundali & Upay",
+      "title": "Lal Kitab Kundali, Rin & Remedies Calculator",
+      "description": "Free Lal Kitab birth chart, planetary debts (Rin), and practical traditional Upay (remedies)."
+    },
+    "shodashvargaTool": {
+      "name": "Bhav Chalit & Shodashvarga",
+      "title": "Bhav Chalit & 16 Divisional Charts (D1–D60)",
+      "description": "View all 16 Shodashvarga divisional charts (D1 to D60), Sripati Bhav Chalit cusps, and North/South/East chart styles."
+    },
+    "dashasystemsTool": {
+      "name": "Yogini, Char & Ashtottari Dasha",
+      "title": "Yogini Dasha, Jaimini Char Dasha & Ashtottari Calculator",
+      "description": "Compute Yogini Dasha (36 years), Jaimini Char Dasha, and Ashtottari Dasha periods with exact dates."
+    },
+    "tarotTool": {
+      "name": "Tarot Card Reading",
+      "title": "Free Online Tarot Card Reading — Daily, Love & Yes/No",
+      "description": "Draw free Tarot cards for Daily Guidance, Yes/No questions, and 3-Card Past-Present-Future spreads."
+    },
+    "ramshalakaTool": {
+      "name": "Shri Ramshalaka Prashnavali",
+      "title": "Shri Ramshalaka Prashnavali — Ramcharitmanas Oracle",
+      "description": "Ask a question and click the sacred 15x15 Ramshalaka grid to receive Chaupai guidance from Shri Ramcharitmanas."
+    },
+    "hanumanTool": {
+      "name": "Hanuman Prashna Yantra",
+      "title": "Shri Hanuman Prashna Yantra — Sankat Mochan Guidance",
+      "description": "Seek clarity and remedies from the sacred 49-cell Hanuman Prashna Yantra."
+    },
+    "flamesTool": {
+      "name": "Love, FLAMES & Sun-Sign Match",
+      "title": "Free FLAMES Love Calculator, Sun-Sign & Chinese Compatibility",
+      "description": "Check relationship chemistry with the classic FLAMES name calculator and Western Sun-sign match."
+    },
+    "calculatorsTool": {
+      "name": "Moon Sign, Numerology & Ghati",
+      "title": "Free Astrology Calculators — Rashi, Nakshatra, Chaldean & Ghati",
+      "description": "Find your Moon Sign, Sun Sign, Nakshatra, Lagna, Chaldean/Pythagorean name number, Chinese Zodiac, and Ghati-Pal."
+    },
+    "shopTool": {
+      "name": "Gemstones, Rudraksha & Yantra Shop",
+      "title": "Vedic Gemstones, Rudraksha & Yantra Store",
+      "description": "Explore Rashi Ratna gemstones, 1–14 Mukhi Rudraksha, energised Yantras, and Puja kits."
     }
   },
   "face": {
@@ -7476,7 +7536,8 @@
       "week": "Weekly Rashifal reel (next 7 days)",
       "fest": "Festivals & vrats reel (next 14 days)",
       "day": "Special day reel — events, best muhurat & precautions",
-      "wish": "Festival wishes reel — greet your followers"
+      "wish": "Festival wishes reel — greet your followers",
+      "rashisign": "12 Rashi Detailed Reel (1 slide per Rashi · all 6 languages)"
     },
     "reelHint": "Tap “Make reel” — it takes about 20–60 seconds.",
     "make": "Make reel",

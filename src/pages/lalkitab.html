@@ -1,0 +1,20 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{pages.lalkitabTool.name}}</p>
+    <h1>{{pages.lalkitabTool.title}}</h1>
+    <p class="lede">{{pages.lalkitabTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="lk-form" novalidate>
+    <select class="pick-saved" id="lk-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="field"><label for="lk-name">{{form.name}}</label><input type="text" id="lk-name" placeholder="{{form.namePh}}"></div>
+    <div class="row2">
+      <div class="field"><label for="lk-date">{{form.date}}</label><input type="date" id="lk-date" required></div>
+      <div class="field"><label for="lk-time">{{form.time}}</label><input type="time" id="lk-time" step="60" value="12:00" required></div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="lk-res"></div>
+</main>

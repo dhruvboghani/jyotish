@@ -1,7 +1,7 @@
 {
   "/_not-found/page": "/_not-found",
-  "/sitemap-daily.xml/route": "/sitemap-daily.xml",
   "/sitemap-blog.xml/route": "/sitemap-blog.xml",
+  "/sitemap-daily.xml/route": "/sitemap-daily.xml",
   "/api/[fn]/route": "/api/[fn]",
   "/[[...slug]]/page": "/[[...slug]]"
 }

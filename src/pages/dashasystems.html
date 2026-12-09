@@ -1,0 +1,26 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{pages.dashasystemsTool.name}}</p>
+    <h1>{{pages.dashasystemsTool.title}}</h1>
+    <p class="lede">{{pages.dashasystemsTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="ds-form" novalidate>
+    <select class="pick-saved" id="ds-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="field"><label for="ds-name">{{form.name}}</label><input type="text" id="ds-name" placeholder="{{form.namePh}}"></div>
+    <div class="row2">
+      <div class="field"><label for="ds-date">{{form.date}}</label><input type="date" id="ds-date" required></div>
+      <div class="field"><label for="ds-time">{{form.time}}</label><input type="time" id="ds-time" step="60" value="12:00" required></div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div class="seg" role="group" id="ds-tabs" style="margin:14px 0">
+    <button type="button" data-ds="yogini" aria-pressed="true">Yogini Dasha (36y)</button>
+    <button type="button" data-ds="char" aria-pressed="false">Jaimini Char Dasha</button>
+    <button type="button" data-ds="ashtottari" aria-pressed="false">Ashtottari Dasha (108y)</button>
+  </div>
+
+  <div id="ds-res"></div>
+</main>

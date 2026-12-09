@@ -1,0 +1,23 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{pages.shodashvargaTool.name}}</p>
+    <h1>{{pages.shodashvargaTool.title}}</h1>
+    <p class="lede">{{pages.shodashvargaTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="sv-form" novalidate>
+    <select class="pick-saved" id="sv-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="row2">
+      <div class="field"><label for="sv-name">{{form.name}}</label><input type="text" id="sv-name" placeholder="{{form.namePh}}"></div>
+      <div class="field"><label for="sv-ayan">Ayanamsa</label><select id="sv-ayan"><option value="lahiri">Lahiri (Chitrapaksha)</option><option value="kp">KP (Krishnamurti)</option><option value="raman">B.V. Raman</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sv-date">{{form.date}}</label><input type="date" id="sv-date" required></div>
+      <div class="field"><label for="sv-time">{{form.time}}</label><input type="time" id="sv-time" step="60" value="12:00" required></div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="sv-res"></div>
+</main>

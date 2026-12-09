@@ -1,8 +1,8 @@
 {
   "version": 1,
   "functions": {
-    "/sitemap-blog.xml": {},
     "/sitemap-daily.xml": {},
+    "/sitemap-blog.xml": {},
     "/api/[fn]": {
       "maxDuration": 60
     }

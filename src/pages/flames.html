@@ -1,0 +1,21 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{pages.flamesTool.name}}</p>
+    <h1>{{pages.flamesTool.title}}</h1>
+    <p class="lede">{{pages.flamesTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="fl-form" novalidate>
+    <div class="row2">
+      <div class="field"><label for="fl-n1">First Name</label><input type="text" id="fl-n1" placeholder="e.g. Aarav" required></div>
+      <div class="field"><label for="fl-n2">Second Name</label><input type="text" id="fl-n2" placeholder="e.g. Meera" required></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="fl-d1">First Birth Date (optional for Sun-sign &amp; Chinese Zodiac)</label><input type="date" id="fl-d1"></div>
+      <div class="field"><label for="fl-d2">Second Birth Date (optional)</label><input type="date" id="fl-d2"></div>
+    </div>
+    <button class="btn-cta" type="submit">Check FLAMES &amp; Compatibility</button>
+  </form>
+
+  <div id="fl-res"></div>
+</main>
