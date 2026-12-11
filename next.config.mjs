@@ -20,7 +20,7 @@ const nextConfig = {
       {
         source: '/:path((?!api/).*)',
         has: [{ type: 'host', value: 'grahavani-mu.vercel.app' }],
-        destination: 'https://grahavani.dhruvboghani.com/:path',
+        destination: 'https://grahavanii.com/:path',
         permanent: true
       },
       { source: '/hi/', destination: '/', permanent: true },

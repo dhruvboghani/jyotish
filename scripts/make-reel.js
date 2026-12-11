@@ -177,7 +177,7 @@ function makeBaseCard(signIdx, title, sub, sub2, rows) {
   out += rect(MX, y - 54, 110, 10, 5, K.accent); y += 14;
   if (sub) { out += T.fit(sub, W - 2 * MX, { size: 36, weight: 500 }).svg(MX, y, { fill: K.sub }); y += 50; }
   if (sub2) { out += T.fit(sub2, W - 2 * MX, { size: 30, weight: 600 }).svg(MX, y, { fill: K.accent }); y += 44; }
-  out += T.line('grahavani.dhruvboghani.com', { size: 38, weight: 700 }).svg(W / 2, H - 132, { align: 'center', fill: K.accent });
+  out += T.line('grahavanii.com', { size: 38, weight: 700 }).svg(W / 2, H - 132, { align: 'center', fill: K.accent });
   if (IG) out += T.line('Instagram @' + IG.handle, { size: 28, weight: 500 }).svg(W / 2, H - 84, { align: 'center', fill: K.sub });
   const cx = MX - 20, cw2 = W - 2 * cx, cy = y + 34, rowH = 260;
   out += rect(cx, cy, cw2, rows.length * rowH + 32, 36, K.card, 'filter="url(#sh)"');

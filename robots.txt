@@ -34,4 +34,4 @@ Disallow: /api/
 Disallow: /share/
 Disallow: /admin/
 
-Sitemap: https://grahavani.dhruvboghani.com/sitemap.xml
+Sitemap: https://grahavanii.com/sitemap.xml

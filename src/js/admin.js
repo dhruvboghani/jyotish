@@ -993,7 +993,7 @@ function socialPanel(body) {
         });
       }
       x.fillStyle = '#E0701B'; x.font = '700 38px Hind, sans-serif'; x.textAlign = 'center';
-      x.fillText('grahavani.dhruvboghani.com', W / 2, H - 132);
+      x.fillText('grahavanii.com', W / 2, H - 132);
       x.fillStyle = '#6E6A80'; x.font = '500 28px Hind, sans-serif';
       x.fillText('Instagram @grahavani_jyotish', W / 2, H - 84);
       x.textAlign = 'left';

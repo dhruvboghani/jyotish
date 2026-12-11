@@ -12,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const keyFile = fs.readdirSync(path.join(ROOT, 'static')).find(f => /^[0-9a-f]{32}\.txt$/.test(f));
   if (!keyFile) return;
   const key = keyFile.slice(0, 32);
-  const site = (process.env.SITE_URL || 'https://grahavani.dhruvboghani.com').replace(/\/$/, '');
+  const site = (process.env.SITE_URL || 'https://grahavanii.com').replace(/\/$/, '');
   const host = new URL(site).host;
   let urls = [];
   try { urls = fs.readFileSync(path.join(ROOT, '.indexnow-urls'), 'utf8').split('\n').filter(Boolean); } catch (e) { }
