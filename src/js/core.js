@@ -125,6 +125,21 @@ if (navBtn && drawer) {
   drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
 }
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.navdrop-btn');
+  if (btn) {
+    const drop = btn.closest('.navdrop'), was = drop.classList.contains('open');
+    $$('.navdrop.open').forEach(d => { d.classList.remove('open'); const b = d.querySelector('.navdrop-btn'); if (b) b.setAttribute('aria-expanded', 'false'); });
+    if (!was) { drop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    return;
+  }
+  if (!e.target.closest('.navdrop') || e.target.closest('.navdrop-menu a')) {
+    $$('.navdrop.open').forEach(d => { d.classList.remove('open'); const b = d.querySelector('.navdrop-btn'); if (b) b.setAttribute('aria-expanded', 'false'); });
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $$('.navdrop.open').forEach(d => { d.classList.remove('open'); const b = d.querySelector('.navdrop-btn'); if (b) b.setAttribute('aria-expanded', 'false'); });
+});
 
 // Header fit: drop icons and labels first, then move the menu into the drawer — never a scrolling menu.
 function fitHeader() {

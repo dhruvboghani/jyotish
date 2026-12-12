@@ -561,10 +561,22 @@ select:focus { outline: none; border-color: var(--gold); background-color: #fff;
 .rg.sm { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; color: var(--indigo); }
 .rg.big { width: 40px; height: 40px; color: var(--indigo); flex: none; }
 
-/* Top navigation + mobile drawer */
+/* Top navigation + dropdown submenus + mobile drawer */
 .topnav a { display: inline-flex; align-items: center; gap: 6px; }
-.topnav a svg { width: 16px; height: 16px; color: var(--gold-deep); }
+.topnav a svg { width: 16px; height: 16px; color: var(--gold-deep); flex: none; }
 .topnav a[aria-current="page"] { background: var(--indigo-soft); color: var(--ink); }
+.navdrop { position: relative; }
+.navdrop-btn { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 7px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.navdrop-btn:hover, .navdrop.open .navdrop-btn, .navdrop.active .navdrop-btn { background: var(--indigo-soft); color: var(--ink); }
+.navdrop-btn .chev { width: 14px; height: 14px; color: var(--ink-3); transition: transform .18s ease; flex: none; }
+.navdrop.open .navdrop-btn .chev { transform: rotate(180deg); }
+.navdrop-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 240px; max-height: 75vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 8px; z-index: 50; gap: 2px; }
+.navdrop-menu.cols2 { grid-template-columns: repeat(2, minmax(195px, 1fr)); gap: 2px 6px; min-width: 410px; }
+.navdrop.right .navdrop-menu { left: auto; right: 0; }
+.navdrop.open > .navdrop-menu { display: grid; }
+@media (hover: hover) { .navdrop:hover > .navdrop-menu, .navdrop:focus-within > .navdrop-menu { display: grid; } .navdrop:hover .navdrop-btn .chev { transform: rotate(180deg); } }
+.navdrop-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+.navdrop-menu a:hover { background: var(--indigo-soft); color: var(--ink); }
 .navbtn { display: none; flex: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); cursor: pointer; place-items: center; padding: 0; }
 .navbtn svg { width: 22px; height: 22px; }
 @media (max-width: 980px) { .navbtn { display: grid; } }
@@ -592,10 +604,18 @@ select:focus { outline: none; border-color: var(--gold); background-color: #fff;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
-.drawer-in a { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border-radius: 10px; text-decoration: none; font-weight: 600; color: var(--ink); }
-.drawer-in a svg { width: 20px; height: 20px; color: var(--gold-deep); flex: none; }
+.drawer-in a { display: flex; align-items: center; gap: 12px; padding: 10px 10px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.drawer-in a svg { width: 19px; height: 19px; color: var(--gold-deep); flex: none; }
 .drawer-in a[aria-current="page"] { background: var(--indigo-soft); }
-@media (min-width: 981px) { .drawer { display: none !important; } }
+.drawgroup { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.drawgroup:last-child { border-bottom: 0; }
+.drawgroup summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 11px 10px; font-weight: 700; font-size: 14px; color: var(--ink); cursor: pointer; border-radius: 10px; }
+.drawgroup summary::-webkit-details-marker { display: none; }
+.drawgroup summary .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform .18s ease; }
+.drawgroup[open] summary .chev { transform: rotate(180deg); }
+.drawgroup-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; padding: 2px 0 8px; }
+@media (max-width: 440px) { .drawgroup-links { grid-template-columns: 1fr; } }
+@media (min-width: 981px) { body:not(.nav-collapsed) .drawer { display: none !important; } }
 body.nav-open { overflow: hidden; }
 @keyframes fade { from { opacity: 0; } }
 .footnav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 24px; text-align: left; margin: 18px 0 20px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
