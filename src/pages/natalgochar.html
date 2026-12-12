@@ -1,0 +1,33 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{nav.natalgocharTool}}</p>
+    <h1>{{pages.natalgocharTool.title}}</h1>
+    <p class="lede">{{pages.natalgocharTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="ng-form" novalidate>
+    <select class="pick-saved" id="ng-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="field">
+      <label for="ng-name">{{form.name}}</label>
+      <input type="text" id="ng-name" placeholder="{{form.namePh}}">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="ng-date">{{form.date}}</label>
+        <input type="date" id="ng-date" required>
+      </div>
+      <div class="field">
+        <label for="ng-time">{{form.time}}</label>
+        <input type="time" id="ng-time" step="60" value="12:00" required>
+      </div>
+    </div>
+    <!--CITY-->
+    <div class="field">
+      <label for="ng-tdate">{{pp.date}}</label>
+      <input type="date" id="ng-tdate" required>
+    </div>
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="ng-res"></div>
+</main>

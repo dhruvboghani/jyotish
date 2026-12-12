@@ -105,7 +105,12 @@
     "hanumanTool": "Hanuman Prashna",
     "flamesTool": "Love & FLAMES",
     "calculatorsTool": "Quick Calculators",
-    "shopTool": "Remedies Shop"
+    "shopTool": "Remedies Shop",
+    "shadbalaTool": "Shadbala & Bhavabala",
+    "tarabalaTool": "Tara Bala & Nalla Neram",
+    "gandmoolTool": "Gandmool, Panchak & Bhadra",
+    "natalgocharTool": "Personalised Natal Gochar",
+    "quizTool": "Jyotish Quiz"
   },
   "hero": {
     "kicker": "Vedic Jyotish · computed, not guessed",
@@ -1246,7 +1251,14 @@
     "methodology": "Methodology",
     "about": "About",
     "editorial": "Editorial Policy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "groups": {
+      "charts": "Kundali & Charts",
+      "panchang": "Panchang & Muhurat",
+      "remedies": "Dosha, Dasha & Remedies",
+      "divination": "Samudrika & Divination",
+      "learn": "Learn, Tools & Info"
+    }
   },
   "admin": {
     "title": "Admin panel",
@@ -1920,6 +1932,31 @@
       "name": "Gemstones, Rudraksha & Yantra Shop",
       "title": "Vedic Gemstones, Rudraksha & Yantra Store",
       "description": "Explore Rashi Ratna gemstones, 1–14 Mukhi Rudraksha, energised Yantras, and Puja kits."
+    },
+    "shadbalaTool": {
+      "name": "Shadbala & Bhavabala",
+      "title": "Shadbala & Bhavabala — 6-Fold Planetary & House Strength",
+      "description": "Calculate Parashari Shadbala (Sthana, Dig, Kala, Chesta, Naisargika, Drik Bala), Ishta-Kashta Phala, and 12-house Bhavabala."
+    },
+    "tarabalaTool": {
+      "name": "Tara Bala, Chandra Bala & Nalla Neram",
+      "title": "Daily Tara Bala, Chandra Bala & Gowri Nalla Neram Checker",
+      "description": "Check your daily Tara Bala, Chandra Bala, and auspicious Gowri Nalla Neram timings from your Janma Nakshatra and Moon Sign."
+    },
+    "gandmoolTool": {
+      "name": "Gandmool, Panchak & Bhadra Checker",
+      "title": "Gandmool Nakshatra, Panchak & Bhadra Dosha Checker",
+      "description": "Check any birth time or event date for Gandmool Nakshatra Pada, 5 types of Panchak, and Bhadra (Vishti Karana) with remedies."
+    },
+    "natalgocharTool": {
+      "name": "Personalised Natal Gochar",
+      "title": "Personalised Gochar — Live Transits Over Your Janma Kundali",
+      "description": "See today's Guru, Shani, Rahu-Ketu & planetary transits overlaid on your Lagna, Moon Sign, and active Vimshottari Dasha."
+    },
+    "quizTool": {
+      "name": "Interactive Jyotish Quiz",
+      "title": "Vedic Astrology Quiz — Test Your Jyotish Knowledge",
+      "description": "Practice classical Jyotish rules on Lagna, Rajayoga, Manglik exceptions, Nakshatras, Panchang, and Vimshottari Dasha."
     }
   },
   "face": {

@@ -1,0 +1,25 @@
+<main class="wrap page">
+  <div class="page-hero">
+    <p class="eyebrow">{{nav.gandmoolTool}}</p>
+    <h1>{{pages.gandmoolTool.title}}</h1>
+    <p class="lede">{{pages.gandmoolTool.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="gm-form" novalidate>
+    <select class="pick-saved" id="gm-saved" hidden aria-label="{{mt.pick}}"></select>
+    <div class="row2">
+      <div class="field">
+        <label for="gm-date">{{form.date}}</label>
+        <input type="date" id="gm-date" required>
+      </div>
+      <div class="field">
+        <label for="gm-time">{{form.time}}</label>
+        <input type="time" id="gm-time" step="60" value="12:00" required>
+      </div>
+    </div>
+    <!--CITY-->
+    <button class="btn-cta" type="submit">{{form.submit}}</button>
+  </form>
+
+  <div id="gm-res"></div>
+</main>
