@@ -98,7 +98,6 @@ User-agent: ChatGPT-User
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
-Crawl-delay: 5
 Allow: /
 Disallow: /api/
 Disallow: /share/
@@ -115,7 +114,6 @@ User-agent: Amazonbot
 Disallow: /
 
 User-agent: *
-Crawl-delay: 5
 Allow: /
 Disallow: /api/
 Disallow: /share/
