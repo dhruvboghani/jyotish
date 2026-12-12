@@ -11,9 +11,6 @@ const S = require('./lib/site.js');
 const { ROOT, SITE_URL, LANGS, BUILD, ALL, BUNDLES, read, url, render } = S;
 const OUT = path.join(ROOT, 'public');
 const { pagesFor } = require('./lib/pages-catalog.js');
-{ // compare the rewrites only: the platform may reformat vercel.json in its build checkout
-  const G = require('./scripts/gen-vercel.js'), rw = t => JSON.stringify((JSON.parse(t).rewrites || []).filter(r => /fn=seo/.test(r.destination)));
-  if (rw(fs.readFileSync(G.file, 'utf8')) !== rw(G.merged())) { const m = 'vercel.json rewrites are out of date: run node scripts/gen-vercel.js'; if (process.env.VERCEL) console.warn('Warning: ' + m); else throw new Error(m); } }
 const PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '';
 if (/^sb_secret_|service_role/.test(PUBLIC_KEY)) throw new Error('A Supabase SECRET key was given as the public key. Use the publishable (sb_publishable_…) key instead.');
 

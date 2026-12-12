@@ -566,15 +566,17 @@ select:focus { outline: none; border-color: var(--gold); background-color: #fff;
 .topnav a svg { width: 16px; height: 16px; color: var(--gold-deep); flex: none; }
 .topnav a[aria-current="page"] { background: var(--indigo-soft); color: var(--ink); }
 .navdrop { position: relative; }
-.navdrop-btn { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 7px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.navdrop-btn { display: inline-flex; align-items: center; gap: 4px; background: transparent; border: 1px solid transparent; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--ink-2); padding: 7px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
 .navdrop-btn:hover, .navdrop.open .navdrop-btn, .navdrop.active .navdrop-btn { background: var(--indigo-soft); color: var(--ink); }
-.navdrop-btn .chev { width: 14px; height: 14px; color: var(--ink-3); transition: transform .18s ease; flex: none; }
+.navdrop.open .navdrop-btn { border-color: var(--line-2); background: var(--surface); }
+.navdrop-btn .chev { width: 12px; height: 12px; color: var(--ink-2); opacity: .65; margin-top: 1px; transition: transform .18s ease, opacity .15s ease; flex: none; }
+.navdrop-btn:hover .chev, .navdrop.open .navdrop-btn .chev { opacity: 1; color: var(--gold-deep); }
 .navdrop.open .navdrop-btn .chev { transform: rotate(180deg); }
 .navdrop-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 240px; max-height: 75vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 8px; z-index: 50; gap: 2px; }
 .navdrop-menu.cols2 { grid-template-columns: repeat(2, minmax(195px, 1fr)); gap: 2px 6px; min-width: 410px; }
 .navdrop.right .navdrop-menu { left: auto; right: 0; }
 .navdrop.open > .navdrop-menu { display: grid; }
-@media (hover: hover) { .navdrop:hover > .navdrop-menu, .navdrop:focus-within > .navdrop-menu { display: grid; } .navdrop:hover .navdrop-btn .chev { transform: rotate(180deg); } }
+@media (hover: hover) { .navdrop:hover > .navdrop-menu, .navdrop:focus-within > .navdrop-menu { display: grid; } .navdrop:hover .navdrop-btn .chev { transform: rotate(180deg); opacity: 1; color: var(--gold-deep); } }
 .navdrop-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
 .navdrop-menu a:hover { background: var(--indigo-soft); color: var(--ink); }
 .navbtn { display: none; flex: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); cursor: pointer; place-items: center; padding: 0; }

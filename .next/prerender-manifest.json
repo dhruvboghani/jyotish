@@ -1,37 +1,11 @@
 {
   "version": 4,
-  "routes": {
-    "/_not-found": {
-      "initialStatus": 404,
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "next-action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/_not-found",
-      "dataRoute": "/_not-found.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    }
-  },
+  "routes": {},
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "920e0b9dbe5bf875b643bd91945237ec",
-    "previewModeSigningKey": "109601a0e07ebd326cc55bc0c4affb11041d0e09e2538fb4e403f4466c34766c",
-    "previewModeEncryptionKey": "ab43a9ceacfb0cafbedd535523cf0ccd2523254075bbc32072eb9d249678bc3d"
+    "previewModeId": "8533c7074f6e290a4925aba99f6a633b",
+    "previewModeSigningKey": "756ebba79ad5ab81b7913e5c89c7b81865b5a83e7d272cdcb1eb70ac51a17c34",
+    "previewModeEncryptionKey": "0b4d71d0fd1ba4443c462879439b5aba5cb8e6975bfc1a758040f96cab77dde4"
   }
 }
