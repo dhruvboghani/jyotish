@@ -23,6 +23,17 @@ const nextConfig = {
         destination: 'https://grahavanii.com/:path',
         permanent: true
       },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.grahavanii.com' }],
+        destination: 'https://grahavanii.com/:path*',
+        permanent: true
+      },
+      { source: '/methodology/', destination: '/en/methodology/', permanent: true },
+      { source: '/about/', destination: '/en/about/', permanent: true },
+      { source: '/editorial-policy/', destination: '/en/editorial-policy/', permanent: true },
+      { source: '/contact/', destination: '/en/contact/', permanent: true },
+      { source: '/:lang(gu|ta|te|kn)/:slug(methodology|about|editorial-policy|contact)/', destination: '/en/:slug/', permanent: true },
       { source: '/hi/', destination: '/', permanent: true },
       { source: '/hi/:path*/', destination: '/:path*/', permanent: true }
     ];
