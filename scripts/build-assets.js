@@ -70,7 +70,7 @@ const lastmod = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD
 const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 
 const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS).map(l => `  <url>
-    <loc>${enOnly ? `${SITE_URL}/${slug}` : url(l, slug)}</loc>
+    <loc>${enOnly ? `${SITE_URL}/en/${slug}` : url(l, slug)}</loc>
     <lastmod>${(lastmod[l + ':' + slug] || lastmod['guide:' + slug] || [0, todayIso])[1]}</lastmod>
 ${enOnly ? '' : LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('hi', slug)}"/>\n`}  </url>`).join('\n');
 const urlset = body => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;

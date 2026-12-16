@@ -118,12 +118,12 @@ function todayIn(tz) { const d = new Date(Date.now() + tz * 60000); return { y: 
 // ---------- Header: language, mobile menu ----------
 const langSel = $('#lang');
 if (langSel) langSel.addEventListener('change', () => { store.set('kg-lang', langSel.value); track('lang_change', { to: langSel.value }); ACT.flush(); location.href = langSel.selectedOptions[0].dataset.href + (location.search || '') + (location.hash || ''); });
-const navBtn = $('#navbtn'), drawer = $('#drawer');
-if (navBtn && drawer) {
-  const setOpen = o => { drawer.hidden = !o; navBtn.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('nav-open', o); };
-  navBtn.addEventListener('click', () => setOpen(drawer.hidden));
-  drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
+const navBtn = $('#navbtn'), topNav = $('.topnav');
+if (navBtn && topNav) {
+  const setOpen = o => { navBtn.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('nav-open', o); };
+  navBtn.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+  topNav.addEventListener('click', e => { if (e.target.closest('.navdrop-menu a')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setOpen(false); });
 }
 document.addEventListener('click', e => {
   const btn = e.target.closest('.navdrop-btn');
