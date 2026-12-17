@@ -1290,6 +1290,7 @@
     "activity": "Activity",
     "visitor": "Visitor",
     "aRange": "Period",
+    "aToday": "Today",
     "aLast": "Last {n} days",
     "aEvent": "Event",
     "aAll": "All events",

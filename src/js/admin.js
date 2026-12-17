@@ -1372,7 +1372,9 @@ async function blogPanel(body) {
 }
 
 async function activityPanel(body, qIn) {
-  const since = new Date(Date.now() - actState.range * 864e5).toISOString();
+  const since = actState.range === 0
+    ? (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()).toISOString(); })()
+    : new Date(Date.now() - actState.range * 864e5).toISOString();
   const q = (qIn.value || '').trim();
   body.innerHTML = '<div style="padding:24px;text-align:center"><span class="spin"></span></div>';
   const [st, ls] = await Promise.all([
@@ -1389,7 +1391,7 @@ async function activityPanel(body, qIn) {
   const rowHtml = r => `<tr><td class="num act-when">${actTime(r.created_at)}</td><td>${actWho(r)}</td><td><span class="tag ${r.event in ACT_TAG ? ACT_TAG[r.event] : 'gold'}">${esc(r.event)}</span></td><td class="act-page">${esc(r.page || '')}</td><td class="act-detail"><div class="act-d">${actDetail(r.detail)}</div></td><td class="act-where">${esc([r.city, r.region, r.country].filter(Boolean).join(', ') || '—')}<small>${esc(r.device || '')}</small></td></tr>`;
   body.innerHTML = `<div class="act-note">${ic('i-shield')}<ul>${L.admin.aNote.map(x => `<li>${esc(x)}</li>`).join('')}<li><a href="${HOME}privacy/" target="_blank" rel="noopener">${esc(t('admin.aPolicy'))}</a></li></ul></div>
     <div class="act-controls">
-      <select id="act-range" aria-label="${esc(t('admin.aRange'))}">${[1, 7, 30, 90, 180].map(d => `<option value="${d}"${d === actState.range ? ' selected' : ''}>${esc(t('admin.aLast', { n: d }))}</option>`).join('')}</select>
+      <select id="act-range" aria-label="${esc(t('admin.aRange'))}"><option value="0"${actState.range === 0 ? ' selected' : ''}>${esc(t('admin.aToday'))}</option>${[1, 7, 30, 90, 180].map(d => `<option value="${d}"${d === actState.range ? ' selected' : ''}>${esc(t('admin.aLast', { n: d }))}</option>`).join('')}</select>
       <select id="act-event" aria-label="${esc(t('admin.aEvent'))}"><option value="">${esc(t('admin.aAll'))}</option>${evOpts}</select>
       <label class="act-self"><input type="checkbox" id="act-self"${actState.hideSelf ? ' checked' : ''}> ${esc(t('admin.aHideSelf'))}</label>
       <button type="button" class="btn-line" id="act-refresh">${esc(t('admin.aRefresh'))}</button></div>
