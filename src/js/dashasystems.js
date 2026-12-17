@@ -64,8 +64,8 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#ds-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#ds-time').value || '12:00').split(':').map(Number);
-    const loc = cs.get();
-    birthDate = { year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz };
+    const loc = cs.city || DEFAULT_PLACE;
+    birthDate = { year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) };
     lastK = J.compute(birthDate);
     render();
   }

@@ -20,8 +20,8 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#lk-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#lk-time').value || '12:00').split(':').map(Number);
-    const loc = cs.get();
-    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz });
+    const loc = cs.city || DEFAULT_PLACE;
+    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) });
 
     // In Lal Kitab, House 1 is always Mesha (fixed Kaal Purush Bhava) based on natal house placements
     const byH = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, []]));

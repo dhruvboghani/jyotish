@@ -35,10 +35,10 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#sv-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#sv-time').value || '12:00').split(':').map(Number);
-    const loc = cs.get();
+    const loc = cs.city || DEFAULT_PLACE;
     const ayanMode = $('#sv-ayan').value;
     const shift = ayanMode === 'kp' ? -0.1 : ayanMode === 'raman' ? 1.44 : 0;
-    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz });
+    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) });
 
     const lagnaLon = (k.lagna.lon + shift + 360) % 360;
     const bhavRows = Array.from({ length: 12 }, (_, i) => {
