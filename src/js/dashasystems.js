@@ -48,7 +48,7 @@
       for (let i = 0; i < 12; i++) {
         const s = direct ? (lagnaSign + i) % 12 : (lagnaSign - i + 12) % 12;
         const lord = window.Jyotish.SIGN_LORD[s];
-        const lHouse = lastK.planets[lord].house;
+        const lHouse = lastK.P[lord].house;
         const yrs = Math.max(1, Math.min(12, direct ? (lHouse === 1 ? 12 : lHouse - 1) : (lHouse === 1 ? 12 : 13 - lHouse)));
         const end = cur + yrs * YR;
         const active = now >= cur && now < end;

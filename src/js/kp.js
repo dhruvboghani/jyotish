@@ -44,7 +44,7 @@
     });
 
     const pRows = J.PLANETS.map(p => {
-      const pLon = (k.planets[p].lon + kpShift + 360) % 360;
+      const pLon = (k.P[p].lon + kpShift + 360) % 360;
       const sg = Math.floor(pLon / 30);
       const house = Math.floor(((pLon - ascLon + 360) % 360) / 30) + 1;
       const { starLord, subLord } = subLordOf(pLon);

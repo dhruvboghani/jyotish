@@ -48,7 +48,7 @@
     }).join('');
 
     const heads = ['Lagna', ...J.PLANETS.map(p => gn(p))];
-    const allLons = [lagnaLon, ...J.PLANETS.map(p => (k.planets[p].lon + shift + 360) % 360)];
+    const allLons = [lagnaLon, ...J.PLANETS.map(p => (k.P[p].lon + shift + 360) % 360)];
     const vRows = VARGAS.map(([code, n, desc]) => `<tr><td><b>${code}</b><br><small class="muted">${esc(desc)}</small></td>${allLons.map(l => `<td class="small">${esc(rn(vargaSign(l, n)))}</td>`).join('')}</tr>`).join('');
 
     $('#sv-res').innerHTML = `

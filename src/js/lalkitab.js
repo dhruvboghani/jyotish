@@ -25,10 +25,10 @@
 
     // In Lal Kitab, House 1 is always Mesha (fixed Kaal Purush Bhava) based on natal house placements
     const byH = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, []]));
-    for (const p of J.PLANETS) byH[k.planets[p].house].push(p);
+    for (const p of J.PLANETS) byH[k.P[p].house].push(p);
 
     const rows = J.PLANETS.map(p => {
-      const h = k.planets[p].house;
+      const h = k.P[p].house;
       const good = [1, 2, 4, 5, 7, 9, 10, 11].includes(h);
       return `<tr><td>${g(p, 'gimg sm')}<b>${esc(gn(p))}</b></td><td class="num">House ${h}</td><td><span class="tag ${good ? 'good' : 'warn'}">${good ? 'Benefic / Nek' : 'Needs Care / Mand'}</span></td><td class="small">${esc(LK_UPAY[p])}</td></tr>`;
     }).join('');
