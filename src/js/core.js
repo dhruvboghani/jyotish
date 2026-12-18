@@ -861,11 +861,25 @@ function initChatbot() {
       const last = store.get('kg-last');
       const r = await api('/api/chat/', { method: 'POST', body: JSON.stringify({ q, lang: LANG, birth: last && last.input ? last.input : null }) });
       if (r.needBirth) {
-        bDiv.innerHTML = `<div class="gv-sec"><b>Enter your birth details</b><p>Fill in your DOB, time &amp; city to answer <em>"${esc(q)}"</em>:</p>
+        let saved = [];
+        if (session) { try { saved = await loadMyKundalis(); } catch (e) { saved = []; } }
+        const savedHtml = saved && saved.length
+          ? `<div class="gv-saved-pick"><b>Select a Kundali for this question:</b><div class="gv-chips">${saved.slice(0, 8).map((row, idx) => `<button type="button" data-kidx="${idx}">${esc(row.birth.name || t('res.defaultName'))}${row.relation ? ' · ' + esc(t('rel.' + row.relation)) : ''}</button>`).join('')}</div></div>`
+          : '';
+        bDiv.innerHTML = `<div class="gv-sec">${savedHtml}<b>${savedHtml ? 'Or enter birth details' : 'Enter your birth details'}</b><p>Fill in DOB, time &amp; city to answer <em>"${esc(q)}"</em>:</p>
           <form class="gv-inline-dob">
             <div class="gv-dob-row"><input type="date" name="d" required aria-label="Birth Date"><input type="time" name="t" value="12:00" required aria-label="Birth Time"></div>
             <div class="gv-dob-row"><input type="text" name="c" placeholder="City (e.g. Delhi, Mumbai)" value="Delhi" aria-label="Birth City"><button type="submit" class="btn-cta">Get Answer →</button></div>
           </form></div>`;
+        if (saved && saved.length) {
+          bDiv.querySelectorAll('[data-kidx]').forEach(btn => btn.addEventListener('click', () => {
+            const row = saved[+btn.getAttribute('data-kidx')];
+            if (!row || !row.birth) return;
+            const b = row.birth;
+            store.set('kg-last', { input: { year: b.year, month: b.month, day: b.day, hour: b.hour, minute: b.minute, lat: b.lat, lon: b.lon, tzMinutes: b.tzMinutes || 330 }, place: { name: b.placeLabel || b.placeName || '' } });
+            sendQ(q);
+          }));
+        }
         bDiv.querySelector('.gv-inline-dob').addEventListener('submit', ev => {
           ev.preventDefault();
           const f = ev.target, dv = f.d.value, tv = f.t.value || '12:00', cv = (f.c.value || 'Delhi').trim();

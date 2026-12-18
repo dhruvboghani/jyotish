@@ -3744,7 +3744,10 @@ form.nu-check { margin: 0; }
 .gv-chat-form input:focus { outline: none; border-color: var(--gold); background: #fff; }
 .gv-send { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: linear-gradient(135deg, #E0A425, #C27C08); color: #16173B; display: grid; place-items: center; cursor: pointer; }
 .gv-send svg { width: 17px; height: 17px; }
-.gv-inline-dob { display: grid; gap: 6px; margin-top: 8px; }
-.gv-dob-row { display: flex; gap: 6px; }
-.gv-dob-row input { flex: 1; min-width: 0; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 12.5px; background: #F7F8FC; }
-.gv-dob-row .btn-cta { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; white-space: nowrap; }
+.gv-inline-dob { display: grid; gap: 7px; margin-top: 8px; }
+.gv-dob-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.gv-dob-row:first-child { grid-template-columns: 1.2fr .8fr; }
+.gv-dob-row input { width: 100%; min-width: 0; border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 8px; font: inherit; font-size: 12.5px; background: #F7F8FC; }
+.gv-dob-row .btn-cta { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; white-space: nowrap; }
+.gv-saved-pick { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.gv-saved-pick .gv-chips { margin-top: 6px; }
