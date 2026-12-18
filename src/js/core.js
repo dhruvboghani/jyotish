@@ -787,23 +787,21 @@ async function boot() {
 
 function initChatbot() {
   if ((window.KG_CONFIG && window.KG_CONFIG.chatbot === false) || /\/(admin|share)\//.test(location.pathname)) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const wrap = document.createElement('div');
   wrap.className = 'gv-chat no-print';
   wrap.innerHTML = `
-    <button type="button" class="gv-chat-fab" id="gv-chat-fab" aria-expanded="false" aria-label="Ask Jyotish">
-      <span class="gv-fab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
-      <span>Ask Jyotish</span>
+    <button type="button" class="gv-chat-fab" id="gv-chat-fab" aria-expanded="false" aria-label="Ask Grahavani">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>
     </button>
-    <section class="gv-chat-box" id="gv-chat-box" hidden aria-label="Jyotish Assistant">
+    <section class="gv-chat-box" id="gv-chat-box" hidden aria-label="Grahavani Assistant">
+      <span class="gv-handle" aria-hidden="true"></span>
       <header class="gv-chat-hd">
         <div class="gv-chat-brand">
-          <span class="gv-chat-av"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
-          <div><b>Grahavani Assistant</b><small><i class="gv-dot"></i> Instant Chart &amp; Panchang</small></div>
+          <span class="gv-chat-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg></span>
+          <div><b>${esc(t('brand.name'))}</b><small id="gv-chat-sub">${LANG === 'hi' ? 'आपकी कुंडली के साथ' : 'Instant Chart & Panchang'}</small></div>
         </div>
-        <div class="gv-chat-hact">
-          <button type="button" class="gv-chat-dob-btn" id="gv-chat-dob-btn" title="Set Birth Details">DOB</button>
-          <button type="button" class="gv-chat-x" id="gv-chat-x" aria-label="Close">×</button>
-        </div>
+        <button type="button" class="gv-chat-x" id="gv-chat-x" aria-label="Close">×</button>
       </header>
       <div class="gv-chat-dob" id="gv-chat-dob" hidden>
         <input type="date" id="gv-dob-d" aria-label="Birth Date">
@@ -812,19 +810,31 @@ function initChatbot() {
       </div>
       <div class="gv-chat-msgs" id="gv-chat-msgs">
         <div class="gv-msg bot">
-          <p class="gv-hi-txt">Namaste! Ask any short or long question about <b>Marriage, Career, Dasha, Manglik, Sade Sati, Panchang</b> or <b>Dreams</b>.</p>
+          <p class="gv-hi-txt">Ask any short or long question about <b>Marriage, Career, Dasha, Manglik, Sade Sati, Panchang</b> or <b>Dreams</b>.</p>
           <div class="gv-chips">
-            <button type="button" data-q="Marriage & 7th house">💍 Marriage</button>
-            <button type="button" data-q="Career & Dasha">💼 Career &amp; Dasha</button>
-            <button type="button" data-q="Am I Manglik or in Sade Sati?">🪐 Manglik &amp; Sade Sati</button>
-            <button type="button" data-q="Today Panchang & Rahu Kaal">☀️ Today's Rahu Kaal</button>
-            <button type="button" data-q="Dream meaning snake">🌙 Dream: Snake</button>
+            <button type="button" data-q="Marriage & 7th house">Marriage</button>
+            <button type="button" data-q="Career & Dasha">Career &amp; Dasha</button>
+            <button type="button" data-q="Am I Manglik or in Sade Sati?">Manglik &amp; Sade Sati</button>
+            <button type="button" data-q="Today Panchang & Rahu Kaal">Today's Rahu Kaal</button>
+            <button type="button" data-q="Dream meaning snake">Dream: Snake</button>
           </div>
         </div>
       </div>
+      <div class="gv-voice-ov" id="gv-voice-ov" hidden>
+        <div class="gv-voice-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z" fill="currentColor"/></svg></div>
+        <small>Listening…</small>
+        <p id="gv-voice-txt">Speak your question…</p>
+        <div class="gv-voice-btns">
+          <button type="button" class="gv-vlang on" data-vl="en-IN">English</button>
+          <button type="button" class="gv-vlang" data-vl="hi-IN">हिन्दी</button>
+          <button type="button" class="gv-vstop" id="gv-vstop">Stop</button>
+        </div>
+      </div>
       <form class="gv-chat-form" id="gv-chat-form">
-        <input type="text" id="gv-chat-in" placeholder="Ask about your chart, dasha, panchang…" maxlength="600" autocomplete="off">
-        <button type="submit" class="gv-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="gv-plus" id="gv-chat-dob-btn" title="Set Birth Details" aria-label="Set Birth Details">+</button>
+        <input type="text" id="gv-chat-in" placeholder="${LANG === 'hi' ? 'कुछ भी पूछें…' : 'Ask anything…'}" maxlength="600" autocomplete="off">
+        ${SR ? '<button type="button" class="gv-mic" id="gv-mic" aria-label="Voice input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z" fill="currentColor"/></svg></button>' : ''}
+        <button type="submit" class="gv-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
     </section>`;
   document.body.appendChild(wrap);
@@ -843,6 +853,42 @@ function initChatbot() {
     toast('Birth details saved for chat');
   });
 
+  if (SR) {
+    let rec = null, vLang = LANG === 'hi' ? 'hi-IN' : 'en-IN';
+    const ov = $('#gv-voice-ov'), vTxt = $('#gv-voice-txt');
+    const stopVoice = () => { ov.hidden = true; if (rec) { try { rec.stop(); } catch (e) {} rec = null; } };
+    $('#gv-mic').addEventListener('click', () => {
+      ov.hidden = false; vTxt.textContent = 'Speak your question…';
+      rec = new SR(); rec.lang = vLang; rec.interimResults = true;
+      rec.onresult = ev => {
+        const txt = [...ev.results].map(x => x[0].transcript).join(' ');
+        vTxt.textContent = txt;
+        if (ev.results[ev.results.length - 1].isFinal) { stopVoice(); sendQ(txt); }
+      };
+      rec.onerror = stopVoice; rec.onend = () => { ov.hidden = true; };
+      rec.start();
+    });
+    $('#gv-vstop').addEventListener('click', stopVoice);
+    ov.querySelectorAll('[data-vl]').forEach(b => b.addEventListener('click', () => {
+      vLang = b.getAttribute('data-vl');
+      ov.querySelectorAll('[data-vl]').forEach(x => x.classList.toggle('on', x === b));
+    }));
+  }
+
+  function renderBento(b) {
+    if (!b) return '';
+    const r = 18, c = 2 * Math.PI * r, dash = (c * (b.score / 100)).toFixed(1);
+    return `<div class="gv-bento">
+      <div class="gv-b-score"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="rgba(99,102,241,.2)" stroke-width="5"/><circle cx="22" cy="22" r="${r}" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/></svg><div><small>Today's Score</small><b>${b.score} / 100</b></div></div>
+      <div class="gv-b-grid">
+        <div class="gv-bt peach"><small>Lagna</small><b>${esc(b.lagna)}</b></div>
+        <div class="gv-bt mint"><small>Moon Sign</small><b>${esc(b.moon)}</b></div>
+        <div class="gv-bt gold"><small>Dasha</small><b>${esc(b.dasha)}</b></div>
+        <div class="gv-bt rose"><small>Rahu Kaal</small><b>${esc(b.rahu)}</b></div>
+      </div>
+    </div>`;
+  }
+
   async function sendQ(text) {
     const q = String(text || '').trim();
     if (!q) return;
@@ -853,7 +899,11 @@ function initChatbot() {
 
     const bDiv = document.createElement('div');
     bDiv.className = 'gv-msg bot';
-    bDiv.innerHTML = '<div class="gv-typing"><span></span><span></span><span></span></div>';
+    bDiv.innerHTML = `<div class="gv-steps">
+      <div class="gv-step done"><i>✓</i><span>Checking birth details</span></div>
+      <div class="gv-step done"><i>✓</i><span>Computing planetary positions</span></div>
+      <div class="gv-step spin-s"><i></i><span>Reading Dasha &amp; timings…</span></div>
+    </div>`;
     msgs.appendChild(bDiv);
     msgs.scrollTop = msgs.scrollHeight;
 
@@ -890,8 +940,7 @@ function initChatbot() {
         });
       } else {
         const cards = (r.sections || []).map(s => `<div class="gv-sec"><b>${esc(s.title)}</b><p>${esc(s.text)}</p>${s.link ? `<a class="gv-link" href="${esc(s.link)}">Open full tool →</a>` : ''}</div>`).join('');
-        const meta = r.chartLabel ? `<span class="gv-chart-tag">✓ ${esc(r.chartLabel)}</span>` : '';
-        bDiv.innerHTML = `${meta}${cards}`;
+        bDiv.innerHTML = `${renderBento(r.bento)}${cards}`;
       }
     } catch (e) {
       bDiv.innerHTML = `<p class="err">${esc(e.message || 'Could not answer right now.')}</p>`;
