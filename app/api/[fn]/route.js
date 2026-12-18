@@ -33,7 +33,8 @@ const ROUTES = {
   social: () => require('../../../lib/routes/social.js'),
   face: () => require('../../../lib/routes/face.js'),
   palm: () => require('../../../lib/routes/palm.js'),
-  divination: () => require('../../../lib/routes/divination.js')
+  divination: () => require('../../../lib/routes/divination.js'),
+  chat: () => require('../../../lib/routes/chat.js')
 };
 
 const APP_ORIGINS = new Set(['https://localhost', 'http://localhost', 'capacitor://localhost']);

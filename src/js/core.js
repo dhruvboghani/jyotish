@@ -781,5 +781,110 @@ async function boot() {
     setTimeout(() => { if (!session && !(modal && modal.innerHTML)) authModal('signup'); }, 1200);
   }
   track('page_view', { title: document.title.split('|')[0].trim().slice(0, 90) });
+  initChatbot();
   if (APP && APP.attach) APP.attach({ t, L, LANG, LOCALE, HOME, store, toast, sb, api, openChart, closeModal, authHooks, getSession: () => session, modalOpen: () => !!(modal && modal.innerHTML) });
+}
+
+function initChatbot() {
+  if ((window.KG_CONFIG && window.KG_CONFIG.chatbot === false) || /\/(admin|share)\//.test(location.pathname)) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'gv-chat no-print';
+  wrap.innerHTML = `
+    <button type="button" class="gv-chat-fab" id="gv-chat-fab" aria-expanded="false" aria-label="Ask Jyotish">
+      <span class="gv-fab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+      <span>Ask Jyotish</span>
+    </button>
+    <section class="gv-chat-box" id="gv-chat-box" hidden aria-label="Jyotish Assistant">
+      <header class="gv-chat-hd">
+        <div class="gv-chat-brand">
+          <span class="gv-chat-av"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <div><b>Grahavani Assistant</b><small><i class="gv-dot"></i> Instant Chart &amp; Panchang</small></div>
+        </div>
+        <div class="gv-chat-hact">
+          <button type="button" class="gv-chat-dob-btn" id="gv-chat-dob-btn" title="Set Birth Details">DOB</button>
+          <button type="button" class="gv-chat-x" id="gv-chat-x" aria-label="Close">×</button>
+        </div>
+      </header>
+      <div class="gv-chat-dob" id="gv-chat-dob" hidden>
+        <input type="date" id="gv-dob-d" aria-label="Birth Date">
+        <input type="time" id="gv-dob-t" value="12:00" aria-label="Birth Time">
+        <button type="button" class="btn-cta" id="gv-dob-save">Save</button>
+      </div>
+      <div class="gv-chat-msgs" id="gv-chat-msgs">
+        <div class="gv-msg bot">
+          <p class="gv-hi-txt">Namaste! Ask any short or long question about <b>Marriage, Career, Dasha, Manglik, Sade Sati, Panchang</b> or <b>Dreams</b>.</p>
+          <div class="gv-chips">
+            <button type="button" data-q="Marriage & 7th house">💍 Marriage</button>
+            <button type="button" data-q="Career & Dasha">💼 Career &amp; Dasha</button>
+            <button type="button" data-q="Am I Manglik or in Sade Sati?">🪐 Manglik &amp; Sade Sati</button>
+            <button type="button" data-q="Today Panchang & Rahu Kaal">☀️ Today's Rahu Kaal</button>
+            <button type="button" data-q="Dream meaning snake">🌙 Dream: Snake</button>
+          </div>
+        </div>
+      </div>
+      <form class="gv-chat-form" id="gv-chat-form">
+        <input type="text" id="gv-chat-in" placeholder="Ask about your chart, dasha, panchang…" maxlength="600" autocomplete="off">
+        <button type="submit" class="gv-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+    </section>`;
+  document.body.appendChild(wrap);
+
+  const fab = $('#gv-chat-fab'), box = $('#gv-chat-box'), msgs = $('#gv-chat-msgs'), inp = $('#gv-chat-in'), dobBar = $('#gv-chat-dob');
+  const toggle = o => { box.hidden = !o; fab.setAttribute('aria-expanded', String(o)); if (o) setTimeout(() => inp.focus(), 80); };
+  fab.addEventListener('click', () => toggle(box.hidden));
+  $('#gv-chat-x').addEventListener('click', () => toggle(false));
+  $('#gv-chat-dob-btn').addEventListener('click', () => { dobBar.hidden = !dobBar.hidden; });
+  $('#gv-dob-save').addEventListener('click', () => {
+    const dv = $('#gv-dob-d').value, tv = $('#gv-dob-t').value || '12:00';
+    if (!dv) return;
+    const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
+    store.set('kg-last', { input: { year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 }, place: { name: 'New Delhi' } });
+    dobBar.hidden = true;
+    toast('Birth details saved for chat');
+  });
+
+  async function sendQ(text) {
+    const q = String(text || '').trim();
+    if (!q) return;
+    const uDiv = document.createElement('div');
+    uDiv.className = 'gv-msg user';
+    uDiv.textContent = q;
+    msgs.appendChild(uDiv);
+
+    const bDiv = document.createElement('div');
+    bDiv.className = 'gv-msg bot';
+    bDiv.innerHTML = '<div class="gv-typing"><span></span><span></span><span></span></div>';
+    msgs.appendChild(bDiv);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    try {
+      const last = store.get('kg-last');
+      const r = await api('/api/chat/', { method: 'POST', body: JSON.stringify({ q, lang: LANG, birth: last && last.input ? last.input : null }) });
+      if (r.needBirth) {
+        bDiv.innerHTML = `<div class="gv-sec"><b>Enter your birth details</b><p>Fill in your DOB, time &amp; city to answer <em>"${esc(q)}"</em>:</p>
+          <form class="gv-inline-dob">
+            <div class="gv-dob-row"><input type="date" name="d" required aria-label="Birth Date"><input type="time" name="t" value="12:00" required aria-label="Birth Time"></div>
+            <div class="gv-dob-row"><input type="text" name="c" placeholder="City (e.g. Delhi, Mumbai)" value="Delhi" aria-label="Birth City"><button type="submit" class="btn-cta">Get Answer →</button></div>
+          </form></div>`;
+        bDiv.querySelector('.gv-inline-dob').addEventListener('submit', ev => {
+          ev.preventDefault();
+          const f = ev.target, dv = f.d.value, tv = f.t.value || '12:00', cv = (f.c.value || 'Delhi').trim();
+          if (!dv) return;
+          const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
+          store.set('kg-last', { input: { year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 }, place: { name: cv } });
+          sendQ(`${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year} ${tv} ${cv} — ${q}`);
+        });
+      } else {
+        const cards = (r.sections || []).map(s => `<div class="gv-sec"><b>${esc(s.title)}</b><p>${esc(s.text)}</p>${s.link ? `<a class="gv-link" href="${esc(s.link)}">Open full tool →</a>` : ''}</div>`).join('');
+        const meta = r.chartLabel ? `<span class="gv-chart-tag">✓ ${esc(r.chartLabel)}</span>` : '';
+        bDiv.innerHTML = `${meta}${cards}`;
+      }
+    } catch (e) {
+      bDiv.innerHTML = `<p class="err">${esc(e.message || 'Could not answer right now.')}</p>`;
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  $('#gv-chat-form').addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; sendQ(v); });
+  msgs.addEventListener('click', e => { const ch = e.target.closest('[data-q]'); if (ch) sendQ(ch.getAttribute('data-q')); });
 }

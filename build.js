@@ -85,7 +85,7 @@ fs.copyFileSync(path.join(ROOT, 'node_modules', 'mp4-muxer', 'build', 'mp4-muxer
 fs.copyFileSync(path.join(ROOT, 'lib', 'engine.js'), path.join(OUT, 'assets', 'engine.js')); // same maths in the browser for the live sky wheel
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true }); // icons, manifest, sw.js, music/ for reels
 
-fs.writeFileSync(path.join(OUT, 'config.js'), `window.KG_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || '', supabaseAnonKey: PUBLIC_KEY, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '', gemShop: process.env.GEM_SHOP_URL || '', social: require('./lib/social-links.js').links() })};\n`);
+fs.writeFileSync(path.join(OUT, 'config.js'), `window.KG_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || '', supabaseAnonKey: PUBLIC_KEY, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '', gemShop: process.env.GEM_SHOP_URL || '', chatbot: !/^(0|false|no|off)$/i.test(process.env.ENABLE_CHATBOT || 'true'), social: require('./lib/social-links.js').links() })};\n`);
 
 const today = new Date().toISOString().slice(0, 10);
 const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS).map(l => `  <url>
