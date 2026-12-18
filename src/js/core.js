@@ -346,7 +346,7 @@ document.addEventListener('submit', e => {
 const API_EVENT = { kundali: 'kundali', match: 'matching', names: 'names', muhurta: 'muhurta', prashna: 'prashna', varshaphal: 'varshaphal', panchang: 'panchang', calendar: 'calendar', rashifal: 'rashifal', tithi: 'tithi', vrat: 'vrat', festival: 'festival', eclipses: 'eclipses', family: 'family', share: 'share', ics: 'calendar_export', 'push-test': 'push_test' };
 function trackApi(path, opts, ms, status, offline) {
   const name = (path.match(/^\/api\/([\w-]+)/) || [])[1];
-  if (!name || name === 'log' || name === 'signup') return;
+  if (!name || name === 'log' || name === 'signup' || name === 'chat') return;
   const method = (opts.method || 'GET').toUpperCase();
   const detail = { api: name, method, status, ms: Math.round(ms) }; if (offline) detail.offline = true;
   const input = actInput(path, opts); if (input) detail.input = input;
@@ -858,7 +858,7 @@ function initChatbot() {
     const dv = $('#gv-dob-d').value, tv = $('#gv-dob-t').value || '12:00';
     if (!dv) return;
     const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
-    store.set('kg-last', { input: { year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 }, place: { name: 'New Delhi' } });
+    saveBirth({ year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 });
     dobBar.hidden = true;
     toast('Birth details saved for chat');
   });
@@ -918,11 +918,14 @@ function initChatbot() {
     msgs.scrollTop = msgs.scrollHeight;
 
     try {
+      const t0 = performance.now();
       const last = store.get('kg-last');
       const sesBirth = readBirth() || (last && last.input ? last.input : null);
       const r = await api('/api/chat/', { method: 'POST', body: JSON.stringify({ q, lang: LANG, birth: sesBirth }) });
       const ui = r.ui || {};
-      if (r.resolvedBirth) { saveBirth(r.resolvedBirth); store.set('kg-last', { input: r.resolvedBirth, place: (last && last.place) || null }); }
+      if (r.resolvedBirth) saveBirth(r.resolvedBirth);
+      const ansTxt = (r.sections || []).map(s => `${s.title}: ${s.text}`).join(' | ').slice(0, 500);
+      track('chat', { q: q.slice(0, 300), lang: r.lang || LANG, pageLang: LANG, ms: Math.round(performance.now() - t0), birth: r.resolvedBirth || sesBirth || undefined, chart: r.chartLabel || undefined, needBirth: r.needBirth || undefined, needSign: r.needSign || undefined, answer: ansTxt || undefined });
       if (r.needBirth || r.needSign) {
         let saved = [];
         if (session) { try { saved = await loadMyKundalis(); } catch (e) { saved = []; } }
@@ -947,7 +950,7 @@ function initChatbot() {
             const row = saved[+btn.getAttribute('data-kidx')];
             if (!row || !row.birth) return;
             const b = row.birth;
-            store.set('kg-last', { input: { year: b.year, month: b.month, day: b.day, hour: b.hour, minute: b.minute, lat: b.lat, lon: b.lon, tzMinutes: b.tzMinutes || 330 }, place: { name: b.placeLabel || b.placeName || '' } });
+            saveBirth({ year: b.year, month: b.month, day: b.day, hour: b.hour, minute: b.minute, lat: b.lat, lon: b.lon, tzMinutes: b.tzMinutes || 330 });
             sendQ(q);
           }));
         }
@@ -956,7 +959,7 @@ function initChatbot() {
           const f = ev.target, dv = f.d.value, tv = f.t.value || '12:00', cv = (f.c.value || 'Delhi').trim();
           if (!dv) return;
           const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
-          store.set('kg-last', { input: { year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 }, place: { name: cv } });
+          saveBirth({ year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 });
           sendQ(`${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year} ${tv} ${cv} — ${q}`);
         });
       } else {
