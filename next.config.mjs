@@ -23,12 +23,6 @@ const nextConfig = {
         destination: 'https://grahavanii.com/:path',
         permanent: true
       },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.grahavanii.com' }],
-        destination: 'https://grahavanii.com/:path*',
-        permanent: true
-      },
       { source: '/methodology/', destination: '/en/methodology/', permanent: true },
       { source: '/about/', destination: '/en/about/', permanent: true },
       { source: '/editorial-policy/', destination: '/en/editorial-policy/', permanent: true },
