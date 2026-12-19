@@ -1,0 +1,6 @@
+{
+  "year": 2026,
+  "status": "TODO",
+  "note": "Fill exact trading holidays from the official NSE holiday circular. Never invent holidays.",
+  "holidays": []
+}
