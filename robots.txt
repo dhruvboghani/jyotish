@@ -8,6 +8,7 @@ User-agent: Bingbot
 User-agent: Applebot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
+User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
@@ -15,16 +16,6 @@ Allow: /
 Disallow: /api/
 Disallow: /share/
 Disallow: /admin/
-
-User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: PerplexityBot
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: CCBot
-User-agent: Bytespider
-User-agent: Amazonbot
-Disallow: /
 
 User-agent: *
 Allow: /
