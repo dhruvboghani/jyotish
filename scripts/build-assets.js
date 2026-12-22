@@ -85,34 +85,47 @@ ${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', newestGuide], 
 </sitemapindex>
 `);
 
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
 User-agent: Bingbot
 User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Baiduspider
+
+# AI search and user requests
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
+User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 
+# AI training
 User-agent: GPTBot
 User-agent: ClaudeBot
-User-agent: PerplexityBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 User-agent: Bytespider
 User-agent: Amazonbot
-Disallow: /
+User-agent: Meta-ExternalAgent
 
+# Social and ads
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: AdsBot-Google
+
+Allow: /
+Disallow: /api/
+Disallow: /share/
+Disallow: /admin/
+
+# All other bots
 User-agent: *
 Allow: /
 Disallow: /api/
