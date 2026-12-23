@@ -35,10 +35,10 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#sv-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#sv-time').value || '12:00').split(':').map(Number);
-    const loc = cs.city || DEFAULT_PLACE;
+    const loc = cs.get();
     const ayanMode = $('#sv-ayan').value;
     const shift = ayanMode === 'kp' ? -0.1 : ayanMode === 'raman' ? 1.44 : 0;
-    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) });
+    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz });
 
     const lagnaLon = (k.lagna.lon + shift + 360) % 360;
     const bhavRows = Array.from({ length: 12 }, (_, i) => {
@@ -48,7 +48,7 @@
     }).join('');
 
     const heads = ['Lagna', ...J.PLANETS.map(p => gn(p))];
-    const allLons = [lagnaLon, ...J.PLANETS.map(p => (k.P[p].lon + shift + 360) % 360)];
+    const allLons = [lagnaLon, ...J.PLANETS.map(p => (k.planets[p].lon + shift + 360) % 360)];
     const vRows = VARGAS.map(([code, n, desc]) => `<tr><td><b>${code}</b><br><small class="muted">${esc(desc)}</small></td>${allLons.map(l => `<td class="small">${esc(rn(vargaSign(l, n)))}</td>`).join('')}</tr>`).join('');
 
     $('#sv-res').innerHTML = `

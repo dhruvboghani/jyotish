@@ -118,12 +118,12 @@ function todayIn(tz) { const d = new Date(Date.now() + tz * 60000); return { y: 
 // ---------- Header: language, mobile menu ----------
 const langSel = $('#lang');
 if (langSel) langSel.addEventListener('change', () => { store.set('kg-lang', langSel.value); track('lang_change', { to: langSel.value }); ACT.flush(); location.href = langSel.selectedOptions[0].dataset.href + (location.search || '') + (location.hash || ''); });
-const navBtn = $('#navbtn'), topNav = $('.topnav');
-if (navBtn && topNav) {
-  const setOpen = o => { navBtn.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('nav-open', o); };
-  navBtn.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
-  topNav.addEventListener('click', e => { if (e.target.closest('.navdrop-menu a')) setOpen(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setOpen(false); });
+const navBtn = $('#navbtn'), drawer = $('#drawer');
+if (navBtn && drawer) {
+  const setOpen = o => { drawer.hidden = !o; navBtn.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('nav-open', o); };
+  navBtn.addEventListener('click', () => setOpen(drawer.hidden));
+  drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
 }
 document.addEventListener('click', e => {
   const btn = e.target.closest('.navdrop-btn');
@@ -346,7 +346,7 @@ document.addEventListener('submit', e => {
 const API_EVENT = { kundali: 'kundali', match: 'matching', names: 'names', muhurta: 'muhurta', prashna: 'prashna', varshaphal: 'varshaphal', panchang: 'panchang', calendar: 'calendar', rashifal: 'rashifal', tithi: 'tithi', vrat: 'vrat', festival: 'festival', eclipses: 'eclipses', family: 'family', share: 'share', ics: 'calendar_export', 'push-test': 'push_test' };
 function trackApi(path, opts, ms, status, offline) {
   const name = (path.match(/^\/api\/([\w-]+)/) || [])[1];
-  if (!name || name === 'log' || name === 'signup' || name === 'chat') return;
+  if (!name || name === 'log' || name === 'signup') return;
   const method = (opts.method || 'GET').toUpperCase();
   const detail = { api: name, method, status, ms: Math.round(ms) }; if (offline) detail.offline = true;
   const input = actInput(path, opts); if (input) detail.input = input;
@@ -781,216 +781,5 @@ async function boot() {
     setTimeout(() => { if (!session && !(modal && modal.innerHTML)) authModal('signup'); }, 1200);
   }
   track('page_view', { title: document.title.split('|')[0].trim().slice(0, 90) });
-  initChatbot();
   if (APP && APP.attach) APP.attach({ t, L, LANG, LOCALE, HOME, store, toast, sb, api, openChart, closeModal, authHooks, getSession: () => session, modalOpen: () => !!(modal && modal.innerHTML) });
-}
-
-function initChatbot() {
-  if ((window.KG_CONFIG && window.KG_CONFIG.chatbot === false) || /\/(admin|share)\//.test(location.pathname)) return;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const wrap = document.createElement('div');
-  wrap.className = 'gv-chat no-print';
-  wrap.innerHTML = `
-    <button type="button" class="gv-chat-fab" id="gv-chat-fab" aria-expanded="false" aria-label="Ask Grahavani">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>
-    </button>
-    <section class="gv-chat-box" id="gv-chat-box" hidden aria-label="Grahavani Assistant">
-      <span class="gv-handle" aria-hidden="true"></span>
-      <header class="gv-chat-hd">
-        <div class="gv-chat-brand">
-          <span class="gv-chat-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg></span>
-          <div><b>${esc(t('brand.name'))}</b><small id="gv-chat-sub">${LANG === 'hi' ? 'आपकी कुंडली के साथ' : 'Instant Chart & Panchang'}</small></div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <button type="button" class="gv-chat-x" id="gv-chat-clr" title="Clear chat" aria-label="Clear chat" style="background:#EEF0FA;color:var(--ink-2);font-size:14px">↺</button>
-          <button type="button" class="gv-chat-x" id="gv-chat-x" aria-label="Close">×</button>
-        </div>
-      </header>
-      <div class="gv-chat-dob" id="gv-chat-dob" hidden>
-        <input type="date" id="gv-dob-d" aria-label="Birth Date">
-        <input type="time" id="gv-dob-t" value="12:00" aria-label="Birth Time">
-        <button type="button" class="btn-cta" id="gv-dob-save">Save</button>
-      </div>
-      <div class="gv-chat-msgs" id="gv-chat-msgs">
-        <div class="gv-msg bot">
-          <p class="gv-hi-txt">Ask any short or long question about <b>Marriage, Career, Dasha, Manglik, Sade Sati, Panchang</b> or <b>Dreams</b>.</p>
-          <div class="gv-chips">
-            <button type="button" data-q="Marriage & 7th house">Marriage</button>
-            <button type="button" data-q="Career & Dasha">Career &amp; Dasha</button>
-            <button type="button" data-q="Am I Manglik or in Sade Sati?">Manglik &amp; Sade Sati</button>
-            <button type="button" data-q="Today Panchang & Rahu Kaal">Today's Rahu Kaal</button>
-            <button type="button" data-q="Dream meaning snake">Dream: Snake</button>
-          </div>
-        </div>
-      </div>
-      <div class="gv-voice-ov" id="gv-voice-ov" hidden>
-        <div class="gv-voice-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z" fill="currentColor"/></svg></div>
-        <small>Listening…</small>
-        <p id="gv-voice-txt">Speak your question…</p>
-        <div class="gv-voice-btns">
-          <button type="button" class="gv-vlang on" data-vl="en-IN">English</button>
-          <button type="button" class="gv-vlang" data-vl="hi-IN">हिन्दी</button>
-          <button type="button" class="gv-vstop" id="gv-vstop">Stop</button>
-        </div>
-      </div>
-      <form class="gv-chat-form" id="gv-chat-form">
-        <button type="button" class="gv-plus" id="gv-chat-dob-btn" title="Set Birth Details" aria-label="Set Birth Details">+</button>
-        <input type="text" id="gv-chat-in" placeholder="${LANG === 'hi' ? 'कुछ भी पूछें…' : 'Ask anything…'}" maxlength="600" autocomplete="off">
-        ${SR ? '<button type="button" class="gv-mic" id="gv-mic" aria-label="Voice input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z" fill="currentColor"/></svg></button>' : ''}
-        <button type="submit" class="gv-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </form>
-    </section>`;
-  document.body.appendChild(wrap);
-
-  const fab = $('#gv-chat-fab'), box = $('#gv-chat-box'), msgs = $('#gv-chat-msgs'), inp = $('#gv-chat-in'), dobBar = $('#gv-chat-dob');
-  const HIST_KEY = 'gv-chat-hist', BIRTH_KEY = 'gv-chat-birth';
-  const readHist = () => { try { return JSON.parse(sessionStorage.getItem(HIST_KEY) || '[]'); } catch (e) { return []; } };
-  const saveHist = arr => { try { sessionStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(-30))); } catch (e) {} };
-  const readBirth = () => { try { return JSON.parse(sessionStorage.getItem(BIRTH_KEY) || 'null'); } catch (e) { return null; } };
-  const saveBirth = b => { try { if (b) sessionStorage.setItem(BIRTH_KEY, JSON.stringify(b)); } catch (e) {} };
-  const welcomeHtml = msgs.innerHTML;
-  const toggle = o => { box.hidden = !o; fab.setAttribute('aria-expanded', String(o)); if (o) { msgs.scrollTop = msgs.scrollHeight; setTimeout(() => inp.focus(), 80); } };
-  fab.addEventListener('click', () => toggle(box.hidden));
-  $('#gv-chat-x').addEventListener('click', () => toggle(false));
-  $('#gv-chat-clr').addEventListener('click', () => { try { sessionStorage.removeItem(HIST_KEY); } catch (e) {} msgs.innerHTML = welcomeHtml; });
-  $('#gv-chat-dob-btn').addEventListener('click', () => { dobBar.hidden = !dobBar.hidden; });
-  $('#gv-dob-save').addEventListener('click', () => {
-    const dv = $('#gv-dob-d').value, tv = $('#gv-dob-t').value || '12:00';
-    if (!dv) return;
-    const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
-    saveBirth({ year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 });
-    dobBar.hidden = true;
-    toast('Birth details saved for chat');
-  });
-
-  if (SR) {
-    let rec = null, vLang = LANG === 'hi' ? 'hi-IN' : 'en-IN';
-    const ov = $('#gv-voice-ov'), vTxt = $('#gv-voice-txt');
-    const stopVoice = () => { ov.hidden = true; if (rec) { try { rec.stop(); } catch (e) {} rec = null; } };
-    $('#gv-mic').addEventListener('click', () => {
-      ov.hidden = false; vTxt.textContent = 'Speak your question…';
-      rec = new SR(); rec.lang = vLang; rec.interimResults = true;
-      rec.onresult = ev => {
-        const txt = [...ev.results].map(x => x[0].transcript).join(' ');
-        vTxt.textContent = txt;
-        if (ev.results[ev.results.length - 1].isFinal) { stopVoice(); sendQ(txt); }
-      };
-      rec.onerror = stopVoice; rec.onend = () => { ov.hidden = true; };
-      rec.start();
-    });
-    $('#gv-vstop').addEventListener('click', stopVoice);
-    ov.querySelectorAll('[data-vl]').forEach(b => b.addEventListener('click', () => {
-      vLang = b.getAttribute('data-vl');
-      ov.querySelectorAll('[data-vl]').forEach(x => x.classList.toggle('on', x === b));
-    }));
-  }
-
-  function renderBento(b, ui) {
-    if (!b) return '';
-    const u = ui || {}, r = 18, c = 2 * Math.PI * r, dash = (c * (b.score / 100)).toFixed(1);
-    return `<div class="gv-bento">
-      <div class="gv-b-score"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="rgba(99,102,241,.2)" stroke-width="5"/><circle cx="22" cy="22" r="${r}" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/></svg><div><small>${esc(u.todayScore || "Today's Score")}</small><b>${b.score} / 100</b></div></div>
-      <div class="gv-b-grid">
-        <div class="gv-bt peach"><small>${esc(u.lagna || 'Lagna')}</small><b>${esc(b.lagna)}</b></div>
-        <div class="gv-bt mint"><small>${esc(u.moonSign || 'Moon Sign')}</small><b>${esc(b.moon)}</b></div>
-        <div class="gv-bt gold"><small>${esc(u.dasha || 'Dasha')}</small><b>${esc(b.dasha)}</b></div>
-        <div class="gv-bt rose"><small>${esc(u.rahuKaal || 'Rahu Kaal')}</small><b>${esc(b.rahu)}</b></div>
-      </div>
-    </div>`;
-  }
-
-  async function sendQ(text) {
-    const q = String(text || '').trim();
-    if (!q) return;
-    const uDiv = document.createElement('div');
-    uDiv.className = 'gv-msg user';
-    uDiv.textContent = q;
-    msgs.appendChild(uDiv);
-
-    const bDiv = document.createElement('div');
-    bDiv.className = 'gv-msg bot';
-    bDiv.innerHTML = `<div class="gv-steps">
-      <div class="gv-step done"><i>✓</i><span>Checking birth details</span></div>
-      <div class="gv-step done"><i>✓</i><span>Computing planetary positions</span></div>
-      <div class="gv-step spin-s"><i></i><span>Reading Dasha &amp; timings…</span></div>
-    </div>`;
-    msgs.appendChild(bDiv);
-    msgs.scrollTop = msgs.scrollHeight;
-
-    try {
-      const t0 = performance.now();
-      const last = store.get('kg-last');
-      const sesBirth = readBirth() || (last && last.input ? last.input : null);
-      const r = await api('/api/chat/', { method: 'POST', body: JSON.stringify({ q, lang: LANG, birth: sesBirth }) });
-      const ui = r.ui || {};
-      if (r.resolvedBirth) saveBirth(r.resolvedBirth);
-      const ansTxt = (r.sections || []).map(s => `${s.title}: ${s.text}`).join(' | ').slice(0, 500);
-      track('chat', { q: q.slice(0, 300), lang: r.lang || LANG, pageLang: LANG, ms: Math.round(performance.now() - t0), birth: r.resolvedBirth || sesBirth || undefined, chart: r.chartLabel || undefined, needBirth: r.needBirth || undefined, needSign: r.needSign || undefined, answer: ansTxt || undefined });
-      if (r.needBirth || r.needSign) {
-        let saved = [];
-        if (session) { try { saved = await loadMyKundalis(); } catch (e) { saved = []; } }
-        const savedHtml = saved && saved.length
-          ? `<div class="gv-saved-pick"><b>${esc(ui.selectKundali || 'Select a Kundali for this question:')}</b><div class="gv-chips">${saved.slice(0, 8).map((row, idx) => `<button type="button" data-kidx="${idx}">${esc(row.birth.name || t('res.defaultName'))}${row.relation ? ' · ' + esc(t('rel.' + row.relation)) : ''}</button>`).join('')}</div></div>`
-          : '';
-        const signsHtml = r.needSign && r.signs
-          ? `<div class="gv-saved-pick"><b>${esc(ui.selectRashi || 'Select your Rashi (Moon Sign):')}</b><div class="gv-chips">${r.signs.map(s => `<button type="button" data-rsign="${esc(s.en)}">${esc(s.label)}</button>`).join('')}</div></div>`
-          : '';
-        bDiv.innerHTML = `<div class="gv-sec">${savedHtml}${signsHtml}<b>${esc(savedHtml || signsHtml ? (ui.orEnterBirth || 'Or enter birth details') : (ui.enterBirth || 'Enter your birth details'))}</b><p>${esc(ui.fillBirth || 'Fill in DOB, time & city to answer')} <em>"${esc(q)}"</em>:</p>
-          <form class="gv-inline-dob">
-            <div class="gv-dob-row"><input type="date" name="d" required aria-label="Birth Date"><input type="time" name="t" value="12:00" required aria-label="Birth Time"></div>
-            <div class="gv-dob-row"><input type="text" name="c" placeholder="${esc(ui.cityPlaceholder || 'City (e.g. Delhi, Mumbai)')}" value="Delhi" aria-label="Birth City"><button type="submit" class="btn-cta">${esc(ui.getAnswer || 'Get Answer →')}</button></div>
-          </form></div>`;
-        if (r.needSign && r.signs) {
-          bDiv.querySelectorAll('[data-rsign]').forEach(btn => btn.addEventListener('click', () => {
-            sendQ(`${btn.getAttribute('data-rsign')} — ${q}`);
-          }));
-        }
-        if (saved && saved.length) {
-          bDiv.querySelectorAll('[data-kidx]').forEach(btn => btn.addEventListener('click', () => {
-            const row = saved[+btn.getAttribute('data-kidx')];
-            if (!row || !row.birth) return;
-            const b = row.birth;
-            saveBirth({ year: b.year, month: b.month, day: b.day, hour: b.hour, minute: b.minute, lat: b.lat, lon: b.lon, tzMinutes: b.tzMinutes || 330 });
-            sendQ(q);
-          }));
-        }
-        bDiv.querySelector('.gv-inline-dob').addEventListener('submit', ev => {
-          ev.preventDefault();
-          const f = ev.target, dv = f.d.value, tv = f.t.value || '12:00', cv = (f.c.value || 'Delhi').trim();
-          if (!dv) return;
-          const [year, month, day] = dv.split('-').map(Number), [hour, minute] = tv.split(':').map(Number);
-          saveBirth({ year, month, day, hour, minute, lat: 28.6139, lon: 77.209, tzMinutes: 330 });
-          sendQ(`${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year} ${tv} ${cv} — ${q}`);
-        });
-      } else {
-        const openLbl = ui.openTool || 'Open full tool →';
-        const cards = (r.sections || []).map(s => `<div class="gv-sec"><b>${esc(s.title)}</b><p>${esc(s.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>${s.link ? `<a class="gv-link" href="${esc(s.link)}">${esc(openLbl)}</a>` : ''}</div>`).join('');
-        const chipList = (ui.chips && ui.chips.length) ? ui.chips : [['Mulank 8', 'Mulank 8'], ['Kal ka rashifal', 'Kal ka Rashifal'], ['Today Shubh Muhurat & Choghadiya', 'Muhurat'], ['Upcoming Ekadashi & Festivals', 'Festivals'], ['Marriage & 7th house', 'Marriage'], ['Dream meaning snake', 'Dreams']];
-        const topicChips = r.needTopic ? `<div class="gv-chips">${chipList.map(([cq, cl]) => `<button type="button" data-q="${esc(cq)}">${esc(cl)}</button>`).join('')}</div>` : '';
-        bDiv.innerHTML = `${renderBento(r.bento, ui)}${cards}${topicChips}`;
-        const hist = readHist();
-        hist.push({ q, bento: r.bento || null, sections: r.sections || [], ui: r.ui || null });
-        saveHist(hist);
-      }
-    } catch (e) {
-      bDiv.innerHTML = `<p class="err">${esc(e.message || 'Could not answer right now.')}</p>`;
-    }
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  readHist().forEach(item => {
-    const uDiv = document.createElement('div');
-    uDiv.className = 'gv-msg user';
-    uDiv.textContent = item.q;
-    msgs.appendChild(uDiv);
-    const bDiv = document.createElement('div');
-    bDiv.className = 'gv-msg bot';
-    const openLbl = (item.ui && item.ui.openTool) || 'Open full tool →';
-    const cards = (item.sections || []).map(s => `<div class="gv-sec"><b>${esc(s.title)}</b><p>${esc(s.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>${s.link ? `<a class="gv-link" href="${esc(s.link)}">${esc(openLbl)}</a>` : ''}</div>`).join('');
-    bDiv.innerHTML = `${renderBento(item.bento, item.ui)}${cards}`;
-    msgs.appendChild(bDiv);
-  });
-
-  $('#gv-chat-form').addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; sendQ(v); });
-  msgs.addEventListener('click', e => { const ch = e.target.closest('[data-q]'); if (ch) sendQ(ch.getAttribute('data-q')); });
 }

@@ -1,7 +1,7 @@
 const fmtTs = v => v ? new Date(v).toLocaleString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 // Activity log (super admin only): summary, breakdowns and the event list, read through security-definer RPCs
 const actState = { range: 7, event: '', hideSelf: true };
-const ACT_TAG = { login: 'good', signup: 'good', chat: 'good', logout: '', login_failed: 'bad', signup_failed: 'bad', js_error: 'bad', api_error: 'bad', page_view: '' };
+const ACT_TAG = { login: 'good', signup: 'good', logout: '', login_failed: 'bad', signup_failed: 'bad', js_error: 'bad', api_error: 'bad', page_view: '' };
 const actWho = r => r.email ? esc(r.email) : `<span class="muted">${esc(t('admin.visitor'))} ${esc(String(r.visitor || '').slice(0, 6))}</span>`;
 const actTime = v => new Date(v).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const actBirth = o => o && o.year && o.day ? `${o.name ? o.name + ' · ' : ''}${pad(o.day)}/${pad(o.month)}/${o.year}${o.hour != null ? ' ' + pad(o.hour) + ':' + pad(o.minute || 0) : ''}${o.placeLabel ? ' · ' + o.placeLabel : o.lat != null ? ' · ' + (+o.lat).toFixed(2) + ',' + (+o.lon).toFixed(2) : ''}` : null;
@@ -10,8 +10,7 @@ const actInputHtml = o => {
   const b = actBirth(o); if (b) return `<span class="act-in">${esc(b)}</span>`;
   return `<span class="act-in">${Object.entries(o).filter(([k, v]) => v !== '' && v != null).slice(0, 12).map(([k, v]) => { const bb = typeof v === 'object' ? actBirth(v) : null; return `<span class="kv"><i>${esc(k)}</i> ${esc(bb || (typeof v === 'object' ? JSON.stringify(v) : String(v))).slice(0, 160)}</span>`; }).join(' ')}</span>`;
 };
-const actDetail = d => !d ? '' : d.q ? `<span class="act-in"><span class="kv"><i>Q</i> ${esc(d.q)}</span>${d.lang ? `<span class="kv"><i>lang</i> ${esc(d.lang)}</span>` : ''}${d.ms != null ? `<span class="kv"><i>ms</i> ${esc(d.ms)}</span>` : ''}${d.birth ? `<span class="kv"><i>birth</i> ${esc(actBirth(d.birth) || '')}</span>` : ''}${d.chart ? `<span class="kv"><i>chart</i> ${esc(d.chart)}</span>` : ''}${d.answer ? `<span class="kv"><i>A</i> ${esc(d.answer)}</span>` : ''}</span>`
-  : d.fields ? `<span class="muted">${esc(d.form || '')}</span>${actInputHtml(d.fields)}` : d.api ? `${esc(d.method || '')} /${esc(d.api)} · <b>${esc(d.status)}</b> · ${d.ms >= 1000 ? (d.ms / 1000).toFixed(1) + ' s' : esc(d.ms) + ' ms'}${d.offline ? ' · offline' : ''}${d.input ? actInputHtml(d.input) : ''}`
+const actDetail = d => !d ? '' : d.fields ? `<span class="muted">${esc(d.form || '')}</span>${actInputHtml(d.fields)}` : d.api ? `${esc(d.method || '')} /${esc(d.api)} · <b>${esc(d.status)}</b> · ${d.ms >= 1000 ? (d.ms / 1000).toFixed(1) + ' s' : esc(d.ms) + ' ms'}${d.offline ? ' · offline' : ''}${d.input ? actInputHtml(d.input) : ''}`
   : d.title && Object.keys(d).length === 1 ? esc(String(d.title).slice(0, 70)) : actDetailKv(d);
 const actDetailKv = d => d ? Object.entries(d).filter(([k, v]) => v !== null && v !== '' && v !== undefined).map(([k, v]) => `<span class="kv"><i>${esc(k)}</i> ${esc(typeof v === 'object' ? JSON.stringify(v) : String(v)).slice(0, 120)}</span>`).join(' ') : '';
 // ---------- Blog editor (admins) ----------
@@ -1373,9 +1372,7 @@ async function blogPanel(body) {
 }
 
 async function activityPanel(body, qIn) {
-  const since = actState.range === 0
-    ? (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()).toISOString(); })()
-    : new Date(Date.now() - actState.range * 864e5).toISOString();
+  const since = new Date(Date.now() - actState.range * 864e5).toISOString();
   const q = (qIn.value || '').trim();
   body.innerHTML = '<div style="padding:24px;text-align:center"><span class="spin"></span></div>';
   const [st, ls] = await Promise.all([
@@ -1392,7 +1389,7 @@ async function activityPanel(body, qIn) {
   const rowHtml = r => `<tr><td class="num act-when">${actTime(r.created_at)}</td><td>${actWho(r)}</td><td><span class="tag ${r.event in ACT_TAG ? ACT_TAG[r.event] : 'gold'}">${esc(r.event)}</span></td><td class="act-page">${esc(r.page || '')}</td><td class="act-detail"><div class="act-d">${actDetail(r.detail)}</div></td><td class="act-where">${esc([r.city, r.region, r.country].filter(Boolean).join(', ') || '—')}<small>${esc(r.device || '')}</small></td></tr>`;
   body.innerHTML = `<div class="act-note">${ic('i-shield')}<ul>${L.admin.aNote.map(x => `<li>${esc(x)}</li>`).join('')}<li><a href="${HOME}privacy/" target="_blank" rel="noopener">${esc(t('admin.aPolicy'))}</a></li></ul></div>
     <div class="act-controls">
-      <select id="act-range" aria-label="${esc(t('admin.aRange'))}"><option value="0"${actState.range === 0 ? ' selected' : ''}>${esc(t('admin.aToday'))}</option>${[1, 7, 30, 90, 180].map(d => `<option value="${d}"${d === actState.range ? ' selected' : ''}>${esc(t('admin.aLast', { n: d }))}</option>`).join('')}</select>
+      <select id="act-range" aria-label="${esc(t('admin.aRange'))}">${[1, 7, 30, 90, 180].map(d => `<option value="${d}"${d === actState.range ? ' selected' : ''}>${esc(t('admin.aLast', { n: d }))}</option>`).join('')}</select>
       <select id="act-event" aria-label="${esc(t('admin.aEvent'))}"><option value="">${esc(t('admin.aAll'))}</option>${evOpts}</select>
       <label class="act-self"><input type="checkbox" id="act-self"${actState.hideSelf ? ' checked' : ''}> ${esc(t('admin.aHideSelf'))}</label>
       <button type="button" class="btn-line" id="act-refresh">${esc(t('admin.aRefresh'))}</button></div>

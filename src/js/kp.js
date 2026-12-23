@@ -27,11 +27,11 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#kp-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#kp-time').value || '12:00').split(':').map(Number);
-    const loc = cs.city || DEFAULT_PLACE;
+    const loc = cs.get();
     const horary = parseInt($('#kp-horary').value, 10);
     const useHorary = Number.isFinite(horary) && horary >= 1 && horary <= 249;
 
-    const birth = { year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) };
+    const birth = { year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz };
     const k = J.compute(birth);
     const kpShift = -0.1; // KP New Ayanamsa offset vs Lahiri (~6 arcmin)
     const ascLon = useHorary ? ((horary - 1) * (360 / 249)) : ((k.lagna.lon + kpShift + 360) % 360);
@@ -44,7 +44,7 @@
     });
 
     const pRows = J.PLANETS.map(p => {
-      const pLon = (k.P[p].lon + kpShift + 360) % 360;
+      const pLon = (k.planets[p].lon + kpShift + 360) % 360;
       const sg = Math.floor(pLon / 30);
       const house = Math.floor(((pLon - ascLon + 360) % 360) / 30) + 1;
       const { starLord, subLord } = subLordOf(pLon);

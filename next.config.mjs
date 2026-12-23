@@ -7,8 +7,8 @@ const nextConfig = {
   typescript: { ignoreBuildErrors: true },
   serverExternalPackages: ['@resvg/resvg-js', 'harfbuzzjs'],
   outputFileTracingIncludes: {
-    '/[[...slug]]/page': ['./locales/**', './content/**', './data/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id'],
-    '/api/[fn]/route': ['./locales/**', './content/**', './data/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
+    '/[[...slug]]/page': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id'],
+    '/api/[fn]/route': ['./locales/**', './src/layout.html', './src/sprite.svg', './src/pages/**', './.build-id', './lib/fonts/**']
   },
   async redirects() {
     return [
@@ -21,6 +21,12 @@ const nextConfig = {
         source: '/:path((?!api/).*)',
         has: [{ type: 'host', value: 'grahavani-mu.vercel.app' }],
         destination: 'https://grahavanii.com/:path',
+        permanent: true
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.grahavanii.com' }],
+        destination: 'https://grahavanii.com/:path*',
         permanent: true
       },
       { source: '/methodology/', destination: '/en/methodology/', permanent: true },

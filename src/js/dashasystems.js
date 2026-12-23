@@ -48,7 +48,7 @@
       for (let i = 0; i < 12; i++) {
         const s = direct ? (lagnaSign + i) % 12 : (lagnaSign - i + 12) % 12;
         const lord = window.Jyotish.SIGN_LORD[s];
-        const lHouse = lastK.P[lord].house;
+        const lHouse = lastK.planets[lord].house;
         const yrs = Math.max(1, Math.min(12, direct ? (lHouse === 1 ? 12 : lHouse - 1) : (lHouse === 1 ? 12 : 13 - lHouse)));
         const end = cur + yrs * YR;
         const active = now >= cur && now < end;
@@ -64,8 +64,8 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#ds-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#ds-time').value || '12:00').split(':').map(Number);
-    const loc = cs.city || DEFAULT_PLACE;
-    birthDate = { year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) };
+    const loc = cs.get();
+    birthDate = { year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz };
     lastK = J.compute(birthDate);
     render();
   }
