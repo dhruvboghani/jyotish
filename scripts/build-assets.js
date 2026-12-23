@@ -57,7 +57,7 @@ fs.copyFileSync(path.join(ROOT, 'node_modules', 'mp4-muxer', 'build', 'mp4-muxer
 fs.copyFileSync(path.join(ROOT, 'lib', 'engine.js'), path.join(OUT, 'assets', 'engine.js'));
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 
-fs.writeFileSync(path.join(OUT, 'config.js'), `window.KG_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || '', supabaseAnonKey: PUBLIC_KEY, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '', gemShop: process.env.GEM_SHOP_URL || '', social: require('../lib/social-links.js').links() })};\n`);
+fs.writeFileSync(path.join(OUT, 'config.js'), `window.KG_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || '', supabaseAnonKey: PUBLIC_KEY, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '', gemShop: process.env.GEM_SHOP_URL || '', chatbot: !/^(0|false|no|off)$/i.test(process.env.ENABLE_CHATBOT || 'true'), social: require('../lib/social-links.js').links() })};\n`);
 
 const PAGESETS = { hi: pagesFor(ALL.hi), en: pagesFor(ALL.en) };
 const sitemap = [
@@ -70,7 +70,7 @@ const lastmod = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD
 const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 
 const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS).map(l => `  <url>
-    <loc>${enOnly ? `${SITE_URL}/${slug}` : url(l, slug)}</loc>
+    <loc>${enOnly ? `${SITE_URL}/en/${slug}` : url(l, slug)}</loc>
     <lastmod>${(lastmod[l + ':' + slug] || lastmod['guide:' + slug] || [0, todayIso])[1]}</lastmod>
 ${enOnly ? '' : LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('hi', slug)}"/>\n`}  </url>`).join('\n');
 const urlset = body => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
@@ -85,34 +85,47 @@ ${[['sitemap-pages.xml', newest(sitemap)], ['sitemap-guides.xml', newestGuide], 
 </sitemapindex>
 `);
 
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
-
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
 User-agent: Bingbot
 User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Baiduspider
+
+# AI search and user requests
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
+User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
-Allow: /
-Disallow: /api/
-Disallow: /share/
-Disallow: /admin/
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 
+# AI training
 User-agent: GPTBot
 User-agent: ClaudeBot
-User-agent: PerplexityBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 User-agent: Bytespider
 User-agent: Amazonbot
-Disallow: /
+User-agent: Meta-ExternalAgent
 
+# Social and ads
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: AdsBot-Google
+
+Allow: /
+Disallow: /api/
+Disallow: /share/
+Disallow: /admin/
+
+# All other bots
 User-agent: *
 Allow: /
 Disallow: /api/
