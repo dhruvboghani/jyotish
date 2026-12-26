@@ -1384,7 +1384,7 @@ async function activityPanel(body, qIn) {
   const stat = (n, l) => `<div><b>${n || 0}</b><span>${esc(l)}</span></div>`;
   const top = (h, arr, fmt) => `<div class="card act-top"><h4>${esc(h)}</h4>${(arr || []).length ? `<ol>${arr.slice(0, 10).map(x => `<li><span>${fmt ? fmt(x.k) : esc(x.k || '—')}</span><b>${x.n}</b></li>`).join('')}</ol>` : `<p class="muted small">${esc(t('admin.none'))}</p>`}</div>`;
   const maxDay = Math.max(1, ...(S.byDay || []).map(d => d.n));
-  const days = (S.byDay || []).map(d => `<div class="act-bar" title="${esc(d.k)} · ${d.n} ${esc(t('admin.aViews'))} · ${d.v} ${esc(t('admin.aVisitors'))}"><i style="height:${Math.max(4, Math.round(d.n / maxDay * 100))}%"></i><span>${esc(d.k.slice(8))}</span></div>`).join('');
+  const days = (S.byDay || []).map(d => `<button type="button" class="act-bar" data-day="${esc(d.k)}" data-n="${d.n || 0}" data-v="${d.v || 0}" title="${esc(d.k)} · ${d.n} ${esc(t('admin.aViews'))} · ${d.v} ${esc(t('admin.aVisitors'))}"><em class="act-bar-n">${d.n || 0}</em><i style="height:${Math.max(4, Math.round(d.n / maxDay * 100))}%"></i><span>${esc(d.k.slice(8))}</span></button>`).join('');
   const evOpts = (S.byEvent || []).map(x => `<option value="${esc(x.k)}"${x.k === actState.event ? ' selected' : ''}>${esc(x.k)} (${x.n})</option>`).join('');
   const rowHtml = r => `<tr><td class="num act-when">${actTime(r.created_at)}</td><td>${actWho(r)}</td><td><span class="tag ${r.event in ACT_TAG ? ACT_TAG[r.event] : 'gold'}">${esc(r.event)}</span></td><td class="act-page">${esc(r.page || '')}</td><td class="act-detail"><div class="act-d">${actDetail(r.detail)}</div></td><td class="act-where">${esc([r.city, r.region, r.country].filter(Boolean).join(', ') || '—')}<small>${esc(r.device || '')}</small></td></tr>`;
   body.innerHTML = `<div class="act-note">${ic('i-shield')}<ul>${L.admin.aNote.map(x => `<li>${esc(x)}</li>`).join('')}<li><a href="${HOME}privacy/" target="_blank" rel="noopener">${esc(t('admin.aPolicy'))}</a></li></ul></div>
@@ -1394,7 +1394,7 @@ async function activityPanel(body, qIn) {
       <label class="act-self"><input type="checkbox" id="act-self"${actState.hideSelf ? ' checked' : ''}> ${esc(t('admin.aHideSelf'))}</label>
       <button type="button" class="btn-line" id="act-refresh">${esc(t('admin.aRefresh'))}</button></div>
     <div class="admin-stats">${stat(S.visitors, t('admin.aVisitors'))}${stat(S.views, t('admin.aViews'))}${stat(S.users, t('admin.aUsers'))}${stat(S.logins, t('admin.aLogins'))}${stat(S.signups, t('admin.aSignups'))}${stat(S.app, t('admin.aApp'))}${stat(S.errors, t('admin.aErrors'))}</div>
-    ${days ? `<div class="card act-days">${days}</div>` : ''}
+    ${days ? `<div class="card act-days-wrap"><div class="act-days">${days}</div><div class="act-day-detail muted small" id="act-day-detail">Click a bar to see day details</div></div>` : ''}
     <div class="act-grid">${top(t('admin.aTopEvents'), S.byEvent)}${top(t('admin.aTopPages'), S.byPage)}${top(t('admin.aTopCities'), S.byCity)}${top(t('admin.aLangs'), S.byLang)}</div>
     <div class="tbl-card card"><table class="act-table"><thead><tr><th>${esc(t('admin.when'))}</th><th>${esc(t('admin.aWho'))}</th><th>${esc(t('admin.aEvent'))}</th><th>${esc(t('admin.aPage'))}</th><th>${esc(t('admin.aDetail'))}</th><th>${esc(t('admin.place'))} · ${esc(t('admin.aDevice'))}</th></tr></thead><tbody id="act-rows">${rows.map(rowHtml).join('') || `<tr><td colspan="6">${esc(t('admin.none'))}</td></tr>`}</tbody></table></div>
     ${rows.length >= 200 ? `<p style="text-align:center"><button type="button" class="btn-line" id="act-more">${esc(t('admin.aMore'))}</button></p>` : ''}`;
@@ -1403,6 +1403,19 @@ async function activityPanel(body, qIn) {
   $('#act-event').onchange = e => { actState.event = e.target.value; re(); };
   $('#act-self').onchange = e => { actState.hideSelf = e.target.checked; re(); };
   $('#act-refresh').onclick = re;
+  const dayDetail = $('#act-day-detail');
+  if (dayDetail) {
+    const bars = body.querySelectorAll('.act-bar');
+    bars.forEach(bar => {
+      bar.onclick = () => {
+        bars.forEach(b => b.classList.remove('active'));
+        bar.classList.add('active');
+        const { day, n, v } = bar.dataset;
+        const fmtD = new Date(day + 'T00:00:00Z').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+        dayDetail.innerHTML = `<b>${esc(fmtD)}</b><span>${esc(t('admin.aViews'))}: <b>${esc(n)}</b></span><span>${esc(t('admin.aVisitors'))}: <b>${esc(v)}</b></span>`;
+      };
+    });
+  }
   const more = $('#act-more');
   if (more) more.onclick = async () => {
     more.setAttribute('aria-busy', 'true');
