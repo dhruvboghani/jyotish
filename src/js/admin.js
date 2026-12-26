@@ -1,9 +1,10 @@
 const fmtTs = v => v ? new Date(v).toLocaleString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 // Activity log (super admin only): summary, breakdowns and the event list, read through security-definer RPCs
-const actState = { range: 7, event: '', hideSelf: true };
+const actState = { range: 7, date: '', event: '', hideSelf: true };
 const ACT_TAG = { login: 'good', signup: 'good', logout: '', login_failed: 'bad', signup_failed: 'bad', js_error: 'bad', api_error: 'bad', page_view: '' };
 const actWho = r => r.email ? esc(r.email) : `<span class="muted">${esc(t('admin.visitor'))} ${esc(String(r.visitor || '').slice(0, 6))}</span>`;
-const actTime = v => new Date(v).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const actTime = v => new Date(v).toLocaleString(LOCALE, { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const actIstDay = v => new Date(v).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 const actBirth = o => o && o.year && o.day ? `${o.name ? o.name + ' · ' : ''}${pad(o.day)}/${pad(o.month)}/${o.year}${o.hour != null ? ' ' + pad(o.hour) + ':' + pad(o.minute || 0) : ''}${o.placeLabel ? ' · ' + o.placeLabel : o.lat != null ? ' · ' + (+o.lat).toFixed(2) + ',' + (+o.lon).toFixed(2) : ''}` : null;
 const actInputHtml = o => {
   if (!o || typeof o !== 'object') return '';
@@ -1372,7 +1373,9 @@ async function blogPanel(body) {
 }
 
 async function activityPanel(body, qIn) {
-  const since = new Date(Date.now() - actState.range * 864e5).toISOString();
+  const since = actState.date
+    ? new Date(actState.date + 'T00:00:00+05:30').toISOString()
+    : new Date(Date.now() - actState.range * 864e5).toISOString();
   const q = (qIn.value || '').trim();
   body.innerHTML = '<div style="padding:24px;text-align:center"><span class="spin"></span></div>';
   const [st, ls] = await Promise.all([
@@ -1381,6 +1384,10 @@ async function activityPanel(body, qIn) {
   ]);
   if (st.error || ls.error) { body.innerHTML = `<p class="err">${esc((st.error || ls.error).message)}</p>`; return; }
   const S = st.data || {}; let rows = ls.data || [];
+  if (actState.date) {
+    rows = rows.filter(r => actIstDay(r.created_at) === actState.date);
+    S.byDay = (S.byDay || []).filter(d => d.k === actState.date);
+  }
   const stat = (n, l) => `<div><b>${n || 0}</b><span>${esc(l)}</span></div>`;
   const top = (h, arr, fmt) => `<div class="card act-top"><h4>${esc(h)}</h4>${(arr || []).length ? `<ol>${arr.slice(0, 10).map(x => `<li><span>${fmt ? fmt(x.k) : esc(x.k || '—')}</span><b>${x.n}</b></li>`).join('')}</ol>` : `<p class="muted small">${esc(t('admin.none'))}</p>`}</div>`;
   const maxDay = Math.max(1, ...(S.byDay || []).map(d => d.n));
@@ -1389,7 +1396,9 @@ async function activityPanel(body, qIn) {
   const rowHtml = r => `<tr><td class="num act-when">${actTime(r.created_at)}</td><td>${actWho(r)}</td><td><span class="tag ${r.event in ACT_TAG ? ACT_TAG[r.event] : 'gold'}">${esc(r.event)}</span></td><td class="act-page">${esc(r.page || '')}</td><td class="act-detail"><div class="act-d">${actDetail(r.detail)}</div></td><td class="act-where">${esc([r.city, r.region, r.country].filter(Boolean).join(', ') || '—')}<small>${esc(r.device || '')}</small></td></tr>`;
   body.innerHTML = `<div class="act-note">${ic('i-shield')}<ul>${L.admin.aNote.map(x => `<li>${esc(x)}</li>`).join('')}<li><a href="${HOME}privacy/" target="_blank" rel="noopener">${esc(t('admin.aPolicy'))}</a></li></ul></div>
     <div class="act-controls">
-      <select id="act-range" aria-label="${esc(t('admin.aRange'))}">${[1, 7, 30, 90, 180].map(d => `<option value="${d}"${d === actState.range ? ' selected' : ''}>${esc(t('admin.aLast', { n: d }))}</option>`).join('')}</select>
+      <select id="act-range" aria-label="${esc(t('admin.aRange'))}">${[1, 7, 30, 90, 180].map(d => `<option value="${d}"${!actState.date && d === actState.range ? ' selected' : ''}>${esc(t('admin.aLast', { n: d }))}</option>`).join('')}</select>
+      <input type="date" id="act-date" aria-label="Filter date (IST)" title="Filter date (IST)" value="${esc(actState.date)}" max="${actIstDay(Date.now())}">
+      <span class="muted small" style="align-self:center">IST</span>
       <select id="act-event" aria-label="${esc(t('admin.aEvent'))}"><option value="">${esc(t('admin.aAll'))}</option>${evOpts}</select>
       <label class="act-self"><input type="checkbox" id="act-self"${actState.hideSelf ? ' checked' : ''}> ${esc(t('admin.aHideSelf'))}</label>
       <button type="button" class="btn-line" id="act-refresh">${esc(t('admin.aRefresh'))}</button></div>
@@ -1399,7 +1408,8 @@ async function activityPanel(body, qIn) {
     <div class="tbl-card card"><table class="act-table"><thead><tr><th>${esc(t('admin.when'))}</th><th>${esc(t('admin.aWho'))}</th><th>${esc(t('admin.aEvent'))}</th><th>${esc(t('admin.aPage'))}</th><th>${esc(t('admin.aDetail'))}</th><th>${esc(t('admin.place'))} · ${esc(t('admin.aDevice'))}</th></tr></thead><tbody id="act-rows">${rows.map(rowHtml).join('') || `<tr><td colspan="6">${esc(t('admin.none'))}</td></tr>`}</tbody></table></div>
     ${rows.length >= 200 ? `<p style="text-align:center"><button type="button" class="btn-line" id="act-more">${esc(t('admin.aMore'))}</button></p>` : ''}`;
   const re = () => activityPanel(body, qIn);
-  $('#act-range').onchange = e => { actState.range = +e.target.value; re(); };
+  $('#act-range').onchange = e => { actState.date = ''; actState.range = +e.target.value; re(); };
+  $('#act-date').onchange = e => { actState.date = e.target.value || ''; re(); };
   $('#act-event').onchange = e => { actState.event = e.target.value; re(); };
   $('#act-self').onchange = e => { actState.hideSelf = e.target.checked; re(); };
   $('#act-refresh').onclick = re;
