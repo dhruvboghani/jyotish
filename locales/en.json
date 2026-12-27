@@ -1244,6 +1244,26 @@
     {
       "q": "Why do I need to log in, and is my data private?",
       "a": "Your first Kundali is free with no account. To make more Kundalis, create a free account. It takes a few seconds and needs no email verification. Each chart is saved to your account so you can open it later, with row-level security so only you can read it."
+    },
+    {
+      "q": "How do I check Kundali matching (Guna Milan) for marriage?",
+      "a": "Open the Kundali Matching tool and enter the birth date, time and place for both partners. Grahavani calculates the 36-point Ashtakoota score (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi) and checks Mangal Dosha for both charts."
+    },
+    {
+      "q": "Where can I find 2027 Panchang, Ekadashi, festivals and Vivah Muhurat?",
+      "a": "Grahavani computes all 2027 dates directly from orbital calculations for your city. You can browse the 2027 Hindu Calendar, Ekadashi 2027 list, festival dates with puja muhurat, Vivah Muhurat 2027, Griha Pravesh dates and yearly 2027 Rashifal for all 12 signs."
+    },
+    {
+      "q": "Does Grahavani support KP Jyotish (Krishnamurti Paddhati)?",
+      "a": "Yes. The KP System calculator uses the KP ayanamsa (Lahiri minus 0°5′45″) and Placidus house cusps to show sign lords, star lords, sub-lords, A/B/C/D house significators, ruling planets and 1–249 KP horary charts."
+    },
+    {
+      "q": "How can I check Shani Sade Sati and Dhaiya?",
+      "a": "Enter your birth details in the Sade Sati calculator or pick your Moon sign on the Sade Sati guide page. It shows the three phases (rising, peak and setting), exact Saturn transit dates and traditional Shani remedies."
+    },
+    {
+      "q": "Which languages does Grahavani support?",
+      "a": "Grahavani is available in six languages: Hindi, English, Gujarati, Tamil, Telugu and Kannada. Every chart, panchang, rashifal, matching report and muhurat guide can be viewed in your preferred language."
     }
   ],
   "footer": {
