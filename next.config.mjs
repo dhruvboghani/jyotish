@@ -25,6 +25,12 @@ const nextConfig = {
       },
       {
         source: '/:path*',
+        has: [{ type: 'host', value: 'grahavani.dhruvboghani.com' }],
+        destination: 'https://grahavanii.com/:path*',
+        permanent: true
+      },
+      {
+        source: '/:path*',
         has: [{ type: 'host', value: 'www.grahavanii.com' }],
         destination: 'https://grahavanii.com/:path*',
         permanent: true

@@ -1761,7 +1761,7 @@
     "dasha": {
       "name": "Dasha Planner",
       "title": "Vimshottari Dasha Planner – Lifetime Mahadasha Timeline | Grahavani",
-      "description": "Interactive 120-year Vimshottari Mahadasha and Antardasha timeline. See your active running period, turning points and forecasts."
+      "description": "Interactive Vimshottari Mahadasha and Antardasha timeline — 100 years shown of the 120-year cycle. See your active running period, turning points and forecasts."
     },
     "yogas": {
       "name": "Yogas Analyzer",
@@ -2462,7 +2462,7 @@
       {
         "h": "Dasha Planner Guide",
         "p": [
-          "Interactive 120-year Vimshottari Mahadasha and Antardasha timeline. See your active running period, turning points and forecasts.",
+          "Interactive Vimshottari Mahadasha and Antardasha timeline — 100 years shown of the 120-year cycle. See your active running period, turning points and forecasts.",
           "Calculated using high-precision Drik Ganita and NASA JPL ephemeris principles with exact Chitra Paksha (Lahiri) Ayanamsha."
         ]
       }

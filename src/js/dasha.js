@@ -98,7 +98,7 @@
         <div class="card details-card reveal" style="margin-top:1.5rem;">
           <div class="details-card-header">
             <h3>Complete Lifetime Dasha Timeline</h3>
-            <p class="muted small">Vimshottari 120-year cycle computed from your exact Moon degree at birth.</p>
+            <p class="muted small">Vimshottari dasha — 100 years shown of the 120-year cycle, computed from your exact Moon degree at birth.</p>
           </div>
           <div class="tablewrap">
             <table class="mod-table">
