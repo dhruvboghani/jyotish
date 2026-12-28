@@ -95,7 +95,8 @@
     "pitraTool": "Pitra Dosha",
     "rajayogaTool": "Rajayoga Finder",
     "compareTool": "Compare Charts",
-    "rectifyTool": "Birth Rectify"
+    "rectifyTool": "Birth Rectify",
+    "ephemeris": "கிரக அட்டவணை"
   },
   "hero": {
     "kicker": "வேத ஜோதிடம் · ஊகம் அல்ல, கணக்கு",
@@ -1428,6 +1429,11 @@
       "name": "Birth Rectification",
       "title": "Birth Time Rectification Helper",
       "description": "Inspect Lagna and Navamsha (D9) time windows across ±2 hours to verify or rectify your birth time."
+    },
+    "ephemeris": {
+      "name": "கிரக அட்டவணை",
+      "title": "வேத எபிமெரிஸ் (1900–2100) – தினசரி லாஹிரி கிரக நிலைகள்",
+      "description": "சூரியன் முதல் கேது வரை 9 கிரகங்களின் தினசரி நிரயன நிலைகள், வக்ரம் (R), ராசி மாற்றம், CSV மற்றும் PDF பதிவிறக்கம்."
     }
   },
   "pp": {

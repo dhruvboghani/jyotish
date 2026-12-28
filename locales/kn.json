@@ -95,7 +95,8 @@
     "pitraTool": "Pitra Dosha",
     "rajayogaTool": "Rajayoga Finder",
     "compareTool": "Compare Charts",
-    "rectifyTool": "Birth Rectify"
+    "rectifyTool": "Birth Rectify",
+    "ephemeris": "ಗ್ರಹ ಪಟ್ಟಿ"
   },
   "hero": {
     "kicker": "ವೈದಿಕ ಜ್ಯೋತಿಷ · ಊಹೆಯಲ್ಲ, ಗಣಿತ",
@@ -1428,6 +1429,11 @@
       "name": "Birth Rectification",
       "title": "Birth Time Rectification Helper",
       "description": "Inspect Lagna and Navamsha (D9) time windows across ±2 hours to verify or rectify your birth time."
+    },
+    "ephemeris": {
+      "name": "ಗ್ರಹ ಪಟ್ಟಿ",
+      "title": "ವೇದ ಎಫೆಮೆರಿಸ್ (1900–2100) – ದೈನಂದಿನ ಲಾಹಿರಿ ಗ್ರಹ ಸ್ಥಿತಿಗಳು",
+      "description": "ಸೂರ್ಯನಿಂದ ಕೇತುವಿನವರೆಗೆ 9 ಗ್ರಹಗಳ ದೈನಂದಿನ ನಿರಯನ ಸ್ಥಿತಿಗಳು, ವಕ್ರ (R), ರಾಶಿ ಬದಲಾವಣೆ, CSV ಮತ್ತು PDF."
     }
   },
   "pp": {

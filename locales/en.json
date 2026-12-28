@@ -110,7 +110,8 @@
     "tarabalaTool": "Tara Bala & Nalla Neram",
     "gandmoolTool": "Gandmool, Panchak & Bhadra",
     "natalgocharTool": "Personalised Natal Gochar",
-    "quizTool": "Jyotish Quiz"
+    "quizTool": "Jyotish Quiz",
+    "ephemeris": "Ephemeris"
   },
   "hero": {
     "kicker": "Vedic Jyotish · computed, not guessed",
@@ -1977,6 +1978,11 @@
       "name": "Interactive Jyotish Quiz",
       "title": "Vedic Astrology Quiz — Test Your Jyotish Knowledge",
       "description": "Practice classical Jyotish rules on Lagna, Rajayoga, Manglik exceptions, Nakshatras, Panchang, and Vimshottari Dasha."
+    },
+    "ephemeris": {
+      "name": "Ephemeris",
+      "title": "Vedic Ephemeris (1900–2100) – Daily Lahiri Planetary Positions",
+      "description": "Daily sidereal planetary longitudes (Lahiri ayanamsa) for Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu with retrograde stations, sign changes, CSV and PDF export."
     }
   },
   "face": {

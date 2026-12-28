@@ -95,7 +95,8 @@
     "pitraTool": "Pitra Dosha",
     "rajayogaTool": "Rajayoga Finder",
     "compareTool": "Compare Charts",
-    "rectifyTool": "Birth Rectify"
+    "rectifyTool": "Birth Rectify",
+    "ephemeris": "గ్రహ పట్టిక"
   },
   "hero": {
     "kicker": "వేద జ్యోతిషం · ఊహ కాదు, గణితం",
@@ -1428,6 +1429,11 @@
       "name": "Birth Rectification",
       "title": "Birth Time Rectification Helper",
       "description": "Inspect Lagna and Navamsha (D9) time windows across ±2 hours to verify or rectify your birth time."
+    },
+    "ephemeris": {
+      "name": "గ్రహ పట్టిక",
+      "title": "వేద ఎఫెమెరిస్ (1900–2100) – రోజువారీ లాహిరి గ్రహ స్థితులు",
+      "description": "సూర్యుడు నుండి కేతువు వరకు 9 గ్రహాల రోజువారీ నిరయన స్థితులు, వక్రగతి (R), రాశి మార్పు, CSV మరియు PDF."
     }
   },
   "pp": {

@@ -95,7 +95,8 @@
     "pitraTool": "Pitra Dosha",
     "rajayogaTool": "Rajayoga Finder",
     "compareTool": "Compare Charts",
-    "rectifyTool": "Birth Rectify"
+    "rectifyTool": "Birth Rectify",
+    "ephemeris": "એફેમેરિસ (ગ્રહ સારણી)"
   },
   "hero": {
     "kicker": "વૈદિક જ્યોતિષ · અનુમાન નહીં, ગણતરી",
@@ -1428,6 +1429,11 @@
       "name": "Birth Rectification",
       "title": "Birth Time Rectification Helper",
       "description": "Inspect Lagna and Navamsha (D9) time windows across ±2 hours to verify or rectify your birth time."
+    },
+    "ephemeris": {
+      "name": "એફેમેરિસ (ગ્રહ સારણી)",
+      "title": "વૈદિક એફેમેરિસ (1900–2100) – દૈનિક લાહિરી ગ્રહ સ્થિતિ",
+      "description": "સૂર્યથી કેતુ સુધીના નવ ગ્રહોની દૈનિક નિરયન સ્થિતિ, વક્રી (R), રાશિ પરિવર્તન, CSV અને PDF નિકાસ."
     }
   },
   "pp": {

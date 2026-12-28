@@ -18,6 +18,7 @@
 - [Prashna Kundali (Horary Astrology)](https://grahavanii.com/prashna/): Instant Vedic horary chart answers without birth time for career, marriage, finance, health, and travel.
 - [Palm Reading & Samudrika Shastra](https://grahavanii.com/palm-reading/): Interactive palmistry, [Face Reading](https://grahavanii.com/face-reading/), [Mole Reading](https://grahavanii.com/mole-reading/), [Forehead 7 Planetary Lines](https://grahavanii.com/forehead-reading/), [Thumb & Nadi](https://grahavanii.com/thumb-reading/), [Foot Reading](https://grahavanii.com/foot-reading/), [Eye Reading](https://grahavanii.com/eye-reading/), and [Signature Vastu Scorer](https://grahavanii.com/signature-reading/).
 - [Janma Tithi & Shraddha Tithi Calculator](https://grahavanii.com/tithi-dates/): Convert Gregorian birth or death dates into exact Hindu lunar Tithi and Nakshatra dates.
+- [Vedic Ephemeris (1900–2100)](https://grahavanii.com/ephemeris/): Daily sidereal planetary longitudes (Lahiri ayanamsha) for all 9 grahas with retrograde markers, sign ingresses, Nakshatra/Pada, CSV and PDF export.
 
 ## Methodology & Trust
 

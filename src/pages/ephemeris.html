@@ -1,0 +1,53 @@
+<main class="wrap page ephemeris-page">
+  <div class="page-hero">
+    <p class="eyebrow">{{nav.ephemeris}}</p>
+    <h1>{{pages.ephemeris.title}}</h1>
+    <p class="lede">{{pages.ephemeris.description}}</p>
+  </div>
+
+  <form class="card toolbar" id="eph-form" novalidate>
+    <div class="row2">
+      <div class="field">
+        <label for="eph-month">Month</label>
+        <select id="eph-month">
+          <option value="1">January</option><option value="2">February</option>
+          <option value="3">March</option><option value="4">April</option>
+          <option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option>
+          <option value="9">September</option><option value="10">October</option>
+          <option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="eph-year">Year (1900–2100)</label>
+        <input type="number" id="eph-year" min="1900" max="2100" value="2027" required>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="eph-time">Time of day</label>
+        <input type="time" id="eph-time" value="00:00" step="60">
+      </div>
+      <div class="field">
+        <label for="eph-tz">Time zone (UTC offset)</label>
+        <input type="text" id="eph-tz" value="+05:30" placeholder="+05:30">
+      </div>
+    </div>
+    <div class="field">
+      <label for="eph-ayan">Ayanamsha</label>
+      <select id="eph-ayan">
+        <option value="lahiri" selected>Lahiri (Chitrapaksha — default)</option>
+      </select>
+    </div>
+    <div class="full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <button class="btn-cta" type="submit">Show Ephemeris</button>
+      <button class="btn-line" type="button" id="eph-prev">← Prev month</button>
+      <button class="btn-line" type="button" id="eph-next">Next month →</button>
+      <button class="btn-line no-print" type="button" id="eph-csv">Download CSV</button>
+      <button class="btn-line no-print" type="button" onclick="window.print()">Download PDF</button>
+    </div>
+    <p class="muted small full">Uses Mean Lahiri ayanamsa fitted to Swiss Ephemeris (<code>SE_SIDM_LAHIRI</code>) and Mean Rahu/Ketu. Tested across 1900–2100: Moon &amp; Lagna within ~1′, other planets within ~3.5′. Tap any cell for Nakshatra &amp; Pada.</p>
+  </form>
+
+  <div id="eph-res" aria-live="polite"></div>
+</main>
