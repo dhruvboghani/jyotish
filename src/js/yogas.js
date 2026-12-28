@@ -78,6 +78,62 @@
       yogas.push({ name: 'Amala Yoga (अमला योग)', cat: 'Stainless Reputation', desc: 'Natural benefic planet occupies the 10th house of career. Bestows unblemished professional reputation, ethical success, and enduring respect.' });
     }
 
+    // Classical insights: Vargottama/Pushkara, Functional nature, Jaimini, Planet conditions
+    const PUSHKARA_NAV = [[6, 8], [2, 4], [5, 7], [0, 2]];
+    const PUSHKARA_BHAGA = [21, 14, 24, 7];
+    const SEVEN = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+    const CHARA_K = ['AK (Atmakaraka)', 'AmK (Amatyakaraka)', 'BK (Bhratrukaraka)', 'MK (Matrukaraka)', 'PK (Putrakaraka)', 'GK (Gnatikaraka)', 'DK (Darakaraka)'];
+    const baladi = (s, d) => { const odd = (s % 2) === 0; const b = Math.min(4, Math.floor(d / 6)); return (odd ? ['Bala', 'Kumara', 'Yuva', 'Vriddha', 'Mrita'] : ['Mrita', 'Vriddha', 'Yuva', 'Kumara', 'Bala'])[b]; };
+    const badges = out.planets.map(p => {
+      const navIdx = Math.floor(p.deg / (10 / 3));
+      const vargottama = p.sign === p.navamsa;
+      const pushkara = PUSHKARA_NAV[p.sign % 4].includes(navIdx);
+      const bhaga = Math.abs(p.deg - PUSHKARA_BHAGA[p.sign % 4]) <= 1;
+      return { name: p.name, vargottama, pushkara, bhaga, avastha: baladi(p.sign, p.deg), dignity: p.dignity || 'Neutral', combust: p.combust, retro: p.retro, house: p.house, sign: p.sign, deg: p.deg };
+    });
+    const karakas = out.planets.filter(p => SEVEN.includes(p.name)).sort((a, b) => b.deg - a.deg).map((p, i) => ({ label: CHARA_K[i], name: p.name, deg: p.deg, sign: p.sign, house: p.house }));
+    const arudha = hNum => {
+      const hSign = (lagnaSign + hNum - 1) % 12, lName = SIGN_LORD[hSign], lp = P[lName];
+      if (!lp) return hSign;
+      let al = (lp.sign + (lp.sign - hSign + 12) % 12) % 12;
+      const rel = (al - hSign + 12) % 12;
+      if (rel === 0 || rel === 6) al = (al + 9) % 12;
+      return al;
+    };
+    const alSign = arudha(1), ulSign = arudha(12);
+    // #9 Sidereal vs Tropical ("Why did my sign change?")
+    const sunTropLon = (P.Sun.lon + (out.ayanamsa || 24.1)) % 360;
+    const moonTropLon = (P.Moon.lon + (out.ayanamsa || 24.1)) % 360;
+    const ascTropLon = (out.asc + (out.ayanamsa || 24.1)) % 360;
+    const stRows = [
+      ['Sun', P.Sun.sign, Math.floor(sunTropLon / 30)],
+      ['Moon', P.Moon.sign, Math.floor(moonTropLon / 30)],
+      ['Lagna', lagnaSign, Math.floor(ascTropLon / 30)]
+    ];
+    // #19 Solar Upagrahas
+    const n360 = x => ((x % 360) + 360) % 360;
+    const dhooma = n360(P.Sun.lon + 133 + 20 / 60);
+    const vyatipata = n360(360 - dhooma);
+    const parivesha = n360(vyatipata + 180);
+    const indrachapa = n360(360 - parivesha);
+    const upaketu = n360(indrachapa + 16 + 40 / 60);
+    const upagrahas = [['Dhooma', dhooma], ['Vyatipata', vyatipata], ['Parivesha', parivesha], ['Indrachapa', indrachapa], ['Upaketu', upaketu]];
+    // #20 Bhava Chalit (cuspal house shift)
+    const chalitShifts = out.planets.map(p => {
+      const ch = Math.floor(n360(p.lon - (out.asc - 15)) / 30) + 1;
+      return { name: p.name, rashiH: p.house, chalitH: ch, shifted: ch !== p.house };
+    });
+    const fnBenefics = [], fnMalefics = [], yogakarakas = [];
+    const kendras = new Set([1, 4, 7, 10]), trikonas = new Set([1, 5, 9]), dusthanas = new Set([6, 8, 12]);
+    for (const p of SEVEN) {
+      const hs = [];
+      for (let h = 1; h <= 12; h++) if (SIGN_LORD[(lagnaSign + h - 1) % 12] === p) hs.push(h);
+      const hasK = hs.some(h => h !== 1 && kendras.has(h)), hasT = hs.some(h => trikonas.has(h)), hasD = hs.some(h => dusthanas.has(h));
+      if (hasK && hasT) { yogakarakas.push(p); fnBenefics.push(p); }
+      else if (hasT && !hasD) fnBenefics.push(p);
+      else if (hasD && !hasT) fnMalefics.push(p);
+    }
+
     res.innerHTML = `
       <div class="yogas-results reveal" style="margin-top:1.5rem;">
         <div class="card pq-verdict good">
@@ -87,13 +143,16 @@
         </div>
 
         <div class="card details-card reveal" style="margin-top:1.5rem;">
-          <div class="details-card-header">
-            <h3>Detailed Analysis of Formed Yogas</h3>
-            <p class="muted small">Classical Vedic combinations with planetary impact on personality, wealth, and status.</p>
+          <div class="details-card-header" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:space-between;align-items:center;">
+            <div>
+              <h3>Detailed Analysis of Formed Yogas</h3>
+              <p class="muted small">Classical Vedic combinations with planetary impact on personality, wealth, and status.</p>
+            </div>
+            <input type="search" id="yg-search" placeholder="${esc(t('classical.searchPh'))}" style="max-width:260px;" aria-label="${esc(t('classical.searchPh'))}">
           </div>
-          <ul class="factor-list">
+          <ul class="factor-list" id="yg-list">
             ${yogas.map(y => `
-              <li class="good" style="align-items:flex-start;">
+              <li class="good" data-text="${esc((y.name + ' ' + y.cat + ' ' + y.desc).toLowerCase())}" style="align-items:flex-start;">
                 ${toneIcon('good')}
                 <div>
                   <div style="display:flex;align-items:center;gap:0.5rem;">
@@ -106,8 +165,53 @@
             `).join('')}
           </ul>
         </div>
+
+        <div class="card details-card reveal" style="margin-top:1.5rem;">
+          <h3>${esc(t('classical.insightsH'))}</h3>
+          <div class="facts" style="margin-top:12px">
+            <div class="fact"><div><dt>${esc(t('classical.yogakaraka'))}</dt><dd>${esc(yogakarakas.map(gn).join(', ') || t('classical.none'))}</dd></div></div>
+            <div class="fact"><div><dt>${esc(t('classical.fnBenefics'))}</dt><dd>${esc(fnBenefics.map(gn).join(', ') || '—')}</dd></div></div>
+            <div class="fact"><div><dt>${esc(t('classical.fnMalefics'))}</dt><dd>${esc(fnMalefics.map(gn).join(', ') || '—')}</dd></div></div>
+            <div class="fact"><div><dt>${esc(t('classical.alUl'))}</dt><dd>AL: ${esc(rn(alSign))} · UL: ${esc(rn(ulSign))}</dd></div></div>
+          </div>
+        </div>
+
+        <div class="card tbl-card reveal" style="margin-top:1.5rem;">
+          <h3 style="padding:14px 16px 0;">${esc(t('classical.condH'))}</h3>
+          <table><thead><tr><th>${esc(t('classical.planet'))}</th><th>${esc(t('classical.houseDeg'))}</th><th>${esc(t('classical.dignity'))}</th><th>${esc(t('classical.avastha'))}</th><th>${esc(t('classical.flags'))}</th></tr></thead><tbody>
+            ${badges.map(b => `<tr><td>${g(b.name, 'gimg sm')}<b>${esc(gn(b.name))}</b></td><td class="num">H${b.house} · ${esc(rn(b.sign))} ${b.deg.toFixed(1)}°</td><td>${esc(b.dignity)}</td><td>${esc(b.avastha)}</td><td>${[b.vargottama ? `<span class="tag gold">${esc(t('classical.vargottama'))}</span>` : '', b.pushkara ? `<span class="tag good">${esc(t('classical.pushkara'))}</span>` : '', b.bhaga ? `<span class="tag good">${esc(t('classical.bhaga'))}</span>` : '', b.retro ? '<span class="tag">R</span>' : '', b.combust ? `<span class="tag bad">${esc(t('classical.combust'))}</span>` : ''].filter(Boolean).join(' ') || '—'}</td></tr>`).join('')}
+          </tbody></table>
+        </div>
+
+        <div class="card tbl-card reveal" style="margin-top:1.5rem;">
+          <h3 style="padding:14px 16px 0;">${esc(t('classical.jaiminiH'))}</h3>
+          <table><thead><tr><th>${esc(t('classical.karaka'))}</th><th>${esc(t('classical.planet'))}</th><th>${esc(t('classical.signDeg'))}</th><th>${esc(t('classical.house'))}</th></tr></thead><tbody>
+            ${karakas.map(k => `<tr><td><b>${esc(k.label)}</b></td><td>${g(k.name, 'gimg sm')}${esc(gn(k.name))}</td><td class="num">${esc(rn(k.sign))} ${k.deg.toFixed(2)}°</td><td class="num">H${k.house}</td></tr>`).join('')}
+          </tbody></table>
+        </div>
+
+        <div class="card tbl-card reveal" style="margin-top:1.5rem;">
+          <h3 style="padding:14px 16px 0;">${esc(t('classical.stH'))}</h3>
+          <p class="muted small" style="padding:0 16px;">${esc(t('classical.offset'))}: <b>${(out.ayanamsa || 24.1).toFixed(2)}°</b></p>
+          <table><thead><tr><th>${esc(t('classical.point'))}</th><th>${esc(t('classical.sidereal'))}</th><th>${esc(t('classical.tropical'))}</th><th>${esc(t('classical.status'))}</th></tr></thead><tbody>
+            ${stRows.map(([lbl, ss, ts]) => `<tr><td><b>${esc(lbl)}</b></td><td>${esc(rn(ss))}</td><td>${esc(rn(ts))}</td><td>${ss !== ts ? `<span class="tag gold">${esc(t('classical.changed'))}</span>` : `<span class="tag">${esc(t('classical.same'))}</span>`}</td></tr>`).join('')}
+          </tbody></table>
+        </div>
+
+        <div class="card tbl-card reveal" style="margin-top:1.5rem;">
+          <h3 style="padding:14px 16px 0;">${esc(t('classical.chalitH'))}</h3>
+          <table><thead><tr><th>${esc(t('classical.planet'))}</th><th>${esc(t('classical.rashiHouse'))}</th><th>${esc(t('classical.chalitHouse'))}</th><th>${esc(t('classical.status'))}</th></tr></thead><tbody>
+            ${chalitShifts.map(c => `<tr><td>${g(c.name, 'gimg sm')}<b>${esc(gn(c.name))}</b></td><td class="num">H${c.rashiH}</td><td class="num">H${c.chalitH}</td><td>${c.shifted ? `<span class="tag gold">${esc(t('classical.shifted'))}</span>` : `<span class="tag">${esc(t('classical.same'))}</span>`}</td></tr>`).join('')}
+          </tbody></table>
+          <p class="muted small" style="padding:10px 16px 14px;"><b>${esc(t('classical.upagrahas'))}:</b> ${upagrahas.map(([n, lon]) => `${esc(n)}: ${esc(rn(Math.floor(lon / 30)))} ${(lon % 30).toFixed(1)}°`).join(' · ')}</p>
+        </div>
       </div>
     `;
+    const ygSearch = $('#yg-search');
+    if (ygSearch) ygSearch.addEventListener('input', () => {
+      const q = ygSearch.value.trim().toLowerCase();
+      res.querySelectorAll('#yg-list > li').forEach(li => { li.hidden = Boolean(q && !li.dataset.text.includes(q)); });
+    });
     observeReveals();
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
