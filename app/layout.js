@@ -37,6 +37,12 @@ export default function RootLayout({ children }) {
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8829216905817441"
           crossOrigin="anonymous"
         />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6RMM575" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`
+          }}
+        />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
