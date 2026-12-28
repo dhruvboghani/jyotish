@@ -1,13 +1,72 @@
 <main class="wrap page business-page">
-  <div class="page-hero"><p class="eyebrow">{{bz.eye}}</p><h1>{{bz.title}}</h1><p class="lede">{{bz.lede}}</p></div>
+  <div class="page-hero">
+    <p class="eyebrow">{{bz.eye}}</p>
+    <h1>{{bz.title}}</h1>
+    <p class="lede">{{bz.lede}}</p>
+  </div>
   <form class="card toolbar bz-form" id="bz-form" novalidate>
     <select class="pick-saved" id="bz-saved" hidden aria-label="{{mt.pick}}"></select>
     <div class="field"><label for="bz-name">{{bz.name}}</label><input id="bz-name" type="text" maxlength="60" placeholder="{{bz.namePh}}"></div>
     <div class="field"><label for="bz-date">{{bz.date}}</label><input id="bz-date" type="date" required></div>
     <div class="field"><label for="bz-time">{{bz.time}}</label><input id="bz-time" type="time" value="10:00"></div>
+    <label class="act-self full"><input type="checkbox" id="bz-notime"> Birth time unknown (marks Lagna, houses &amp; D9/D10 as unreliable)</label>
     <!--CITY-->
-    <button class="btn-cta" type="submit">{{bz.go}}</button>
-    <p class="muted small full">{{bz.hint}}</p>
+    <div class="field">
+      <label for="bz-status">Current status</label>
+      <select id="bz-status">
+        <option value="planning">Planning a business</option>
+        <option value="running">Running a business</option>
+        <option value="job">Currently in a job</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bz-cat">Business category</label>
+      <select id="bz-cat">
+        <option value="tech">Tech / IT / Software</option>
+        <option value="trade">Retail / Trading / E-commerce</option>
+        <option value="finance">Finance / Accounting / FinTech</option>
+        <option value="food">Food / Hospitality / Restaurant</option>
+        <option value="realestate">Real Estate / Construction</option>
+        <option value="health">Healthcare / Wellness</option>
+        <option value="education">Education / Coaching / Astrology</option>
+        <option value="media">Media / Creative / Design</option>
+        <option value="manufacturing">Manufacturing / Machinery</option>
+        <option value="consulting">Consulting / Advisory</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bz-own">Ownership</label>
+      <select id="bz-own">
+        <option value="sole">Sole owner</option>
+        <option value="partnership">Partnership</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bz-q">Your question</label>
+      <select id="bz-q">
+        <option value="field">Which field suits me?</option>
+        <option value="job_vs_biz">Job or business?</option>
+        <option value="suitable">Is this business suitable?</option>
+        <option value="partnership">Partnership suitability</option>
+        <option value="expansion">Expansion timing</option>
+        <option value="launch">Good launch date</option>
+        <option value="name">Name check</option>
+      </select>
+    </div>
+    <fieldset class="full" id="bz-partner-box" hidden style="border:1px solid var(--line,rgba(0,0,0,.12));border-radius:10px;padding:12px;">
+      <legend class="small" style="padding:0 6px;">Partner birth details (optional, kept private in your browser)</legend>
+      <div class="row2">
+        <div class="field"><label for="bz-p-name">Partner name</label><input id="bz-p-name" type="text" maxlength="60"></div>
+        <div class="field"><label for="bz-p-date">Partner date of birth</label><input id="bz-p-date" type="date"></div>
+        <div class="field"><label for="bz-p-time">Partner birth time</label><input id="bz-p-time" type="time" value="12:00"></div>
+      </div>
+      <label class="act-self" style="margin-top:8px;"><input type="checkbox" id="bz-p-consent"> I confirm I have the partner's consent to use their birth details for this reading.</label>
+    </fieldset>
+    <div class="full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <button class="btn-cta" type="submit">{{bz.go}}</button>
+      <button class="btn-line" type="button" id="bz-clear">Delete saved details</button>
+    </div>
+    <p class="muted small full">{{bz.hint}} · <strong>Astrological guidance only — not financial or legal advice.</strong></p>
     <p class="err full" id="bz-err" role="alert"></p>
   </form>
   <div id="bz-res" aria-live="polite"></div>
