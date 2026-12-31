@@ -4486,6 +4486,8 @@
       "fa4": "Sunrise is at {a} and sunset at {b}.",
       "fq5": "Which muhurta is good today?",
       "fa5": "Abhijit muhurta is {a} and Brahma muhurta is {b}. In the choghadiya, Amrit, Shubh and Labh periods are good.",
+      "fa5none": "Abhijit muhurta is not observed today (Wednesday). Brahma muhurta is {b}. In the choghadiya, Amrit, Shubh and Labh periods are good.",
+      "noMoonrise": "None today",
       "indexTitle": "Panchang Today for 140+ Cities in India and Abroad | Grahavani",
       "indexH1": "Today's panchang by city",
       "indexLede": "Pick your city for today's tithi, nakshatra, sunrise, Rahu Kaal and choghadiya, calculated for its exact location.",
