@@ -252,7 +252,7 @@ function navamsaHtml(c, vargas) {
 }
 
 // ---------- Gemstones and Rudraksha ----------
-const GEM_SHOP = q => (cfg.gemShop || 'https://www.amazon.in/s?k={q}').replace('{q}', encodeURIComponent(q));
+const GEM_SHOP = q => (cfg.gemShop || 'https://www.amazon.in/s?k={q}&tag=grahavanii-21').replace('{q}', encodeURIComponent(q));
 function gemsHtml(gm) {
   const kg = store.get('gv-weight') || '';
   const card = s => {
