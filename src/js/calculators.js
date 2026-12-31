@@ -19,8 +19,8 @@
     const J = window.Jyotish; if (!J) return;
     const [yr, mo, dy] = ($('#qc-date').value || '1998-06-15').split('-').map(Number);
     const [hr, mn] = ($('#qc-time').value || '12:00').split(':').map(Number);
-    const loc = cs.get();
-    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tz: loc.tz });
+    const loc = cs.city || DEFAULT_PLACE;
+    const k = J.compute({ year: yr, month: mo, day: dy, hour: hr, minute: mn, lat: loc.lat, lon: loc.lon, tzMinutes: cs.offset(yr, mo, dy) });
 
     const name = $('#qc-name').value.trim() || t('res.defaultName');
     const ch = nameSum(name, CHALDEAN), py = nameSum(name, PYTHAG);
@@ -33,10 +33,10 @@
 
     $('#qc-res').innerHTML = `
       <div class="facts">
-        <div class="fact"><span class="ic">${rg(k.planets.Moon.sign, 'rg')}</span><div><dt>Moon Sign (Chandra Rashi)</dt><dd>${esc(rn(k.planets.Moon.sign))}</dd></div></div>
+        <div class="fact"><span class="ic">${rg(k.P.Moon.sign, 'rg')}</span><div><dt>Moon Sign (Chandra Rashi)</dt><dd>${esc(rn(k.P.Moon.sign))}</dd></div></div>
         <div class="fact"><span class="ic">${rg(k.lagna.sign, 'rg')}</span><div><dt>Lagna (Ascendant)</dt><dd>${esc(rn(k.lagna.sign))}</dd></div></div>
-        <div class="fact"><span class="ic">${rg(k.planets.Sun.sign, 'rg')}</span><div><dt>Vedic Sun Sign</dt><dd>${esc(rn(k.planets.Sun.sign))}</dd></div></div>
-        <div class="fact"><div><dt>Birth Nakshatra</dt><dd>${esc(L.names.nak[k.planets.Moon.nakshatra])} (Pada ${k.planets.Moon.pada})</dd></div></div>
+        <div class="fact"><span class="ic">${rg(k.P.Sun.sign, 'rg')}</span><div><dt>Vedic Sun Sign</dt><dd>${esc(rn(k.P.Sun.sign))}</dd></div></div>
+        <div class="fact"><div><dt>Birth Nakshatra</dt><dd>${esc(L.names.nak[k.P.Moon.nak])} (Pada ${k.P.Moon.pada})</dd></div></div>
         <div class="fact"><div><dt>Chaldean Name Number</dt><dd>${ch.total} → <b>${ch.root}</b></dd></div></div>
         <div class="fact"><div><dt>Pythagorean Name Number</dt><dd>${py.total} → <b>${py.root}</b></dd></div></div>
         <div class="fact"><div><dt>Chinese Zodiac</dt><dd>${esc(chinese)}</dd></div></div>
