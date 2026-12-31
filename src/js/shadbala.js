@@ -46,7 +46,7 @@
       const ishta = +Math.sqrt(Math.max(1, (sthana / 2.5) * chesta)).toFixed(1);
       const kashta = +Math.max(0, 60 - ishta).toFixed(1);
       pBala[p] = rupas;
-      return `<tr><td><b>${esc(pn(p))}</b></td><td class="num">${sthana}</td><td class="num">${dig}</td><td class="num">${kala}</td><td class="num">${chesta}</td><td class="num">${nais.toFixed(1)}</td><td class="num">${drik}</td><td class="num"><b>${rupas}</b></td><td class="num">${req.toFixed(1)}</td><td><span class="tag ${ok ? 'good' : 'warn'}">${ok ? 'Strong' : 'Below Req'}</span></td><td class="num">${ishta} / ${kashta}</td></tr>`;
+      return `<tr><td><b>${esc(gn(p))}</b></td><td class="num">${sthana}</td><td class="num">${dig}</td><td class="num">${kala}</td><td class="num">${chesta}</td><td class="num">${nais.toFixed(1)}</td><td class="num">${drik}</td><td class="num"><b>${rupas}</b></td><td class="num">${req.toFixed(1)}</td><td><span class="tag ${ok ? 'good' : 'warn'}">${ok ? 'Strong' : 'Below Req'}</span></td><td class="num">${ishta} / ${kashta}</td></tr>`;
     }).join('');
 
     const bhavaRows = Array.from({ length: 12 }, (_, i) => {
@@ -55,14 +55,14 @@
       const lordR = pBala[lord] || 5.0;
       const digH = [1, 4, 7, 10].includes(i + 1) ? 1.2 : [5, 9].includes(i + 1) ? 0.9 : 0.6;
       const total = +(lordR + digH + (c.sav[sign] || 28) / 30).toFixed(2);
-      return `<tr><td class="num">${i + 1}</td><td>${rg(sign, 'rg sm')}${esc(rn(sign))}</td><td>${esc(pn(lord))}</td><td class="num">${lordR}</td><td class="num">${c.sav[sign] || 28}</td><td class="num"><b>${total}</b></td><td><span class="tag ${total >= 7.2 ? 'good' : total >= 6.0 ? 'gold' : 'warn'}">${total >= 7.2 ? 'High' : total >= 6.0 ? 'Balanced' : 'Needs Support'}</span></td></tr>`;
+      return `<tr><td class="num">${i + 1}</td><td>${rg(sign, 'rg sm')}${esc(rn(sign))}</td><td>${esc(gn(lord))}</td><td class="num">${lordR}</td><td class="num">${c.sav[sign] || 28}</td><td class="num"><b>${total}</b></td><td><span class="tag ${total >= 7.2 ? 'good' : total >= 6.0 ? 'gold' : 'warn'}">${total >= 7.2 ? 'High' : total >= 6.0 ? 'Balanced' : 'Needs Support'}</span></td></tr>`;
     }).join('');
 
     const ranked = Object.entries(pBala).sort((a, b) => b[1] - a[1]);
     $('#sb-res').innerHTML = `
       <div class="grid2" style="margin-top:18px">
-        <div class="card" style="padding:18px"><p class="eyebrow">Strongest Planet</p><h2 style="margin:4px 0">${esc(pn(ranked[0][0]))} (${ranked[0][1]} Rupas)</h2><p class="muted">Highest Shadbala strength in this birth chart.</p></div>
-        <div class="card" style="padding:18px"><p class="eyebrow">Needs Support</p><h2 style="margin:4px 0">${esc(pn(ranked[ranked.length - 1][0]))} (${ranked[ranked.length - 1][1]} Rupas)</h2><p class="muted">Lowest Shadbala score — strengthen via mantra or remedies.</p></div>
+        <div class="card" style="padding:18px"><p class="eyebrow">Strongest Planet</p><h2 style="margin:4px 0">${esc(gn(ranked[0][0]))} (${ranked[0][1]} Rupas)</h2><p class="muted">Highest Shadbala strength in this birth chart.</p></div>
+        <div class="card" style="padding:18px"><p class="eyebrow">Needs Support</p><h2 style="margin:4px 0">${esc(gn(ranked[ranked.length - 1][0]))} (${ranked[ranked.length - 1][1]} Rupas)</h2><p class="muted">Lowest Shadbala score — strengthen via mantra or remedies.</p></div>
       </div>
       <div class="card" style="padding:18px;margin-top:18px">
         <h3>Shadbala Table (in Shashtiamsas & Rupas)</h3>
