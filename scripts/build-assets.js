@@ -69,13 +69,14 @@ const LASTMOD_FILE = path.join(ROOT, 'seo-lastmod.json');
 const lastmod = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
 const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 
-const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS).map(l => `  <url>
+const { isIndexable } = require('../lib/indexable.js');
+const urlXml = (slug, enOnly) => (enOnly ? ['en'] : LANGS.filter(l => isIndexable(l, slug))).map(l => `  <url>
     <loc>${enOnly ? `${SITE_URL}/en/${slug}` : url(l, slug)}</loc>
     <lastmod>${(lastmod[l + ':' + slug] || lastmod['guide:' + slug] || [0, todayIso])[1]}</lastmod>
-${enOnly ? '' : LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('hi', slug)}"/>\n`}  </url>`).join('\n');
+${enOnly ? '' : LANGS.filter(a => isIndexable(a, slug)).map(a => `    <xhtml:link rel="alternate" hreflang="${ALL[a].meta.htmlLang}" href="${url(a, slug)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('hi', slug)}"/>\n`}  </url>`).join('\n');
 const urlset = body => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(sitemap.map(pg => urlXml(pg.slug, pg.enOnly)).join('\n')));
-fs.writeFileSync(path.join(OUT, 'sitemap-guides.xml'), urlset(guidePages.map(pg => urlXml(pg.slug, false)).join('\n')));
+fs.writeFileSync(path.join(OUT, 'sitemap-guides.xml'), urlset(guidePages.map(pg => urlXml(pg.slug, false)).filter(Boolean).join('\n')));
 
 const newest = arr => arr.reduce((m, pg) => LANGS.reduce((mm, l) => { const d = (lastmod[l + ':' + pg.slug] || [0, ''])[1]; return d > mm ? d : mm; }, m), '');
 const newestGuide = guidePages.reduce((m, pg) => { const d = (lastmod['guide:' + pg.slug] || [0, ''])[1]; return d > m ? d : m; }, '');
