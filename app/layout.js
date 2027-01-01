@@ -19,6 +19,7 @@ export default function RootLayout({ children }) {
     <html lang="hi" suppressHydrationWarning>
       <head>
         <meta name="msvalidate.01" content={process.env.BING_SITE_VERIFICATION || 'FB5281CB6A82F7D54D3D10A6B0A20355'} />
+        <meta name="p:domain_verify" content="d3f72e80ce3f7063ebc096bbdd970ecf" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
